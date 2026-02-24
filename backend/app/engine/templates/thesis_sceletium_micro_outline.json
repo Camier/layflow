@@ -1,0 +1,763 @@
+{
+  "chapters": [
+    {
+      "chapter_id": "C0",
+      "title": "Introduction générale",
+      "role_in_argument": "Cadrage et méthodologie",
+      "sections": [
+        {
+          "section_id": "S0.1",
+          "title": "Cadrage scientifique et sociétal",
+          "subsections": [
+            {
+              "subsection_id": "SS0.1.1",
+              "title": "Sceletium tortuosum : un objet d'étude complexe",
+              "objective": "Définir la plante comme objet bio-culturel",
+              "key_terms": [
+                "kanna",
+                "kougoed",
+                "ethnobotanique",
+                "objet bio-culturel"
+              ],
+              "questions": [
+                "Qu'est-ce qui rend cette plante unique?",
+                "Pourquoi une approche intégrée?"
+              ],
+              "kb_queries": [
+                "Sceletium tortuosum ethnobotany history",
+                "kougoed traditional use"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS0.1.2",
+              "title": "Problématique et questions de recherche",
+              "objective": "Formuler les interrogations centrales",
+              "key_terms": [
+                "problématique",
+                "questions de recherche",
+                "méthodologie"
+              ],
+              "questions": [
+                "Quelle articulation entre savoirs traditionnels et science moderne?",
+                "Quels enjeux éthiques?"
+              ],
+              "kb_queries": [
+                "ethnopharmacology research questions",
+                "traditional medicine scientific validation"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S0.2",
+          "title": "Méthodologie et structure",
+          "subsections": [
+            {
+              "subsection_id": "SS0.2.1",
+              "title": "Approche interdisciplinaire et sources",
+              "objective": "Décrire la méthode de synthèse des données",
+              "key_terms": [
+                "interdisciplinarité",
+                "méthodologie",
+                "sources"
+              ],
+              "questions": [
+                "Comment croiser ethnographie et pharmacologie?",
+                "Quelles sources pour quels pans?"
+              ],
+              "kb_queries": [
+                "interdisciplinary ethnopharmacology methods",
+                "integrating traditional knowledge scientific research"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS0.2.2",
+              "title": "Architecture de la thèse",
+              "objective": "Présenter le plan et son organisation logique",
+              "key_terms": [
+                "structure",
+                "plan",
+                "argumentation"
+              ],
+              "questions": [
+                "Comment les chapitres s'articulent-ils?",
+                "Quelle progression argumentative?"
+              ],
+              "kb_queries": [
+                "thesis structure academic writing",
+                "argumentative structure social science"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C1",
+      "title": "Contexte historique et ethnobotanique",
+      "role_in_argument": "Établir le socle culturel et historique",
+      "sections": [
+        {
+          "section_id": "S1.1",
+          "title": "Histoire des usages et de la connaissance",
+          "subsections": [
+            {
+              "subsection_id": "SS1.1.1",
+              "title": "Usages traditionnels chez les Khoi et les San",
+              "objective": "Documenter les pratiques rituelles et médicinales historiques",
+              "key_terms": [
+                "Khoi",
+                "San",
+                "usage rituel",
+                "usage médical",
+                "historique"
+              ],
+              "questions": [
+                "Quelles étaient les pratiques traditionnelles?",
+                "Comment la plante était-elle préparée?"
+              ],
+              "kb_queries": [
+                "Sceletium Khoi San traditional use",
+                "kougoed history Khoikhoi"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS1.1.2",
+              "title": "Érosion des savoirs et histoire coloniale",
+              "objective": "Analyser l'impact des contacts sur les traditions",
+              "key_terms": [
+                "colonialisme",
+                "érosion culturelle",
+                "savoirs traditionnels"
+              ],
+              "questions": [
+                "Comment la colonisation a-t-elle affecté les pratiques?",
+                "Quels savoirs ont été perdus?"
+              ],
+              "kb_queries": [
+                "colonial impact traditional knowledge South Africa",
+                "Khoi San cultural erosion"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S1.2",
+          "title": "Ethnographie contemporaine et savoirs locaux",
+          "subsections": [
+            {
+              "subsection_id": "SS1.2.1",
+              "title": "Pratiques actuelles et préparation traditionnelle (kougoed)",
+              "objective": "Décrire les modes de consommation contemporains",
+              "key_terms": [
+                "kougoed",
+                "préparation",
+                "fermentation",
+                "usage contemporain"
+              ],
+              "questions": [
+                "Comment la plante est-elle utilisée aujourd'hui?",
+                "Quelles préparation?"
+              ],
+              "kb_queries": [
+                "kougoed preparation method",
+                "Sceletium contemporary use"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS1.2.2",
+              "title": "Le 'kanna' dans la culture matérielle et symbolique",
+              "objective": "Explorer la place de la plante dans l'imaginaire social",
+              "key_terms": [
+                "symbolique",
+                "culture",
+                "imaginaire",
+                "valeur culturelle"
+              ],
+              "questions": [
+                "Quelle signification culturelle aujourd'hui?",
+                "Comment est-elle perçue?"
+              ],
+              "kb_queries": [
+                "Sceletium cultural significance South Africa",
+                "kanna symbolic meaning"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C2",
+      "title": "Botanique, taxonomie et écologie",
+      "role_in_argument": "Fournir les bases d'identification et de durabilité",
+      "sections": [
+        {
+          "section_id": "S2.1",
+          "title": "Systématique et caractéristiques morphologiques",
+          "subsections": [
+            {
+              "subsection_id": "SS2.1.1",
+              "title": "Taxonomie du genre Sceletium et famille des Aizoacées",
+              "objective": "Présenter classification et relations phylogenetiques",
+              "key_terms": [
+                "Aizoaceae",
+                "taxonomie",
+                "phylogenie"
+              ],
+              "kb_queries": [
+                "Sceletium taxonomy Aizoaceae",
+                "Mesembryanthemoideae classification"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS2.1.2",
+              "title": "Morphologie et identification de S. tortuosum",
+              "objective": "Décrire les caractères distinctifs",
+              "key_terms": [
+                "morphologie",
+                "identification",
+                "caractères"
+              ],
+              "kb_queries": [
+                "Sceletium tortuosum morphology identification"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S2.2",
+          "title": "Écologie, distribution et conservation",
+          "subsections": [
+            {
+              "subsection_id": "SS2.2.1",
+              "title": "Habitat et aire de distribution en Afrique du Sud",
+              "objective": "Définir les conditions écologiques",
+              "key_terms": [
+                "habitat",
+                "distribution",
+                "Afrique du Sud"
+              ],
+              "kb_queries": [
+                "Sceletium tortuosum habitat distribution"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS2.2.2",
+              "title": "Phénologie et adaptations au stress hydrique",
+              "objective": "Étudier le cycle de vie et mécanismes de survie",
+              "key_terms": [
+                "phénologie",
+                "stress hydrique",
+                "adaptation"
+              ],
+              "kb_queries": [
+                "Sceletium phenology drought adaptation"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C3",
+      "title": "Phytochimie des alcaloïdes de Sceletium",
+      "role_in_argument": "Établir la base moléculaire des effets",
+      "sections": [
+        {
+          "section_id": "S3.1",
+          "title": "Diversité et structure des alcaloïdes méembrines",
+          "subsections": [
+            {
+              "subsection_id": "SS3.1.1",
+              "title": "Alcaloïdes majeurs : mesembrine, mesembrénone",
+              "objective": "Présenter structures et abondances",
+              "key_terms": [
+                "mesembrine",
+                "mesembrénone",
+                "alcaloïdes majeurs"
+              ],
+              "kb_queries": [
+                "Sceletium alkaloids mesembrine structure"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS3.1.2",
+              "title": "Variabilité chimique : chémotypes et facteurs",
+              "objective": "Analyser les variations de composition",
+              "key_terms": [
+                "chémotype",
+                "variabilité",
+                "facteurs environnementaux"
+              ],
+              "kb_queries": [
+                "Sceletium chemotype variation"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S3.2",
+          "title": "Méthodes d'analyse et quantification",
+          "subsections": [
+            {
+              "subsection_id": "SS3.2.1",
+              "title": "Techniques chromatographiques (HPLC, LC-MS)",
+              "objective": "Décrire les méthodes analytiques",
+              "key_terms": [
+                "HPLC",
+                "LC-MS",
+                "chromatographie"
+              ],
+              "kb_queries": [
+                "Sceletium alkaloid HPLC analysis method"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS3.2.2",
+              "title": "Défis analytiques et perspectives",
+              "objective": "Identifier les limites et innovations",
+              "key_terms": [
+                "spectrométrie",
+                "analyse",
+                "innovation"
+              ],
+              "kb_queries": [
+                "Sceletium analytical challenges mass spectrometry"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C4",
+      "title": "Pharmacologie fondamentale et mécanismes d'action",
+      "role_in_argument": "Élucider le mode d'action moléculaire et cellulaire",
+      "sections": [
+        {
+          "section_id": "S4.1",
+          "title": "Pharmacodynamie : interactions cibles neurologiques",
+          "subsections": [
+            {
+              "subsection_id": "SS4.1.1",
+              "title": "Inhibition SERT (recapture sérotonine)",
+              "objective": "Détailer le mécanisme antidépresseur",
+              "key_terms": [
+                "SERT",
+                "sérotonine",
+                "antidépresseur",
+                "inhibition"
+              ],
+              "kb_queries": [
+                "mesembrine SERT inhibition serotonin"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS4.1.2",
+              "title": "Inhibition PDE4 et autres cibles",
+              "objective": "Explorer mécanismes complémentaires",
+              "key_terms": [
+                "PDE4",
+                "phosphodiestérase",
+                "cognition"
+              ],
+              "kb_queries": [
+                "mesembrine PDE4 inhibition mechanism"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S4.2",
+          "title": "Pharmacocinétique et métabolisme",
+          "subsections": [
+            {
+              "subsection_id": "SS4.2.1",
+              "title": "Absorption, distribution, métabolisme",
+              "objective": "Étudier le devenir des alcaloïdes",
+              "key_terms": [
+                "pharmacocinétique",
+                "métabolisme",
+                "biodisponibilité"
+              ],
+              "kb_queries": [
+                "Sceletium pharmacokinetics metabolism"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS4.2.2",
+              "title": "Interactions médicamenteuses potentielles",
+              "objective": "Évaluer les risques combinatoires",
+              "key_terms": [
+                "interaction",
+                "médicament",
+                "sécurité"
+              ],
+              "kb_queries": [
+                "Sceletium drug interactions safety"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C5",
+      "title": "Sourcing, production et enjeux de qualité",
+      "role_in_argument": "Évaluer faisabilité et impact des modes de production",
+      "sections": [
+        {
+          "section_id": "S5.1",
+          "title": "Options de production et contrôle qualité",
+          "subsections": [
+            {
+              "subsection_id": "SS5.1.1",
+              "title": "Standardisation et monographies (pharmacopées)",
+              "objective": "Examiner les normes de qualité",
+              "key_terms": [
+                "standardisation",
+                "pharmacopée",
+                "monographie"
+              ],
+              "kb_queries": [
+                "Sceletium standardization pharmacopoeia"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS5.1.2",
+              "title": "Cultivars sélectionnés et agriculture durable",
+              "objective": "Présenter avancées domestication",
+              "key_terms": [
+                "cultivar",
+                "agriculture",
+                "durable"
+              ],
+              "kb_queries": [
+                "Sceletium cultivation sustainable agriculture"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S5.2",
+          "title": "Défis techniques et économiques",
+          "subsections": [
+            {
+              "subsection_id": "SS5.2.1",
+              "title": "Synthèse chimique des alcaloïdes",
+              "objective": "Évaluer faisabilité synthétique",
+              "key_terms": [
+                "synthèse",
+                "chimie",
+                "production"
+              ],
+              "kb_queries": [
+                "mesembrine total synthesis"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS5.2.2",
+              "title": "Variabilité et stabilité des matières premières",
+              "objective": "Analyser problèmes conservation",
+              "key_terms": [
+                "variabilité",
+                "stabilité",
+                "conservation"
+              ],
+              "kb_queries": [
+                "Sceletium alkaloid stability storage"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C6",
+      "title": "Effets psychoactifs et perspectives thérapeutiques",
+      "role_in_argument": "Articuler données précliniques aux applications cliniques",
+      "sections": [
+        {
+          "section_id": "S6.1",
+          "title": "Profil psychoactif et études cliniques",
+          "subsections": [
+            {
+              "subsection_id": "SS6.1.1",
+              "title": "Effets sur l'humeur : dépression et anxiété",
+              "objective": "Analyser données cliniques existantes",
+              "key_terms": [
+                "dépression",
+                "anxiété",
+                "clinical"
+              ],
+              "kb_queries": [
+                "Sceletium clinical trial depression anxiety"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS6.1.2",
+              "title": "Cognition, vigilance et potentiel nootropique",
+              "objective": "Explorer effets cognitifs",
+              "key_terms": [
+                "cognition",
+                "nootropique",
+                "vigilance"
+              ],
+              "kb_queries": [
+                "Sceletium cognitive effects nootropic"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S6.2",
+          "title": "Articulation usage traditionnel - application moderne",
+          "subsections": [
+            {
+              "subsection_id": "SS6.2.1",
+              "title": "Validation scientifique des usages historiques",
+              "objective": "Examiner comment science explique usages",
+              "key_terms": [
+                "validation",
+                "tradition",
+                "science"
+              ],
+              "kb_queries": [
+                "traditional use scientific validation Sceletium"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS6.2.2",
+              "title": "Sécurité, effets indésirables et limites",
+              "objective": "Bilan critique du profil sécurité",
+              "key_terms": [
+                "sécurité",
+                "effets indésirables",
+                "toxicité"
+              ],
+              "kb_queries": [
+                "Sceletium safety adverse effects"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C7",
+      "title": "Enjeux juridiques, éthiques et de biopiraterie",
+      "role_in_argument": "Mettre en lumière défis éthiques de la commercialisation",
+      "sections": [
+        {
+          "section_id": "S7.1",
+          "title": "Cadres réglementaires et brevets",
+          "subsections": [
+            {
+              "subsection_id": "SS7.1.1",
+              "title": "Statut légal, conventions (CDB, Nagoya)",
+              "objective": "Examiner lois et cas propriété intellectuelle",
+              "key_terms": [
+                "Nagoya",
+                "CBD",
+                "biopiraterie",
+                "réglementation"
+              ],
+              "kb_queries": [
+                "Sceletium Nagoya Protocol biopiracy patents"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS7.1.2",
+              "title": "Commercialisation et circuits de distribution",
+              "objective": "Décrire le marché et produits",
+              "key_terms": [
+                "Zembrin",
+                "commercialisation",
+                "marché"
+              ],
+              "kb_queries": [
+                "Sceletium commercial products Zembrin market"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S7.2",
+          "title": "Éthique de la recherche et justice cognitive",
+          "subsections": [
+            {
+              "subsection_id": "SS7.2.1",
+              "title": "Consentement préalable et partage équitable",
+              "objective": "Appliquer principes éthiques au cas",
+              "key_terms": [
+                "consentement",
+                "partage bénéfices",
+                "PIK"
+              ],
+              "kb_queries": [
+                "traditional knowledge benefit sharing ethics"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS7.2.2",
+              "title": "Reconnaissance des savoirs traditionnels",
+              "objective": "Discuter citation et compensation",
+              "key_terms": [
+                "reconnaissance",
+                "citation",
+                "savoirs traditionnels"
+              ],
+              "kb_queries": [
+                "acknowledging traditional knowledge research"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "chapter_id": "C8",
+      "title": "Synthèse, perspectives et conclusion",
+      "role_in_argument": "Intégrer résultats et proposer regard critique",
+      "sections": [
+        {
+          "section_id": "S8.1",
+          "title": "Remise en cause paradigmes épistémologiques",
+          "subsections": [
+            {
+              "subsection_id": "SS8.1.1",
+              "title": "Science réductionniste vs savoirs holistiques",
+              "objective": "Analyser limites approche pharmacologique",
+              "key_terms": [
+                "réductionnisme",
+                "holisme",
+                "épistémologie"
+              ],
+              "kb_queries": [
+                "reductionism vs holistic approach ethnopharmacology"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS8.1.2",
+              "title": "Lacunes et nouvelles questions interdisciplinaires",
+              "objective": "Identifier zones d'ombre, proposer agenda",
+              "key_terms": [
+                "lacunes",
+                "recherche future",
+                "questions"
+              ],
+              "kb_queries": [
+                "future research directions Sceletium"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        },
+        {
+          "section_id": "S8.2",
+          "title": "Conclusion générale et horizons",
+          "subsections": [
+            {
+              "subsection_id": "SS8.2.1",
+              "title": "Contribution ethno-psycho-pharmacologie critique",
+              "objective": "Résumer apport spécifique",
+              "key_terms": [
+                "contribution",
+                "synthèse",
+                "interdisciplinarité"
+              ],
+              "kb_queries": [
+                "ethnopharmacology critical approach contribution"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            },
+            {
+              "subsection_id": "SS8.2.2",
+              "title": "Perspectives : conservation, thérapie, justice",
+              "objective": "Proposer recommandations et voies avenir",
+              "key_terms": [
+                "perspectives",
+                "recommandations",
+                "avenir"
+              ],
+              "kb_queries": [
+                "Sceletium conservation therapy future"
+              ],
+              "min_sources": 3,
+              "candidate_sources": []
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

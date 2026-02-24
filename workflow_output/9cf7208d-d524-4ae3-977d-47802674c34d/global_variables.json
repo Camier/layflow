@@ -1,0 +1,740 @@
+{
+  "thesis_topic": "Sceletium tortuosum (kanna/kougoed) : vers une ethno-psycho-pharmacologie critique, de la plante à la gouvernance",
+  "thesis_language": "fr",
+  "thesis_degree": "PhD",
+  "thesis_format": "manuscript",
+  "discipline_hint": "Ethnopharmacologie",
+  "granularity_target": 3,
+  "target_length_pages": 250,
+  "citation_style": "APA",
+  "min_sources_per_subsection": 3,
+  "min_sources_per_chapter": 12,
+  "max_redundancy_ratio": 0.7,
+  "requirements": "```json\n{\n    \"research_area\": \"Ethnopharmacologie critique\",\n    \"provisional_research_question\": \"Comment une approche ethno-psycho-pharmacologique critique de Sceletium tortuosum (kanna/kougoed), intégrant les dimensions botaniques, chimiques, pharmacologiques, historiques et de gouvernance, permet-elle de dépasser une vision réductrice de la plante pour proposer un cadre éthique et épistémologique renouvelé de son usage et de sa régulation ?\",\n    \"thesis_type\": \"mixed\",\n    \"scope\": {\n        \"in_scope\": [\n            \"Usages historiques et contemporains de Sceletium tortuosum par les peuples Khoi-San et leurs héritiers culturels.\",\n            \"Botanique, taxonomie, écologie et phénologie de Sceletium tortuosum.\",\n            \"Phytochimie des alcaloïdes de Sceletium (mesembrine, mesembrenone, demethoxy-mesembrenone, etc.) et variabilité.\",\n            \"Pharmacologie mécanistique (cibles SERT, PDE4, interactions avec d'autres systèmes de neurotransmission).\",\n            \"Évidence préclinique (études in vitro, in vivo sur modèles animaux) et clinique (études humaines disponibles) sur les effets psychoactifs et thérapeutiques.\",\n            \"Sourcing, méthodes de préparation traditionnelles et modernes, standardisation et contrôle qualité des produits.\",\n            \"Gouvernance juridique et éthique : mise en œuvre du Protocole de Nagoya, risques de biopiraterie, modèles de partage des avantages (Access and Benefit Sharing - ABS).\",\n            \"Analyse critique des discours scientifiques, commerciaux et traditionnels sur la plante.\",\n            \"Synthèse épistémologique visant à intégrer les savoirs pour une ethnopharmacologie critique.\"\n        ],\n        \"out_of_scope\": [\n            \"Étude comparative approfondie avec d'autres plantes psychoactives non directement liées à la problématique de Sceletium.\",\n            \"Développement expérimental de nouveaux composés dérivés ou synthèse chimique avancée.\",\n            \"Essais cliniques de phase III ou IV non publiés et non accessibles.\",\n            \"Histoire générale des peuples Khoi-San non centrée sur l'usage de Sceletium.\",\n            \"Législation détaillée des pays hors du cadre du Protocole de Nagoya et de l'Afrique du Sud.\",\n            \"Aspects purement agronomiques de culture à grande échelle non liés à la qualité ou à l'éthique.\"\n        ]\n    },\n    \"mandatory_components\": [\n        \"Introduction posant le cadre de l'ethnopharmacologie critique.\",\n        \"Chapitre de revue de littérature systématique ou scoping sur Sceletium tortuosum.\",\n        \"Chapitre méthodologique explicitant l'approche critique et interdisciplinaire.\",\n        \"Chapitre(s) de résultats empiriques ou d'analyse critique (selon la nature des données recueillies).\",\n        \"Chapitre de discussion intégrant les dimensions ethnographique, pharmacologique et de gouvernance.\",\n        \"Conclusion proposant un cadre renouvelé et des recommandations.\",\n        \"Bibliographie exhaustive en style APA.\",\n        \"Annexes potentielles (tableaux de composés, extraits d'entretiens, documents juridiques).\"\n    ],\n    \"structure_preferences\": {\n        \"format\": \"manuscript\",\n        \"language\": \"fr\",\n        \"target_length_pages\": 250,\n        \"citation_style\": \"APA\",\n        \"chapter_depth\": 3,\n        \"preferred_structure\": [\n            \"Introduction Générale\",\n            \"Cadre Théorique & Méthodologie de l'Ethnopharmacologie Critique\",\n            \"Chapitre 1 : Sceletium tortuosum - De la plante au savoir (Botanique, Écologie, Histoire des usages Khoi-San)\",\n            \"Chapitre 2 : De la matière à la molécule (Phytochimie, Variabilité, Standardisation)\",\n            \"Chapitre 3 : Des mécanismes aux effets (Pharmacologie, Évidence Préclinique et Clinique)\",\n            \"Chapitre 4 : Du local au global (Gouvernance, Éthique, Enjeux du Protocole de Nagoya)\",\n            \"Discussion Générale : Synthèse Critique et Perspectives\",\n            \"Conclusion Générale et Recommandations\"\n        ]\n    },\n    \"quality_gates\": {\n        \"min_sources_per_subsection\": 3,\n        \"min_sources_per_chapter\": 12,\n        \"granularity_target\": 3,\n        \"evidence_policy\": \"no-claim-without-evidence\"\n    },\n    \"interconnection_policy\": {\n        \"allowed_bridge_types\": [\"methodologique\", \"causal\", \"epistemique\", \"historique\", \"gouvernance\"],\n        \"subtlety_target\": \"medium-high\",\n        \"avoid_obvious_transitions\": true,\n        \"max_repeated_bridge_pattern\": 2\n    },\n    \"coverage_plan\": {\n        \"core_axes_min\": 8,\n        \"optional_axes_max\": 4,\n        \"blind_spots_to_monitor\": [\"Économie politique des chaînes d'approvisionnement\", \"Perception et usage contemporain en dehors du cadre traditionnel\", \"Interactions médicamenteuses spécifiques non documentées\", \"Détournements et usages récréatifs non régulés\"]\n    },\n    \"assumptions\": [\n        \"assumed: Le doctorat suit un format standard de thèse par articles ou monographique, avec soutenance.\",\n        \"assumed: L'accès à la littérature scientifique et aux bases de données est garanti.\",\n        \"assumed: Un accès éthique à des informateurs ou des sources concernant les savoirs Khoi-San est possible et sera négocié.\",\n        \"assumed: La longueur cible de 250 pages est pour le corps du texte (hors annexes/bibliographie).\",\n        \"assumed: Le candidat a ou développera des compétences de base en analyse critique de textes et en synthèse interdisciplinaire.\"\n    ],\n    \"risks\": [\n        \"Difficulté d'accès à des sources primaires sur les savoirs Khoi-San (secret, disparition).\",\n        \"Littérature scientifique parfois limitée ou de qualité variable sur certains aspects (études cliniques).\",\n        \"Complexité et évolution rapide du cadre juridique international (Nagoya).\",\n        \"Risque de fragmentation du discours en raison de l'interdisciplinarité.\",\n        \"Biais potentiels dans l'interprétation des données historiques et ethnographiques.\",\n        \"Sensibilité des discussions sur la biopiraterie et l'appropriation culturelle.\"\n    ],\n    \"output_contract\": {\n        \"final_product\": \"Manuscrit de thèse en français.\",\n        \"deliverables\": [\"Manuscrit complet (PDF)\", \"Bibliographie formatée APA\", \"Résumés en français et anglais\", \"Potentiellement : articles soumis/publiés dérivés des chapitres.\"],\n        \"formatting_rules\": \"Respect des normes de l'établissement d'accueil, citations APA, pagination, table des matières détaillée.\",\n        \"originality_requirement\": \"Contribution originale à l'ethnopharmacologie critique par l'intégration systématique des dimensions de gouvernance à l'étude de Sceletium.\",\n        \"defense_readiness_criteria\": \"Manuscrit achevé, validé par le directeur, contributions claires identifiées, capacité à défendre la méthodologie critique et les conclusions.\"\n    }\n}\n```",
+  "seed_axes_json": "{\n  \"seed_axes\": [\n    {\n      \"axis_id\": \"AXIS_01\",\n      \"label\": \"Ethnographie historique et contemporaine des usages Khoi-San\",\n      \"description\": \"Documentation et analyse critique des pratiques, rituels, savoirs et représentations liés à Sceletium tortuosum chez les peuples Khoi-San et leurs héritiers, dans une perspective historique et actuelle.\",\n      \"synonyms\": [\"usages traditionnels\", \"savoirs autochtones\", \"ethnobotanique Khoi-San\", \"kougoed\"],\n      \"signals_to_look_for\": [\"récits de voyageurs\", \"archives coloniales\", \"témoignages oraux\", \"études ethnographiques récentes\", \"mention de préparations (fermentation, séchage)\", \"contextes d'usage (chasse, social, rituel)\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" AND (Khoi OR San OR Khoisan) AND (traditional use OR ethnobotany)\",\n        \"\\\"kougoed\\\" OR \\\"kanna\\\" AND (history OR ethnography)\",\n        \"\\\"indigenous knowledge\\\" AND \\\"Sceletium\\\" AND South Africa\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_02\",\n      \"label\": \"Botanique systématique, écologie et conservation de Sceletium\",\n      \"description\": \"Taxonomie, morphologie, distribution géographique, conditions écologiques, phénologie et statut de conservation de Sceletium tortuosum et espèces apparentées.\",\n      \"synonyms\": [\"taxonomie\", \"distribution\", \"écophysiologie\", \"Aizoaceae\", \"plante succulente\"],\n      \"signals_to_look_for\": [\"descriptions botaniques\", \"cartes de distribution\", \"données climatiques\", \"phénologie (floraison)\", \"menaces (surpâturage, cueillette)\", \"cultivar\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" AND (taxonomy OR distribution OR ecology)\",\n        \"\\\"Sceletium\\\" AND (conservation status OR threatened)\",\n        \"\\\"Aizoaceae\\\" AND \\\"Sceletium\\\" AND (morphology OR phenology)\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_03\",\n      \"label\": \"Phytochimie et variabilité des alcaloïdes de Sceletium\",\n      \"description\": \"Identification, structure, biosynthèse et quantification des alcaloïdes psychoactifs (mesembrine, mesembrenone, etc.) ; facteurs de variabilité (génotype, phénotype, environnement, préparation).\",\n      \"synonyms\": [\"alcaloïdes\", \"mesembrine\", \"mesembrenone\", \"profil chimique\", \"chimiodiversité\", \"méthodes d'analyse\"],\n      \"signals_to_look_for\": [\"chromatographies (HPLC, GC-MS)\", \"spectroscopies (NMR)\", \"teneurs en alcaloïdes\", \"variabilité intra/inter-spécifique\", \"effet de la fermentation\", \"métabolites secondaires\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" alkaloids\\\" AND (HPLC OR GC-MS OR quantification)\",\n        \"\\\"mesembrine\\\" OR \\\"mesembrenone\\\" AND (biosynthesis OR variability)\",\n        \"\\\"Sceletium tortuosum\\\" AND (phytochemistry OR chemical profile)\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_04\",\n      \"label\": \"Pharmacologie mécanistique : cibles moléculaires et voies de signalisation\",\n      \"description\": \"Étude des interactions des alcaloïdes de Sceletium avec leurs cibles biologiques (SERT, PDE4, récepteurs), mécanismes d'action au niveau cellulaire et intégration des voies de signalisation.\",\n      \"synonyms\": [\"mécanisme d'action\", \"inhibition de la recapture de la sérotonine\", \"phosphodiestérase 4\", \"neurotransmission\", \"études in vitro\"],\n      \"signals_to_look_for\": [\"binding assays\", \"tests d'activité enzymatique\", \"études sur cellules cultivées\", \"affinité pour les transporteurs\", \"interactions avec d'autres systèmes (cholinergique, glutamatergique)\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" AND (SERT OR \\\"serotonin transporter\\\" OR PDE4)\",\n        \"\\\"mesembrine\\\" AND (mechanism of action OR binding affinity)\",\n        \"\\\"Sceletium tortuosum\\\" AND (pharmacology OR molecular target)\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_05\",\n      \"label\": \"Évidence préclinique : modèles animaux d'activité psychoactive et thérapeutique\",\n      \"description\": \"Évaluation des effets comportementaux, neurochimiques et potentiellement thérapeutiques (anxiolytique, antidépresseur, cognitif) de Sceletium ou de ses extraits dans des modèles animaux.\",\n      \"synonyms\": [\"études in vivo\", \"modèles animaux\", \"tests comportementaux\", \"effets psychoactifs\", \"activité pharmacologique\"],\n      \"signals_to_look_for\": [\"tests de labyrinthe\", \"tests de nage forcée\", \"modèles d'anxiété/dépression\", \"dosages neurochimiques\", \"toxicité aiguë/subchronique\", \"dose-réponse\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" AND (animal study OR preclinical OR in vivo)\",\n        \"\\\"Sceletium\\\" AND (anxiolytic OR antidepressant) AND (rat OR mouse)\",\n        \"\\\"mesembrine\\\" AND (behavioral effects OR animal model)\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_06\",\n      \"label\": \"Évidence clinique et études chez l'humain\",\n      \"description\": \"Revue et analyse critique des essais cliniques, études observationnelles et rapports de cas évaluant la sécurité, la tolérance et l'efficacité de Sceletium chez l'humain pour des indications psychologiques ou cognitives.\",\n      \"synonyms\": [\"essais cliniques\", \"études humaines\", \"sécurité\", \"efficacité\", \"supplément\", \"nutraceutique\"],\n      \"signals_to_look_for\": [\"essais randomisés contrôlés\", \"études pilotes\", \"échelles d'évaluation (HAMD, STAI)\", \"effets secondaires\", \"doses utilisées\", \"populations étudiées\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" AND (clinical trial OR human study)\",\n        \"\\\"Sceletium\\\" AND (anxiety OR stress OR mood) AND human\",\n        \"\\\"Zembrin\\\" (marque déposée) AND clinical\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_07\",\n      \"label\": \"Sourcing, préparation traditionnelle et standardisation industrielle\",\n      \"description\": \"Analyse des chaînes d'approvisionnement (cueillette sauvage vs. culture), des méthodes de préparation traditionnelles (fermentation) et des processus industriels de standardisation et contrôle qualité des produits commerciaux.\",\n      \"synonyms\": [\"approvisionnement\", \"culture\", \"fermentation\", \"contrôle qualité\", \"extrait standardisé\", \"bonnes pratiques agricoles\"],\n      \"signals_to_look_for\": [\"protocoles de fermentation\", \"méthodes d'extraction\", \"spécifications de produit\", \"teneur garantie en alcaloïdes\", \"traçabilité\", \"agriculture durable\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" AND (cultivation OR harvesting OR fermentation)\",\n        \"\\\"Sceletium tortuosum\\\" AND (standardization OR quality control)\",\n        \"\\\"kanna\\\" AND (extract OR product) AND (analysis OR specification)\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_08\",\n      \"label\": \"Gouvernance, éthique et mise en œuvre du Protocole de Nagoya\",\n      \"description\": \"Examen du cadre juridique national et international (CBD, Protocole de Nagoya) régissant l'accès aux ressources génétiques et le partage des avantages (APA) liés à Sceletium ; analyse des risques de biopiraterie et des modèles éthiques.\",\n      \"synonyms\": [\"Protocole de Nagoya\", \"APA/ABS\", \"biopiraterie\", \"ressources génétiques\", \"consentement préalable en connaissance de cause\", \"partage des avantages\"],\n      \"signals_to_look_for\": [\"études de cas APA\", \"litiges sur la propriété intellectuelle\", \"politiques nationales sud-africaines\", \"contrats de recherche\", \"implication des communautés\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" AND (Nagoya Protocol OR access and benefit sharing)\",\n        \"\\\"biopiracy\\\" AND \\\"South Africa\\\" AND (plant OR traditional knowledge)\",\n        \"\\\"genetic resources\\\" AND \\\"Sceletium tortuosum\\\" AND governance\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_09\",\n      \"label\": \"Analyse critique des discours et épistémologie des savoirs\",\n      \"description\": \"Déconstruction et analyse comparative des discours (scientifique, commercial, traditionnel, régulateur) sur Sceletium ; réflexion épistémologique sur la production et l'intégration des savoirs dans le champ de l'ethnopharmacologie critique.\",\n      \"synonyms\": [\"discours\", \"épistémologie\", \"savoir scientifique\", \"savoir autochtone\", \"constructivisme\", \"analyse critique\"],\n      \"signals_to_look_for\": [\"études de discours\", \"analyse de contenu marketing\", \"tensions épistémologiques\", \"publications interdisciplinaires\", \"théorie de l'ethnopharmacologie\"],\n      \"suggested_queries\": [\n        \"\\\"critical ethnopharmacology\\\" AND (discourse OR epistemology)\",\n        \"\\\"Sceletium\\\" AND (marketing OR representation) AND discourse analysis\",\n        \"\\\"traditional knowledge\\\" AND \\\"scientific knowledge\\\" AND integration\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_10\",\n      \"label\": \"Économie politique des marchés et usages contemporains\",\n      \"description\": \"Cartographie des acteurs, des flux commerciaux (local, national, international), des prix et des modes de consommation contemporains de Sceletium (supplément, usage récréatif, détournement), incluant les plateformes en ligne.\",\n      \"synonyms\": [\"marché\", \"commerce\", \"chaîne de valeur\", \"usage récréatif\", \"e-commerce\", \"économie politique\"],\n      \"signals_to_look_for\": [\"études de marché\", \"prix\", \"sites web de vente\", \"forums de discussion en ligne\", \"régulation des compléments alimentaires\", \"tourisme ethnobotanique\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" AND (market OR trade OR commerce)\",\n        \"\\\"kanna\\\" AND (online sale OR recreational use)\",\n        \"\\\"nutraceutical market\\\" AND \\\"South Africa\\\" AND Sceletium\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_11\",\n      \"label\": \"Propriété intellectuelle et innovation dérivée de Sceletium\",\n      \"description\": \"Recensement et analyse des brevets, marques déposées (ex: Zembrin) et autres droits de propriété intellectuelle portant sur Sceletium, ses composés, ses extraits ou leurs utilisations ; implications pour l'innovation et l'équité.\",\n      \"synonyms\": [\"brevets\", \"marques\", \"propriété intellectuelle\", \"innovation\", \"développement de produit\"],\n      \"signals_to_look_for\": [\"numéros de brevet\", \"dépôts de marque\", \"licences\", \"litiges en PI\", \"revendications d'invention\", \"bioprospection\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" AND (patent OR intellectual property)\",\n        \"\\\"Zembrin\\\" AND trademark OR patent\",\n        \"\\\"mesembrine\\\" AND patent application\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_12\",\n      \"label\": \"Interactions médicamenteuses et profil de sécurité en conditions réelles\",\n      \"description\": \"Examen des données disponibles sur les interactions potentielles entre Sceletium et les médicaments (notamment psychotropes : ISRS, IMAO), ainsi que des rapports d'effets indésirables et de sécurité à long terme.\",\n      \"synonyms\": [\"interactions\", \"sécurité\", \"effets indésirables\", \"pharmacovigilance\", \"contre-indications\"],\n      \"signals_to_look_for\": [\"études d'interaction in vitro/in vivo\", \"rapports de cas d'effets secondaires\", \"avis des agences de santé\", \"données de pharmacovigilance\", \"mises en garde\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" AND (drug interaction OR safety OR adverse effect)\",\n        \"\\\"kanna\\\" AND (SSRI OR MAOI) AND interaction\",\n        \"\\\"Sceletium tortuosum\\\" AND pharmacovigilance\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_13\",\n      \"label\": \"Méthodologies pour une recherche interdisciplinaire et éthique\",\n      \"description\": \"Développement et justification de méthodologies adaptées à l'étude critique et interdisciplinaire de Sceletium, intégrant des approches qualitatives (ethnographie), quantitatives (revue systématique) et des considérations éthiques de recherche.\",\n      \"synonyms\": [\"méthodologie interdisciplinaire\", \"éthique de la recherche\", \"méthodes mixtes\", \"revue systématique\", \"approche critique\"],\n      \"signals_to_look_for\": [\"cadres méthodologiques\", \"protocoles de recherche éthique\", \"guides pour le travail avec les communautés\", \"méthodes de synthèse de littérature\", \"réflexivité\"],\n      \"suggested_queries\": [\n        \"\\\"interdisciplinary research\\\" AND ethnopharmacology\",\n        \"\\\"research ethics\\\" AND (indigenous communities OR traditional knowledge)\",\n        \"\\\"systematic review\\\" AND (medicinal plants OR psychoactive plants)\"\n      ]\n    }\n  ],\n  \"axis_relations\": [\n    {\n      \"from_axis\": \"AXIS_01\",\n      \"to_axis\": \"AXIS_07\",\n      \"bridge_type\": \"historique\",\n      \"non_obvious_angle\": \"La transformation des méthodes de préparation (ex: fermentation traditionnelle) en protocoles industriels de standardisation peut entraîner une perte de sens culturel et une réification du savoir, réduit à un paramètre chimique.\",\n      \"why_it_matters\": \"Montre comment les processus de modernisation et de commercialisation peuvent décontextualiser et altérer les pratiques traditionnelles, un enjeu central pour une gouvernance éthique.\"\n    },\n    {\n      \"from_axis\": \"AXIS_03\",\n      \"to_axis\": \"AXIS_08\",\n      \"bridge_type\": \"gouvernance\",\n      \"non_obvious_angle\": \"La variabilité chimique naturelle de la plante, souvent présentée comme un défi pour la standardisation, peut être instrumentalisée pour justifier des brevets sur des profils ou des cultivars 'stables', créant ainsi de nouveaux objets de propriété intellectuelle à partir d'une ressource collective.\",\n      \"why_it_matters\": \"Éclaire le lien entre les caractéristiques scientifiques (variabilité) et les mécanismes d'appropriation économique (brevets), cœur des débats sur la biopiraterie.\"\n    },\n    {\n      \"from_axis\": \"AXIS_04\",\n      \"to_axis\": \"AXIS_09\",\n      \"bridge_type\": \"epistemique\",\n      \"non_obvious_angle\": \"La focalisation de la pharmacologie sur des cibles moléculaires isolées (SERT, PDE4) construit un discours réductionniste sur l'effet de la plante, qui peut entrer en tension avec les explications holistes des savoirs traditionnels, influençant ainsi la régulation (médicament vs. supplément).\",\n      \"why_it_matters\": \"Révele comment les paradigmes scientifiques dominants façonnent la compréhension et la catégorisation légale de la plante, marginalisant d'autres formes de savoir.\"\n    },\n    {\n      \"from_axis\": \"AXIS_06\",\n      \"to_axis\": \"AXIS_10\",\n      \"bridge_type\": \"causal\",\n      \"non_obvious_angle\": \"La publication d'études cliniques (même préliminaires) avec des résultats positifs agit comme un puissant moteur pour la demande du marché et la valorisation commerciale, potentiellement en avance sur une compréhension robuste des risques à long terme.\",\n      \"why_it_matters\": \"Démontre l'impact direct de la production de connaissances scientifiques sur les dynamiques économiques et les pratiques de consommation, avec des implications éthiques.\"\n    },\n    {\n      \"from_axis\": \"AXIS_02\",\n      \"to_axis\": \"AXIS_08\",\n      \"bridge_type\": \"gouvernance\",\n      \"non_obvious_angle\": \"La distribution géographique restreinte de Sceletium et son statut écologique en font une ressource stratégique dont le contrôle (via la régulation de l'accès aux zones de cueillette ou aux semences) est un enjeu de pouvoir entre États, entreprises et communautés.\",\n      \"why_it_matters\": \"Lien crucial entre l'écologie de la plante et les mécanismes",
+  "seed_axes": [],
+  "axes_count": 0,
+  "loop_idx": 0,
+  "chapter_idx": 1,
+  "subsection_idx": 0,
+  "chapters_list": [
+    {
+      "chapter_id": "intro",
+      "title": "Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum",
+      "role_in_argument": "Poser le problème, définir le cadre de l'ethnopharmacologie critique, présenter la question de recherche et justifier son importance. Annoncer la structure et la démarche de la thèse.",
+      "goal": "Établir le contexte interdisciplinaire, la pertinence scientifique et sociétale de l'étude, et formuler clairement la problématique centrale.",
+      "expected_length_pages": 20,
+      "key_questions": [
+        "Quels sont les enjeux épistémologiques et éthiques d'une étude sur une plante psychoactive comme Sceletium tortuosum ?",
+        "Pourquoi une approche 'critique' est-elle nécessaire pour dépasser les visions réductrices (exclusivement botanique, chimique ou commerciale) ?",
+        "Comment la question de recherche proposée intègre-t-elle les dimensions multiples (botanique, chimique, pharmacologique, historique, de gouvernance) ?"
+      ],
+      "inputs_needed": [
+        "Revue de la littérature sur l'ethnopharmacologie critique et les études sur les plantes psychoactives.",
+        "Analyse préliminaire des discours dominants sur Sceletium tortuosum (scientifique, commercial, traditionnel)."
+      ],
+      "expected_outputs": [
+        "Cadrage théorique et épistémologique clair.",
+        "Problématique affinée et hypothèses de travail.",
+        "Carte argumentative de la thèse."
+      ],
+      "depends_on": [],
+      "coverage_axes": [
+        "synthese_critique"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "methodologique",
+        "rationale": "L'introduction pose le 'pourquoi' de l'approche critique. Le chapitre suivant doit immédiatement en détailler le 'comment' en exposant le cadre théorique et méthodologique qui opérationnalise cette posture.",
+        "subtlety_note": "Transition attendue mais essentielle pour ancrer la démarche scientifique."
+      }
+    },
+    {
+      "chapter_id": "cadre_methodo",
+      "title": "Cadre Théorique et Méthodologie de l'Ethnopharmacologie Critique",
+      "role_in_argument": "Expliciter et justifier le cadre interdisciplinaire et la méthodologie mixte adoptée. Définir les concepts clés et les outils d'analyse.",
+      "goal": "Fournir une boussole méthodologique robuste pour l'analyse critique et intégrative des données hétérogènes sur Sceletium tortuosum.",
+      "expected_length_pages": 25,
+      "key_questions": [
+        "Quels sont les fondements théoriques de l'ethnopharmacologie critique ?",
+        "Comment articuler de manière cohérente des méthodes issues des sciences naturelles (revue systématique, analyse de données) et des sciences humaines et sociales (analyse de discours, approche historique critique) ?",
+        "Quels critères d'évaluation et d'intégration des savoirs (traditionnels, scientifiques) seront appliqués ?"
+      ],
+      "inputs_needed": [
+        "Littérature sur les méthodologies de recherche interdisciplinaire et critique.",
+        "Réflexion sur les protocoles éthiques pour l'accès aux savoirs traditionnels (Protocole de Nagoya, consentement préalable en connaissance de cause)."
+      ],
+      "expected_outputs": [
+        "Cadre méthodologique détaillé et reproductible.",
+        "Grille d'analyse critique pour les chapitres suivants.",
+        "Plan de gestion des données et considérations éthiques validé."
+      ],
+      "depends_on": [
+        "intro"
+      ],
+      "coverage_axes": [
+        "synthese_critique"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "historique",
+        "rationale": "Une fois la méthode établie, l'analyse doit commencer par le contexte d'origine de la plante et de ses usages, fondant ainsi la légitimité et la profondeur historique des savoirs étudiés.",
+        "subtlety_note": "Transition naturelle de la théorie vers la première application empirique sur l'objet d'étude."
+      }
+    },
+    {
+      "chapter_id": "ch1",
+      "title": "Sceletium tortuosum : De la plante au savoir. Botanique, écologie et histoire des usages Khoi-San",
+      "role_in_argument": "Établir les fondements matériels et culturels de l'objet d'étude. Documenter son identité botanique, son environnement et ses usages historiques et contemporains.",
+      "goal": "Fournir une base factuelle solide sur la plante et son contexte socio-culturel primaire, contrer les approches décontextualisées.",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Quelles sont les caractéristiques botaniques, taxonomiques et écologiques de S. tortuosum ?",
+        "Comment les peuples Khoi-San et leurs héritiers ont-ils historiquement utilisé et préparé la plante (kougoed) ?",
+        "Quels sont les rôles sociaux, culturels et thérapeutiques attribués à la plante dans ces contextes ?"
+      ],
+      "inputs_needed": [
+        "Données de littérature botanique et écologique.",
+        "Sources historiques (récits de voyageurs, archives).",
+        "Données ethnographiques contemporaines (si accès obtenu) ou littérature anthropologique secondaire."
+      ],
+      "expected_outputs": [
+        "Portrait complet de S. tortuosum dans son milieu.",
+        "Cartographie documentée des usages traditionnels.",
+        "Identification des points de tension entre savoirs traditionnels et représentations externes."
+      ],
+      "depends_on": [
+        "cadre_methodo"
+      ],
+      "coverage_axes": [
+        "usages_KhoiSan",
+        "botanique_taxonomie_ecologie"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "causal",
+        "rationale": "La compréhension des usages traditionnels et de la plante vivante conduit naturellement à s'interroger sur sa composition chimique, qui est le substrat matériel de ses effets et le lien vers les sciences pharmacologiques.",
+        "subtlety_note": "Lien logique fort entre la forme biologique et sa composition moléculaire."
+      }
+    },
+    {
+      "chapter_id": "ch2",
+      "title": "De la matière à la molécule : Phytochimie, variabilité et enjeux de standardisation",
+      "role_in_argument": "Analyser la matière première chimique de S. tortuosum, sa variabilité et les défis de sa transformation en produit standardisé, reliant ainsi le naturel au technique.",
+      "goal": "Comprendre comment la composition chimique variable influence les effets et pose des défis pour la reproductibilité et la qualité, tout en critiquant les approches réductionnistes.",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Quels sont les principaux alcaloïdes psychoactifs de S. tortuosum (mesembrine, etc.) et leurs profils dans différentes populations de plantes ?",
+        "Comment les méthodes de préparation traditionnelles et modernes affectent-elles le profil chimique ?",
+        "Quels sont les défis et les implications (scientifiques, commerciales, éthiques) de la standardisation des extraits ?"
+      ],
+      "inputs_needed": [
+        "Revue exhaustive de la littérature phytochimique sur Sceletium.",
+        "Données sur la variabilité intra- et inter-spécifique.",
+        "Normes et protocoles de contrôle qualité des produits commerciaux."
+      ],
+      "expected_outputs": [
+        "Synthèse critique des connaissances phytochimiques.",
+        "Analyse des liens entre préparation, composition et prétendue efficacité.",
+        "Identification des zones d'incertitude et de manipulation potentielle dans la chaîne de valeur."
+      ],
+      "depends_on": [
+        "ch1"
+      ],
+      "coverage_axes": [
+        "phytochimie_alcaloides",
+        "sourcing_standardisation_qualite"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "causal",
+        "rationale": "La connaissance des molécules présentes permet d'aborder la question centrale de leurs mécanismes d'action dans l'organisme, créant un pont direct entre la chimie et la biologie/pharmacologie.",
+        "subtlety_note": "Transition classique en pharmacognosie, mais à traiter de manière critique pour éviter un déterminisme chimique simple."
+      }
+    },
+    {
+      "chapter_id": "ch3",
+      "title": "Des mécanismes aux effets : Pharmacologie, évidence préclinique et clinique",
+      "role_in_argument": "Examiner et évaluer de manière critique les preuves scientifiques des effets de S. tortuosum, de la molécule à l'organisme entier.",
+      "goal": "Établir un état des lieux critique et nuancé de l'évidence pharmacologique, en identifiant les forces, les limites et les biais des recherches existantes.",
+      "expected_length_pages": 35,
+      "key_questions": [
+        "Quels sont les mécanismes d'action pharmacologiques proposés (inhibition de la recapture de la sérotonine, inhibition de la PDE4, etc.) ?",
+        "Que montrent les études précliniques (in vitro, modèles animaux) concernant l'activité et la toxicité ?",
+        "Quelle est la solidité et la portée de l'évidence clinique disponible chez l'humain (anxiété, cognition, humeur) ?"
+      ],
+      "inputs_needed": [
+        "Revue systématique ou scoping de la littérature pharmacologique et clinique.",
+        "Analyse méthodologique critique des études identifiées.",
+        "Données sur les potentiels effets indésirables et interactions."
+      ],
+      "expected_outputs": [
+        "Cartographie critique et hiérarchisée des preuves d'efficacité et de sécurité.",
+        "Identification des lacunes dans la recherche et des biais potentiels (financement, design des études).",
+        "Mise en relation des effets décrits scientifiquement avec les usages traditionnels."
+      ],
+      "depends_on": [
+        "ch2"
+      ],
+      "coverage_axes": [
+        "pharmacologie_mecanistique",
+        "evidence_preclinique_clinique"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "gouvernance",
+        "rationale": "L'analyse des preuves scientifiques, souvent produite dans un contexte d'innovation et de commercialisation, mène directement aux questions de régulation, de propriété et d'équité dans l'exploitation de ces connaissances.",
+        "subtlety_note": "Transition cruciale pour passer du laboratoire au cadre politique et juridique, révélant les enjeux de pouvoir."
+      }
+    },
+    {
+      "chapter_id": "ch4",
+      "title": "Du local au global : Gouvernance, éthique et enjeux du Protocole de Nagoya",
+      "role_in_argument": "Analyser les cadres juridiques et éthiques régissant l'accès, l'utilisation et la commercialisation de S. tortuosum, en se concentrant sur les risques de biopiraterie et les modèles de partage des avantages.",
+      "goal": "Évaluer l'adéquation et la mise en œuvre des mécanismes de gouvernance pour assurer une exploitation juste et durable de S. tortuosum, en accord avec les droits des communautés sources.",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Comment le Protocole de Nagoya et la législation sud-africaine encadrent-ils l'accès aux ressources génétiques et aux savoirs traditionnels associés à S. tortuosum ?",
+        "Quels sont les risques concrets de biopiraterie et d'appropriation culturelle dans ce cas ?",
+        "Quels modèles de partage des avantages (ABS) existent ou pourraient être envisagés pour être efficaces et équitables ?"
+      ],
+      "inputs_needed": [
+        "Analyse documentaire des textes juridiques nationaux et internationaux.",
+        "Étude de cas de brevets ou de produits commerciaux liés à Sceletium.",
+        "Littérature sur les modèles ABS et la justice cognitive."
+      ],
+      "expected_outputs": [
+        "Analyse critique du cadre de gouvernance actuel et de ses lacunes.",
+        "Identification des acteurs, des rapports de force et des points de conflit.",
+        "Proposition d'éléments pour un cadre éthique renouvelé."
+      ],
+      "depends_on": [
+        "ch1",
+        "ch3"
+      ],
+      "coverage_axes": [
+        "gouvernance_juridique_ethique"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "epistemique",
+        "rationale": "Après avoir parcouru tous les aspects factuels (de la plante à la molécule, aux effets, à la régulation), la discussion doit opérer une synthèse critique de ces connaissances éparses pour construire un cadre de compréhension intégré et renouvelé.",
+        "subtlety_note": "Transition synthétique et réflexive, cœur de la contribution 'critique' de la thèse."
+      }
+    },
+    {
+      "chapter_id": "discussion",
+      "title": "Discussion Générale : Synthèse critique et perspectives pour une ethnopharmacologie renouvelée",
+      "role_in_argument": "Intégrer de manière critique les résultats des chapitres précédents pour répondre à la question de recherche. Confronter les différents savoirs et discuter des implications épistémologiques, méthodologiques et pratiques.",
+      "goal": "Produire une interprétation globale et originale qui dépasse les visions disciplinaires cloisonnées et propose un cadre d'analyse renouvelé pour S. tortuosum et au-delà.",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Comment l'approche ethno-psycho-pharmacologique critique permet-elle effectivement de dépasser une vision réductrice de S. tortuosum ?",
+        "Quelles tensions et quelles complémentarités émergent entre les savoirs traditionnels, scientifiques et les régimes de gouvernance ?",
+        "Quelles sont les implications de cette étude pour la recherche future, la pratique clinique potentielle, et les politiques de régulation ?"
+      ],
+      "inputs_needed": [
+        "Synthèse des outputs clés de tous les chapitres précédents.",
+        "Recadrage par rapport au cadre théorique initial et à la littérature plus large en ethnopharmacologie critique."
+      ],
+      "expected_outputs": [
+        "Réponse argumentée et nuancée à la question de recherche.",
+        "Modèle ou cadre conceptuel intégratif pour l'étude critique des plantes psychoactives.",
+        "Identification des limites de l'étude et des voies de recherche futures."
+      ],
+      "depends_on": [
+        "ch1",
+        "ch2",
+        "ch3",
+        "ch4"
+      ],
+      "coverage_axes": [
+        "synthese_critique",
+        "usages_KhoiSan",
+        "botanique_taxonomie_ecologie",
+        "phytochimie_alcaloides",
+        "pharmacologie_mecanistique",
+        "evidence_preclinique_clinique",
+        "gouvernance_juridique_ethique",
+        "sourcing_standardisation_qualite"
+      ],
+      "bridge_to_next": {
+        "bridge_type": "epistemique",
+        "rationale": "La discussion, ayant synthétisé et interprété, doit déboucher sur une conclusion qui formule clairement les apports, les recommandations concrètes et les perspectives ouvertes par le travail.",
+        "subtlety_note": "Transition finale vers la clôture argumentative et opérationnelle du manuscrit."
+      }
+    },
+    {
+      "chapter_id": "conclusion",
+      "title": "Conclusion Générale et Recommandations",
+      "role_in_argument": "Clore l'argumentation en résumant les apports principaux de la thèse, en formulant des recommandations pratiques et éthiques, et en ouvrant sur des perspectives de recherche.",
+      "goal": "Fournir une prise de position claire et des propositions actionnables issues de la recherche, tout en reconnaissant ses limites.",
+      "expected_length_pages": 15,
+      "key_questions": [
+        "Quelle est la contribution originale de cette thèse à l'ethnopharmacologie critique et aux études sur S. tortuosum ?",
+        "Quelles recommandations spécifiques peuvent être faites aux chercheurs, aux décideurs politiques, aux entreprises et aux communautés détentrices de savoirs ?",
+        "Quelles nouvelles questions cette recherche a-t-elle fait émerger ?"
+      ],
+      "inputs_needed": [
+        "Synthèse des conclusions de la discussion générale."
+      ],
+      "expected_outputs": [
+        "Énoncé clair des contributions (théoriques, méthodologiques, pratiques).",
+        "Liste de recommandations hiérarchisées et contextualisées.",
+        "Perspectives de recherche futures bien définies."
+      ],
+      "depends_on": [
+        "discussion"
+      ],
+      "coverage_axes": [
+        "synthese_critique",
+        "gouvernance_juridique_ethique"
+      ],
+      "bridge_to_next": null
+    }
+  ],
+  "chapters_count": 8,
+  "subsections_list": [],
+  "subsections_count": 0,
+  "kb_map": {},
+  "macro_outline": "{\n  \"chapters\": [\n    {\n      \"chapter_id\": \"intro\",\n      \"title\": \"Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum\",\n      \"role_in_argument\": \"Poser le problème, définir le cadre de l'ethnopharmacologie critique, présenter la question de recherche et justifier son importance. Annoncer la structure et la démarche de la thèse.\",\n      \"goal\": \"Établir le contexte interdisciplinaire, la pertinence scientifique et sociétale de l'étude, et formuler clairement la problématique centrale.\",\n      \"expected_length_pages\": 20,\n      \"key_questions\": [\n        \"Quels sont les enjeux épistémologiques et éthiques d'une étude sur une plante psychoactive comme Sceletium tortuosum ?\",\n        \"Pourquoi une approche 'critique' est-elle nécessaire pour dépasser les visions réductrices (exclusivement botanique, chimique ou commerciale) ?\",\n        \"Comment la question de recherche proposée intègre-t-elle les dimensions multiples (botanique, chimique, pharmacologique, historique, de gouvernance) ?\"\n      ],\n      \"inputs_needed\": [\n        \"Revue de la littérature sur l'ethnopharmacologie critique et les études sur les plantes psychoactives.\",\n        \"Analyse préliminaire des discours dominants sur Sceletium tortuosum (scientifique, commercial, traditionnel).\"\n      ],\n      \"expected_outputs\": [\n        \"Cadrage théorique et épistémologique clair.\",\n        \"Problématique affinée et hypothèses de travail.\",\n        \"Carte argumentative de la thèse.\"\n      ],\n      \"depends_on\": [],\n      \"coverage_axes\": [\"synthese_critique\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"methodologique\",\n        \"rationale\": \"L'introduction pose le 'pourquoi' de l'approche critique. Le chapitre suivant doit immédiatement en détailler le 'comment' en exposant le cadre théorique et méthodologique qui opérationnalise cette posture.\",\n        \"subtlety_note\": \"Transition attendue mais essentielle pour ancrer la démarche scientifique.\"\n      }\n    },\n    {\n      \"chapter_id\": \"cadre_methodo\",\n      \"title\": \"Cadre Théorique et Méthodologie de l'Ethnopharmacologie Critique\",\n      \"role_in_argument\": \"Expliciter et justifier le cadre interdisciplinaire et la méthodologie mixte adoptée. Définir les concepts clés et les outils d'analyse.\",\n      \"goal\": \"Fournir une boussole méthodologique robuste pour l'analyse critique et intégrative des données hétérogènes sur Sceletium tortuosum.\",\n      \"expected_length_pages\": 25,\n      \"key_questions\": [\n        \"Quels sont les fondements théoriques de l'ethnopharmacologie critique ?\",\n        \"Comment articuler de manière cohérente des méthodes issues des sciences naturelles (revue systématique, analyse de données) et des sciences humaines et sociales (analyse de discours, approche historique critique) ?\",\n        \"Quels critères d'évaluation et d'intégration des savoirs (traditionnels, scientifiques) seront appliqués ?\"\n      ],\n      \"inputs_needed\": [\n        \"Littérature sur les méthodologies de recherche interdisciplinaire et critique.\",\n        \"Réflexion sur les protocoles éthiques pour l'accès aux savoirs traditionnels (Protocole de Nagoya, consentement préalable en connaissance de cause).\"\n      ],\n      \"expected_outputs\": [\n        \"Cadre méthodologique détaillé et reproductible.\",\n        \"Grille d'analyse critique pour les chapitres suivants.\",\n        \"Plan de gestion des données et considérations éthiques validé.\"\n      ],\n      \"depends_on\": [\"intro\"],\n      \"coverage_axes\": [\"synthese_critique\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"historique\",\n        \"rationale\": \"Une fois la méthode établie, l'analyse doit commencer par le contexte d'origine de la plante et de ses usages, fondant ainsi la légitimité et la profondeur historique des savoirs étudiés.\",\n        \"subtlety_note\": \"Transition naturelle de la théorie vers la première application empirique sur l'objet d'étude.\"\n      }\n    },\n    {\n      \"chapter_id\": \"ch1\",\n      \"title\": \"Sceletium tortuosum : De la plante au savoir. Botanique, écologie et histoire des usages Khoi-San\",\n      \"role_in_argument\": \"Établir les fondements matériels et culturels de l'objet d'étude. Documenter son identité botanique, son environnement et ses usages historiques et contemporains.\",\n      \"goal\": \"Fournir une base factuelle solide sur la plante et son contexte socio-culturel primaire, contrer les approches décontextualisées.\",\n      \"expected_length_pages\": 30,\n      \"key_questions\": [\n        \"Quelles sont les caractéristiques botaniques, taxonomiques et écologiques de S. tortuosum ?\",\n        \"Comment les peuples Khoi-San et leurs héritiers ont-ils historiquement utilisé et préparé la plante (kougoed) ?\",\n        \"Quels sont les rôles sociaux, culturels et thérapeutiques attribués à la plante dans ces contextes ?\"\n      ],\n      \"inputs_needed\": [\n        \"Données de littérature botanique et écologique.\",\n        \"Sources historiques (récits de voyageurs, archives).\",\n        \"Données ethnographiques contemporaines (si accès obtenu) ou littérature anthropologique secondaire.\"\n      ],\n      \"expected_outputs\": [\n        \"Portrait complet de S. tortuosum dans son milieu.\",\n        \"Cartographie documentée des usages traditionnels.\",\n        \"Identification des points de tension entre savoirs traditionnels et représentations externes.\"\n      ],\n      \"depends_on\": [\"cadre_methodo\"],\n      \"coverage_axes\": [\"usages_KhoiSan\", \"botanique_taxonomie_ecologie\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"causal\",\n        \"rationale\": \"La compréhension des usages traditionnels et de la plante vivante conduit naturellement à s'interroger sur sa composition chimique, qui est le substrat matériel de ses effets et le lien vers les sciences pharmacologiques.\",\n        \"subtlety_note\": \"Lien logique fort entre la forme biologique et sa composition moléculaire.\"\n      }\n    },\n    {\n      \"chapter_id\": \"ch2\",\n      \"title\": \"De la matière à la molécule : Phytochimie, variabilité et enjeux de standardisation\",\n      \"role_in_argument\": \"Analyser la matière première chimique de S. tortuosum, sa variabilité et les défis de sa transformation en produit standardisé, reliant ainsi le naturel au technique.\",\n      \"goal\": \"Comprendre comment la composition chimique variable influence les effets et pose des défis pour la reproductibilité et la qualité, tout en critiquant les approches réductionnistes.\",\n      \"expected_length_pages\": 30,\n      \"key_questions\": [\n        \"Quels sont les principaux alcaloïdes psychoactifs de S. tortuosum (mesembrine, etc.) et leurs profils dans différentes populations de plantes ?\",\n        \"Comment les méthodes de préparation traditionnelles et modernes affectent-elles le profil chimique ?\",\n        \"Quels sont les défis et les implications (scientifiques, commerciales, éthiques) de la standardisation des extraits ?\"\n      ],\n      \"inputs_needed\": [\n        \"Revue exhaustive de la littérature phytochimique sur Sceletium.\",\n        \"Données sur la variabilité intra- et inter-spécifique.\",\n        \"Normes et protocoles de contrôle qualité des produits commerciaux.\"\n      ],\n      \"expected_outputs\": [\n        \"Synthèse critique des connaissances phytochimiques.\",\n        \"Analyse des liens entre préparation, composition et prétendue efficacité.\",\n        \"Identification des zones d'incertitude et de manipulation potentielle dans la chaîne de valeur.\"\n      ],\n      \"depends_on\": [\"ch1\"],\n      \"coverage_axes\": [\"phytochimie_alcaloides\", \"sourcing_standardisation_qualite\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"causal\",\n        \"rationale\": \"La connaissance des molécules présentes permet d'aborder la question centrale de leurs mécanismes d'action dans l'organisme, créant un pont direct entre la chimie et la biologie/pharmacologie.\",\n        \"subtlety_note\": \"Transition classique en pharmacognosie, mais à traiter de manière critique pour éviter un déterminisme chimique simple.\"\n      }\n    },\n    {\n      \"chapter_id\": \"ch3\",\n      \"title\": \"Des mécanismes aux effets : Pharmacologie, évidence préclinique et clinique\",\n      \"role_in_argument\": \"Examiner et évaluer de manière critique les preuves scientifiques des effets de S. tortuosum, de la molécule à l'organisme entier.\",\n      \"goal\": \"Établir un état des lieux critique et nuancé de l'évidence pharmacologique, en identifiant les forces, les limites et les biais des recherches existantes.\",\n      \"expected_length_pages\": 35,\n      \"key_questions\": [\n        \"Quels sont les mécanismes d'action pharmacologiques proposés (inhibition de la recapture de la sérotonine, inhibition de la PDE4, etc.) ?\",\n        \"Que montrent les études précliniques (in vitro, modèles animaux) concernant l'activité et la toxicité ?\",\n        \"Quelle est la solidité et la portée de l'évidence clinique disponible chez l'humain (anxiété, cognition, humeur) ?\"\n      ],\n      \"inputs_needed\": [\n        \"Revue systématique ou scoping de la littérature pharmacologique et clinique.\",\n        \"Analyse méthodologique critique des études identifiées.\",\n        \"Données sur les potentiels effets indésirables et interactions.\"\n      ],\n      \"expected_outputs\": [\n        \"Cartographie critique et hiérarchisée des preuves d'efficacité et de sécurité.\",\n        \"Identification des lacunes dans la recherche et des biais potentiels (financement, design des études).\",\n        \"Mise en relation des effets décrits scientifiquement avec les usages traditionnels.\"\n      ],\n      \"depends_on\": [\"ch2\"],\n      \"coverage_axes\": [\"pharmacologie_mecanistique\", \"evidence_preclinique_clinique\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"gouvernance\",\n        \"rationale\": \"L'analyse des preuves scientifiques, souvent produite dans un contexte d'innovation et de commercialisation, mène directement aux questions de régulation, de propriété et d'équité dans l'exploitation de ces connaissances.\",\n        \"subtlety_note\": \"Transition cruciale pour passer du laboratoire au cadre politique et juridique, révélant les enjeux de pouvoir.\"\n      }\n    },\n    {\n      \"chapter_id\": \"ch4\",\n      \"title\": \"Du local au global : Gouvernance, éthique et enjeux du Protocole de Nagoya\",\n      \"role_in_argument\": \"Analyser les cadres juridiques et éthiques régissant l'accès, l'utilisation et la commercialisation de S. tortuosum, en se concentrant sur les risques de biopiraterie et les modèles de partage des avantages.\",\n      \"goal\": \"Évaluer l'adéquation et la mise en œuvre des mécanismes de gouvernance pour assurer une exploitation juste et durable de S. tortuosum, en accord avec les droits des communautés sources.\",\n      \"expected_length_pages\": 30,\n      \"key_questions\": [\n        \"Comment le Protocole de Nagoya et la législation sud-africaine encadrent-ils l'accès aux ressources génétiques et aux savoirs traditionnels associés à S. tortuosum ?\",\n        \"Quels sont les risques concrets de biopiraterie et d'appropriation culturelle dans ce cas ?\",\n        \"Quels modèles de partage des avantages (ABS) existent ou pourraient être envisagés pour être efficaces et équitables ?\"\n      ],\n      \"inputs_needed\": [\n        \"Analyse documentaire des textes juridiques nationaux et internationaux.\",\n        \"Étude de cas de brevets ou de produits commerciaux liés à Sceletium.\",\n        \"Littérature sur les modèles ABS et la justice cognitive.\"\n      ],\n      \"expected_outputs\": [\n        \"Analyse critique du cadre de gouvernance actuel et de ses lacunes.\",\n        \"Identification des acteurs, des rapports de force et des points de conflit.\",\n        \"Proposition d'éléments pour un cadre éthique renouvelé.\"\n      ],\n      \"depends_on\": [\"ch1\", \"ch3\"],\n      \"coverage_axes\": [\"gouvernance_juridique_ethique\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"epistemique\",\n        \"rationale\": \"Après avoir parcouru tous les aspects factuels (de la plante à la molécule, aux effets, à la régulation), la discussion doit opérer une synthèse critique de ces connaissances éparses pour construire un cadre de compréhension intégré et renouvelé.\",\n        \"subtlety_note\": \"Transition synthétique et réflexive, cœur de la contribution 'critique' de la thèse.\"\n      }\n    },\n    {\n      \"chapter_id\": \"discussion\",\n      \"title\": \"Discussion Générale : Synthèse critique et perspectives pour une ethnopharmacologie renouvelée\",\n      \"role_in_argument\": \"Intégrer de manière critique les résultats des chapitres précédents pour répondre à la question de recherche. Confronter les différents savoirs et discuter des implications épistémologiques, méthodologiques et pratiques.\",\n      \"goal\": \"Produire une interprétation globale et originale qui dépasse les visions disciplinaires cloisonnées et propose un cadre d'analyse renouvelé pour S. tortuosum et au-delà.\",\n      \"expected_length_pages\": 30,\n      \"key_questions\": [\n        \"Comment l'approche ethno-psycho-pharmacologique critique permet-elle effectivement de dépasser une vision réductrice de S. tortuosum ?\",\n        \"Quelles tensions et quelles complémentarités émergent entre les savoirs traditionnels, scientifiques et les régimes de gouvernance ?\",\n        \"Quelles sont les implications de cette étude pour la recherche future, la pratique clinique potentielle, et les politiques de régulation ?\"\n      ],\n      \"inputs_needed\": [\n        \"Synthèse des outputs clés de tous les chapitres précédents.\",\n        \"Recadrage par rapport au cadre théorique initial et à la littérature plus large en ethnopharmacologie critique.\"\n      ],\n      \"expected_outputs\": [\n        \"Réponse argumentée et nuancée à la question de recherche.\",\n        \"Modèle ou cadre conceptuel intégratif pour l'étude critique des plantes psychoactives.\",\n        \"Identification des limites de l'étude et des voies de recherche futures.\"\n      ],\n      \"depends_on\": [\"ch1\", \"ch2\", \"ch3\", \"ch4\"],\n      \"coverage_axes\": [\"synthese_critique\", \"usages_KhoiSan\", \"botanique_taxonomie_ecologie\", \"phytochimie_alcaloides\", \"pharmacologie_mecanistique\", \"evidence_preclinique_clinique\", \"gouvernance_juridique_ethique\", \"sourcing_standardisation_qualite\"],\n      \"bridge_to_next\": {\n        \"bridge_type\": \"epistemique\",\n        \"rationale\": \"La discussion, ayant synthétisé et interprété, doit déboucher sur une conclusion qui formule clairement les apports, les recommandations concrètes et les perspectives ouvertes par le travail.\",\n        \"subtlety_note\": \"Transition finale vers la clôture argumentative et opérationnelle du manuscrit.\"\n      }\n    },\n    {\n      \"chapter_id\": \"conclusion\",\n      \"title\": \"Conclusion Générale et Recommandations\",\n      \"role_in_argument\": \"Clore l'argumentation en résumant les apports principaux de la thèse, en formulant des recommandations pratiques et éthiques, et en ouvrant sur des perspectives de recherche.\",\n      \"goal\": \"Fournir une prise de position claire et des propositions actionnables issues de la recherche, tout en reconnaissant ses limites.\",\n      \"expected_length_pages\": 15,\n      \"key_questions\": [\n        \"Quelle est la contribution originale de cette thèse à l'ethnopharmacologie critique et aux études sur S. tortuosum ?\",\n        \"Quelles recommandations spécifiques peuvent être faites aux chercheurs, aux décideurs politiques, aux entreprises et aux communautés détentrices de savoirs ?\",\n        \"Quelles nouvelles questions cette recherche a-t-elle fait émerger ?\"\n      ],\n      \"inputs_needed\": [\n        \"Synthèse des conclusions de la discussion générale.\"\n      ],\n      \"expected_outputs\": [\n        \"Énoncé clair des contributions (théoriques, méthodologiques, pratiques).\",\n        \"Liste de recommandations hiérarchisées et contextualisées.\",\n        \"Perspectives de recherche futures bien définies.\"\n      ],\n      \"depends_on\": [\"discussion\"],\n      \"coverage_axes\": [\"synthese_critique\", \"gouvernance_juridique_ethique\"],\n      \"bridge_to_next\": null\n    }\n  ]\n}",
+  "micro_outline": {
+    "chapters": [
+      {
+        "chapter_id": "intro",
+        "title": "Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum",
+        "sections": [
+          {
+            "section_id": "intro_s1",
+            "title": "Contexte et enjeux d'une plante psychoactive entre savoirs et marchés",
+            "objective": "Situer Sceletium tortuosum dans le paysage contemporain des plantes psychoactives, en exposant les tensions entre valorisation scientifique, commercialisation et patrimoine culturel, pour justifier la nécessité d'une approche critique.",
+            "subsections": [
+              {
+                "subsection_id": "intro_s1_ss1",
+                "title": "Sceletium tortuosum : un objet d'étude à la croisée des chemins",
+                "objective": "Présenter la plante, ses usages traditionnels et sa trajectoire récente vers la science et le marché global, en identifiant les principaux acteurs et discours en présence.",
+                "key_terms": [
+                  "Sceletium tortuosum",
+                  "kanna/kougoed",
+                  "plante psychoactive",
+                  "bioprospection",
+                  "discours"
+                ],
+                "questions": [
+                  "Comment Sceletium est-elle passée d'une plante utilisée par les Khoi-San à un objet de recherche scientifique et de commerce international ?",
+                  "Quels sont les principaux récits (traditionnel, scientifique, commercial, bien-être) qui façonnent la perception contemporaine de la plante ?"
+                ],
+                "expected_evidence_types": [
+                  "analyse historique",
+                  "analyse de discours (publications scientifiques, marketing, médias)",
+                  "données ethnographiques secondaires"
+                ],
+                "kb_queries": [
+                  "historique de l'utilisation de Sceletium tortuosum",
+                  "brevets sur les alcaloïdes de Sceletium",
+                  "entreprises commercialisant des produits à base de kanna"
+                ],
+                "acceptance_criteria": [
+                  "Identification claire d'au moins trois discours distincts sur la plante.",
+                  "Mise en évidence d'une tension entre valorisation économique et reconnaissance culturelle."
+                ],
+                "min_sources": 3,
+                "candidate_sources": []
+              },
+              {
+                "subsection_id": "intro_s1_ss2",
+                "title": "Les impasses des approches disciplinaires cloisonnées",
+                "objective": "Critiquer les approches réductionnistes (exclusivement botanique, chimique ou pharmacologique) pour démontrer leur incapacité à saisir la complexité socio-technique de Sceletium.",
+                "key_terms": [
+                  "réductionnisme",
+                  "interdisciplinarité",
+                  "complexité",
+                  "objet-frontière"
+                ],
+                "questions": [
+                  "En quoi une étude purement phytochimique ou pharmacologique de Sceletium est-elle insuffisante pour comprendre ses usages et ses enjeux ?",
+                  "Quels aspects (historiques, éthiques, de gouvernance) sont typiquement exclus par ces approches disciplinaires conventionnelles ?"
+                ],
+                "expected_evidence_types": [
+                  "analyse épistémologique",
+                  "exemples d'études réductionnistes dans la littérature",
+                  "argumentation théorique"
+                ],
+                "kb_queries": [
+                  "études pharmacologiques sur Sceletium sans contexte ethnographique",
+                  "définition et critique du réductionnisme en ethnopharmacologie"
+                ],
+                "acceptance_criteria": [
+                  "Démonstration convaincante des limites d'au moins deux approches disciplinaires standards.",
+                  "Articulation de ces limites avec des angles morts identifiés dans la littérature sur Sceletium."
+                ],
+                "min_sources": 3,
+                "candidate_sources": []
+              }
+            ],
+            "interconnections": [
+              {
+                "target_subsection_hint": "cadre_s2_ss1 (Définir l'ethnopharmacologie critique : fondements et postulats)",
+                "bridge_type": "epistemique",
+                "rationale": "La critique des approches cloisonnées établit le 'problème' que le cadre théorique de l'ethnopharmacologie critique se propose de résoudre. Cette transition prépare le terrain pour l'introduction d'un paradigme alternatif.",
+                "subtlety": "medium"
+              }
+            ]
+          },
+          {
+            "section_id": "intro_s2",
+            "title": "Cadrage théorique : les fondements d'une ethnopharmacologie critique",
+            "objective": "Définir et opérationnaliser le concept d'ethnopharmacologie critique comme cadre heuristique pour cette thèse, en explicitant ses postulats et son apport face aux enjeux identifiés.",
+            "subsections": [
+              {
+                "subsection_id": "intro_s2_ss1",
+                "title": "Définir l'ethnopharmacologie critique : fondements et postulats",
+                "objective": "Expliciter les racines intellectuelles de l'ethnopharmacologie critique (Science and Technology Studies, anthropologie critique, épistémologie des savoirs situés) et ses principes clés (symétrie, réflexivité, engagement éthique).",
+                "key_terms": [
+                  "ethnopharmacologie critique",
+                  "STS (Science and Technology Studies)",
+                  "savoirs situés",
+                  "réflexivité",
+                  "symétrie"
+                ],
+                "questions": [
+                  "Quels courants théoriques nourrissent l'ethnopharmacologie critique et en quoi diffèrent-ils des approches classiques ?",
+                  "Quels sont les postulats épistémologiques et éthiques centraux de cette approche ?"
+                ],
+                "expected_evidence_types": [
+                  "revue de littérature théorique",
+                  "analyse conceptuelle comparative"
+                ],
+                "kb_queries": [
+                  "définition 'ethnopharmacologie critique'",
+                  "auteurs clés en STS appliqués aux plantes médicinales",
+                  "épistémologie des savoirs traditionnels"
+                ],
+                "acceptance_criteria": [
+                  "Définition claire et référencée de l'ethnopharmacologie critique.",
+                  "Distinction nette établie avec l'ethnopharmacologie descriptive ou appliquée."
+                ],
+                "min_sources": 3,
+                "candidate_sources": []
+              },
+              {
+                "subsection_id": "intro_s2_ss2",
+                "title": "Opérationnaliser le cadre critique pour l'étude de Sceletium tortuosum",
+                "objective": "Traduire les principes de l'ethnopharmacologie critique en axes d'investigation concrets pour l'étude de Sceletium, en montrant comment ils guident la formulation de la question de recherche et la méthodologie.",
+                "key_terms": [
+                  "opérationnalisation",
+                  "question de recherche",
+                  "axe d'analyse",
+                  "interdisciplinarité intégrative"
+                ],
+                "questions": [
+                  "Comment les postulats critiques se traduisent-ils en questions de recherche spécifiques sur Sceletium ?",
+                  "Quels sont les axes d'analyse privilégiés (ex : traduction des savoirs, politique de la preuve, économie morale) rendus possibles par ce cadre ?"
+                ],
+                "expected_evidence_types": [
+                  "schéma heuristique",
+                  "argumentation déductive",
+                  "exemples d'application à d'autres cas"
+                ],
+                "kb_queries": [
+                  "méthodologies interdisciplinaires plantes psychoactives",
+                  "analyse critique des cadres réglementaires des plantes médicinales"
+                ],
+                "acceptance_criteria": [
+                  "Production d'un schéma ou d'une liste liant explicitement chaque principe critique à un axe d'investigation sur Sceletium.",
+                  "Justification de la pertinence de ce cadre pour aborder les tensions identifiées en section 1."
+                ],
+                "min_sources": 3,
+                "candidate_sources": []
+              }
+            ],
+            "interconnections": [
+              {
+                "target_subsection_hint": "chap1_s1_ss1 (Contexte écologique et adaptations de Sceletium tortuosum)",
+                "bridge_type": "methodologique",
+                "rationale": "L'opérationnalisation du cadre critique inclut nécessairement une attention aux savoirs écologiques locaux. Cela crée un pont subtil vers le premier chapitre empirique, qui débutera par l'écologie de la plante, non comme un simple fait botanique, mais comme un savoir potentiellement co-construit.",
+                "subtlety": "high"
+              }
+            ]
+          },
+          {
+            "section_id": "intro_s3",
+            "title": "Problématisation, démarche et architecture de la thèse",
+            "objective": "Formuler avec précision la question de recherche centrale, les hypothèses sous-jacentes, présenter la démarche méthodologique globale et l'architecture du manuscrit.",
+            "subsections": [
+              {
+                "subsection_id": "intro_s3_ss1",
+                "title": "Formulation de la question de recherche et hypothèses directrices",
+                "objective": "Présenter la question de recherche principale dans sa version affinée et les hypothèses de travail qui guideront l'enquête, en montrant leur ancrage dans le cadre critique défini.",
+                "key_terms": [
+                  "question de recherche",
+                  "hypothèse directrice",
+                  "problématique",
+                  "ethno-psycho-pharmacologie critique"
+                ],
+                "questions": [
+                  "Comment la question de recherche intègre-t-elle de manière cohérente les dimensions botanique, chimique, pharmacologique, historique et de gouvernance ?",
+                  "Quelles hypothèses sous-tendent l'idée qu'une approche critique permet de 'dépasser une vision réductrice' et de 'proposer un cadre renouvelé' ?"
+                ],
+                "expected_evidence_types": [
+                  "énoncé formalisé",
+                  "argumentation logique",
+                  "mise en relation avec la littérature"
+                ],
+                "kb_queries": [
+                  "questions de recherche modèles en études sociales des sciences",
+                  "hypothèses dans la recherche qualitative interdisciplinaire"
+                ],
+                "acceptance_criteria": [
+                  "Question de recherche présentée sous une forme claire, concise et opérationnelle.",
+                  "Au moins deux hypothèses directrices formulées, explicitement liées aux axes du cadre critique."
+                ],
+                "min_sources": 3,
+                "candidate_sources": []
+              },
+              {
+                "subsection_id": "intro_s3_ss2",
+                "title": "Démarche méthodologique générale et architecture du manuscrit",
+                "objective": "Décrire brièvement la stratégie de recherche mixte (revue, analyse critique, synthèse) et justifier la structure choisie pour la thèse, en explicitant la logique de progression d'un chapitre à l'autre.",
+                "key_terms": [
+                  "méthodologie mixte",
+                  "architecture",
+                  "logique argumentative",
+                  "synthèse critique"
+                ],
+                "questions": [
+                  "Quelle est la logique générale de collecte et d'analyse des données (littérature, documents, discours) ?",
+                  "Pourquoi la structure en chapitres proposée (botanique/histoire -> chimie -> pharmacologie -> gouvernance -> discussion) est-elle la plus à même de répondre à la question de recherche ?"
+                ],
+                "expected_evidence_types": [
+                  "organigramme méthodologique",
+                  "justification structurelle",
+                  "annonce de plan détaillée"
+                ],
+                "kb_queries": [
+                  "structures de thèses en ethnopharmacologie",
+                  "méthodologies pour l'analyse de discours scientifiques"
+                ],
+                "acceptance_criteria": [
+                  "Présentation d'un schéma méthodologique cohérent, même sommaire.",
+                  "Justification convaincante de la progression thématique des chapitres, montrant comment chacun construit une partie de l'argument."
+                ],
+                "min_sources": 3,
+                "candidate_sources": []
+              }
+            ],
+            "interconnections": [
+              {
+                "target_subsection_hint": "cadre_s1_ss1 (Positionnement épistémologique : entre sciences naturelles et sciences sociales)",
+                "bridge_type": "methodologique",
+                "rationale": "La description de la démarche méthodologique mixte anticipe et nécessite l'explication approfondie du positionnement épistémologique qui sera donné dans le chapitre suivant sur le cadre théorique et méthodologique. C'est le pont principal annoncé.",
+                "subtlety": "medium"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "_user_log": [
+      {
+        "action": "add_subsection",
+        "target_id": "intro_s1_ss1",
+        "details": {
+          "subsection_id": "intro_s1_ss1_addendum",
+          "title": "Sceletium tortuosum : un objet-frontière entre savoirs Khoi-San et marchés globalisés",
+          "objective": "Ancrer explicitement la présentation de la plante dans ses usages traditionnels Khoi-San et dans les axes noyau de la thèse (phytochimie, pharmacologie, gouvernance) pour éviter un propos trop générique.",
+          "key_terms": [
+            "usages Khoi-San",
+            "alcaloïdes (mesembrine)",
+            "gouvernance (Nagoya)",
+            "objet-frontière"
+          ],
+          "questions": [
+            "Comment les savoirs Khoi-San sur Sceletium sont-ils mobilisés ou occultés dans les récits scientifiques et commerciaux contemporains ?",
+            "En quoi la composition en alcaloïdes et les mécanismes pharmacologiques proposés (SERT/PDE4) deviennent-ils des arguments centraux dans sa valorisation ?"
+          ],
+          "expected_evidence_types": [
+            "analyse historique des usages Khoi-San",
+            "revue des brevets sur les alcaloïdes",
+            "analyse des discours marketing"
+          ],
+          "kb_queries": [
+            "usages traditionnels Khoi-San de Sceletium tortuosum",
+            "brevets sur la mesembrine",
+            "entreprises et produits à base de kanna"
+          ],
+          "acceptance_criteria": [
+            "Mention explicite et référencée des usages Khoi-San.",
+            "Lien établi entre les propriétés chimiques (alcaloïdes) et les arguments de valorisation économique."
+          ],
+          "min_sources": 3,
+          "candidate_sources": []
+        }
+      },
+      {
+        "action": "modify_subsection",
+        "target_id": "intro_s1_ss2",
+        "details": {
+          "title": "Les impasses des approches disciplinaires cloisonnées sur Sceletium",
+          "objective": "Renforcer la critique en l'illustrant par des exemples concrets tirés des axes noyau (ex: études phytochimiques sans contexte, essais cliniques sans considération éthique de bioprospection).",
+          "key_terms": [
+            "réductionnisme",
+            "études phytochimiques isolées",
+            "essais cliniques décontextualisés",
+            "complexité socio-technique"
+          ],
+          "questions": [
+            "Comment une étude phytochimique standard de Sceletium fait-elle abstraction des questions de sourcing, de variabilité et de savoirs écologiques associés ?",
+            "En quoi un essai clinique sur un extrait standardisé peut-il ignorer les enjeux de biopiraterie et de partage des avantages ?"
+          ],
+          "expected_evidence_types": [
+            "analyse épistémologique",
+            "exemples concrets d'études réductionnistes dans la littérature sur Sceletium"
+          ],
+          "kb_queries": [
+            "études phytochimiques sur Sceletium sans référence aux savoirs traditionnels",
+            "essais cliniques sur Sceletium et questions éthiques"
+          ],
+          "acceptance_criteria": [
+            "Fourniture d'au moins un exemple concret pour chaque type d'approche réductionniste critiquée (botanique, chimique, pharmacologique).",
+            "Articulation claire de ces limites avec les angles morts identifiés dans la littérature spécifique à Sceletium."
+          ]
+        }
+      },
+      {
+        "action": "modify_subsection",
+        "target_id": "intro_s2_ss2",
+        "details": {
+          "title": "Opérationnaliser le cadre critique : axes d'analyse pour Sceletium tortuosum",
+          "objective": "Rendre explicite la traduction des principes critiques en axes d'investigation ancrés sur les composantes de Sceletium (ex: la 'politique de la preuve' appliquée aux données précliniques/ cliniques ; 'l'économie morale' appliquée aux chaînes d'approvisionnement et à la réglementation).",
+          "key_terms": [
+            "opérationnalisation",
+            "axe d'analyse",
+            "politique de la preuve (préclinique/clinique)",
+            "économie morale (sourcing, Nagoya)",
+            "traduction des savoirs"
+          ],
+          "questions": [
+            "Comment le principe de symétrie s'applique-t-il à l'analyse des preuves pharmacologiques (mécanismes SERT/PDE4) et des savoirs d'expérience Khoi-San ?",
+            "Comment l'axe 'économie morale' permet-il d'analyser les tensions autour du sourcing, de la standardisation et de la réglementation de Sceletium ?"
+          ],
+          "expected_evidence_types": [
+            "schéma heuristique liant principes et axes",
+            "argumentation déductive appliquée à Sceletium"
+          ],
+          "kb_queries": [
+            "analyse critique des preuves pharmacologiques pour Sceletium",
+            "gouvernance et réglementation des plantes médicinales sud-africaines"
+          ],
+          "acceptance_criteria": [
+            "Production d'un tableau ou schéma liant explicitement chaque principe critique (symétrie, réflexivité, engagement) à un axe d'investigation concret sur Sceletium (ex: politique de la preuve, traduction des savoirs, gouvernance).",
+            "Justification de la pertinence de ces axes pour aborder les tensions identifiées en section 1 (savoir/marché, science/patrimoine)."
+          ]
+        }
+      },
+      {
+        "action": "modify_subsection",
+        "target_id": "intro_s3_ss1",
+        "details": {
+          "title": "Question de recherche et hypothèses : une approche ethno-psycho-pharmacologique critique de Sceletium",
+          "objective": "Affiner la formulation pour qu'elle intègre explicitement les dimensions clés de Sceletium (usages traditionnels, phytochimie, pharmacologie mécanistique, gouvernance) et les postulats du cadre critique.",
+          "key_terms": [
+            "question de recherche",
+            "hypothèse directrice",
+            "ethno-psycho-pharmacologie critique",
+            "complexité socio-technique"
+          ],
+          "questions": [
+            "En quoi une approche critique permet-elle de comprendre comment les savoirs sur Sceletium (des usages Khoi-San aux mécanismes SERT/PDE4) sont produits, traduits et contestés dans des arènes scientifiques, commerciales et réglementaires ?",
+            "Quelles hypothèses guident l'exploration des tensions entre la standardisation chimique (alcaloïdes) et la diversité des usages et des valeurs attribuées à la plante ?"
+          ],
+          "expected_evidence_types": [
+            "énoncé formalisé intégrant les dimensions clés",
+            "argumentation logique ancrée dans le cadre"
+          ],
+          "kb_queries": [
+            "questions de recherche modèles en STS pour les plantes médicinales",
+            "formulation d'hypothèses en recherche interdisciplinaire critique"
+          ],
+          "acceptance_criteria": [
+            "Question de recherche présentée sous une forme claire, concise et intégrant au moins les dimensions traditionnelle, chimico-pharmacologique et de gouvernance.",
+            "Formulation d'au moins deux hypothèses directrices testables, par exemple sur la traduction sélective des savoirs ou sur la co-construction des preuves et des marchés."
+          ]
+        }
+      }
+    ]
+  },
+  "coverage": {},
+  "patch_actions": {},
+  "user_changes": "{\n  \"changes\": [\n    {\n      \"action\": \"add_subsection\",\n      \"target_id\": \"intro_s1_ss1\",\n      \"details\": {\n        \"subsection_id\": \"intro_s1_ss1_addendum\",\n        \"title\": \"Sceletium tortuosum : un objet-frontière entre savoirs Khoi-San et marchés globalisés\",\n        \"objective\": \"Ancrer explicitement la présentation de la plante dans ses usages traditionnels Khoi-San et dans les axes noyau de la thèse (phytochimie, pharmacologie, gouvernance) pour éviter un propos trop générique.\",\n        \"key_terms\": [\"usages Khoi-San\", \"alcaloïdes (mesembrine)\", \"gouvernance (Nagoya)\", \"objet-frontière\"],\n        \"questions\": [\"Comment les savoirs Khoi-San sur Sceletium sont-ils mobilisés ou occultés dans les récits scientifiques et commerciaux contemporains ?\", \"En quoi la composition en alcaloïdes et les mécanismes pharmacologiques proposés (SERT/PDE4) deviennent-ils des arguments centraux dans sa valorisation ?\"],\n        \"expected_evidence_types\": [\"analyse historique des usages Khoi-San\", \"revue des brevets sur les alcaloïdes\", \"analyse des discours marketing\"],\n        \"kb_queries\": [\"usages traditionnels Khoi-San de Sceletium tortuosum\", \"brevets sur la mesembrine\", \"entreprises et produits à base de kanna\"],\n        \"acceptance_criteria\": [\"Mention explicite et référencée des usages Khoi-San.\", \"Lien établi entre les propriétés chimiques (alcaloïdes) et les arguments de valorisation économique.\"],\n        \"min_sources\": 3,\n        \"candidate_sources\": []\n      }\n    },\n    {\n      \"action\": \"modify_subsection\",\n      \"target_id\": \"intro_s1_ss2\",\n      \"details\": {\n        \"title\": \"Les impasses des approches disciplinaires cloisonnées sur Sceletium\",\n        \"objective\": \"Renforcer la critique en l'illustrant par des exemples concrets tirés des axes noyau (ex: études phytochimiques sans contexte, essais cliniques sans considération éthique de bioprospection).\",\n        \"key_terms\": [\"réductionnisme\", \"études phytochimiques isolées\", \"essais cliniques décontextualisés\", \"complexité socio-technique\"],\n        \"questions\": [\"Comment une étude phytochimique standard de Sceletium fait-elle abstraction des questions de sourcing, de variabilité et de savoirs écologiques associés ?\", \"En quoi un essai clinique sur un extrait standardisé peut-il ignorer les enjeux de biopiraterie et de partage des avantages ?\"],\n        \"expected_evidence_types\": [\"analyse épistémologique\", \"exemples concrets d'études réductionnistes dans la littérature sur Sceletium\"],\n        \"kb_queries\": [\"études phytochimiques sur Sceletium sans référence aux savoirs traditionnels\", \"essais cliniques sur Sceletium et questions éthiques\"],\n        \"acceptance_criteria\": [\"Fourniture d'au moins un exemple concret pour chaque type d'approche réductionniste critiquée (botanique, chimique, pharmacologique).\", \"Articulation claire de ces limites avec les angles morts identifiés dans la littérature spécifique à Sceletium.\"]\n      }\n    },\n    {\n      \"action\": \"modify_subsection\",\n      \"target_id\": \"intro_s2_ss2\",\n      \"details\": {\n        \"title\": \"Opérationnaliser le cadre critique : axes d'analyse pour Sceletium tortuosum\",\n        \"objective\": \"Rendre explicite la traduction des principes critiques en axes d'investigation ancrés sur les composantes de Sceletium (ex: la 'politique de la preuve' appliquée aux données précliniques/ cliniques ; 'l'économie morale' appliquée aux chaînes d'approvisionnement et à la réglementation).\",\n        \"key_terms\": [\"opérationnalisation\", \"axe d'analyse\", \"politique de la preuve (préclinique/clinique)\", \"économie morale (sourcing, Nagoya)\", \"traduction des savoirs\"],\n        \"questions\": [\"Comment le principe de symétrie s'applique-t-il à l'analyse des preuves pharmacologiques (mécanismes SERT/PDE4) et des savoirs d'expérience Khoi-San ?\", \"Comment l'axe 'économie morale' permet-il d'analyser les tensions autour du sourcing, de la standardisation et de la réglementation de Sceletium ?\"],\n        \"expected_evidence_types\": [\"schéma heuristique liant principes et axes\", \"argumentation déductive appliquée à Sceletium\"],\n        \"kb_queries\": [\"analyse critique des preuves pharmacologiques pour Sceletium\", \"gouvernance et réglementation des plantes médicinales sud-africaines\"],\n        \"acceptance_criteria\": [\"Production d'un tableau ou schéma liant explicitement chaque principe critique (symétrie, réflexivité, engagement) à un axe d'investigation concret sur Sceletium (ex: politique de la preuve, traduction des savoirs, gouvernance).\", \"Justification de la pertinence de ces axes pour aborder les tensions identifiées en section 1 (savoir/marché, science/patrimoine).\"]\n      }\n    },\n    {\n      \"action\": \"modify_subsection\",\n      \"target_id\": \"intro_s3_ss1\",\n      \"details\": {\n        \"title\": \"Question de recherche et hypothèses : une approche ethno-psycho-pharmacologique critique de Sceletium\",\n        \"objective\": \"Affiner la formulation pour qu'elle intègre explicitement les dimensions clés de Sceletium (usages traditionnels, phytochimie, pharmacologie mécanistique, gouvernance) et les postulats du cadre critique.\",\n        \"key_terms\": [\"question de recherche\", \"hypothèse directrice\", \"ethno-psycho-pharmacologie critique\", \"complexité socio-technique\"],\n        \"questions\": [\"En quoi une approche critique permet-elle de comprendre comment les savoirs sur Sceletium (des usages Khoi-San aux mécanismes SERT/PDE4) sont produits, traduits et contestés dans des arènes scientifiques, commerciales et réglementaires ?\", \"Quelles hypothèses guident l'exploration des tensions entre la standardisation chimique (alcaloïdes) et la diversité des usages et des valeurs attribuées à la plante ?\"],\n        \"expected_evidence_types\": [\"énoncé formalisé intégrant les dimensions clés\", \"argumentation logique ancrée dans le cadre\"],\n        \"kb_queries\": [\"questions de recherche modèles en STS pour les plantes médicinales\", \"formulation d'hypothèses en recherche interdisciplinaire critique\"],\n        \"acceptance_criteria\": [\"Question de recherche présentée sous une forme claire, concise et intégrant au moins les dimensions traditionnelle, chimico-pharmacologique et de gouvernance.\", \"Formulation d'au moins deux hypothèses directrices testables, par exemple sur la traduction sélective des savoirs ou sur la co-construction des preuves et des marchés.\"]\n      }\n    }\n  ],\n  \"global_preferences\": {\n    \"tone\": \"académique critique et engagé\",\n    \"emphasis\": [\"ancrage empirique sur Sceletium tortuosum\", \"interdisciplinarité intégrative (sciences naturelles & sociales)\", \"dimension éthique et politique (bioprospection, justice cognitive)\", \"articulation constante entre théorie et cas d'étude\"],\n    \"must_include_topics\": [\"Usages et savoirs Khoi-San\", \"Phytochimie des alcaloïdes (mesembrine, etc.)\", \"Pharmacologie mécanistique (cibles SERT/PDE4)\", \"Évidence préclinique et clinique\", \"Sourcing, standardisation, qualité\", \"Gouvernance (CBD, Protocole de Nagoya, biopiraterie, partage des avantages)\", \"Synthèse critique proposant un cadre renouvelé\"],\n    \"must_exclude_topics\": [\"Chapitres génériques sur la botanique, la chimie ou la pharmacologie non appliqués explicitement à Sceletium et à ses enjeux critiques.\", \"Discussions théoriques prolongées sans lien avec le cas d'étude.\"]\n  }\n}",
+  "exports": {
+    "toc_md": "# Thesis Blueprint\n\n## Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum\n### Contexte et enjeux d'une plante psychoactive entre savoirs et marchés\n#### Sceletium tortuosum : un objet d'étude à la croisée des chemins\n- Présenter la plante, ses usages traditionnels et sa trajectoire récente vers la science et le marché global, en identifiant les principaux acteurs et discours en présence.\n#### Les impasses des approches disciplinaires cloisonnées\n- Critiquer les approches réductionnistes (exclusivement botanique, chimique ou pharmacologique) pour démontrer leur incapacité à saisir la complexité socio-technique de Sceletium.\n### Cadrage théorique : les fondements d'une ethnopharmacologie critique\n#### Définir l'ethnopharmacologie critique : fondements et postulats\n- Expliciter les racines intellectuelles de l'ethnopharmacologie critique (Science and Technology Studies, anthropologie critique, épistémologie des savoirs situés) et ses principes clés (symétrie, réflexivité, engagement éthique).\n#### Opérationnaliser le cadre critique pour l'étude de Sceletium tortuosum\n- Traduire les principes de l'ethnopharmacologie critique en axes d'investigation concrets pour l'étude de Sceletium, en montrant comment ils guident la formulation de la question de recherche et la méthodologie.\n### Problématisation, démarche et architecture de la thèse\n#### Formulation de la question de recherche et hypothèses directrices\n- Présenter la question de recherche principale dans sa version affinée et les hypothèses de travail qui guideront l'enquête, en montrant leur ancrage dans le cadre critique défini.\n#### Démarche méthodologique générale et architecture du manuscrit\n- Décrire brièvement la stratégie de recherche mixte (revue, analyse critique, synthèse) et justifier la structure choisie pour la thèse, en explicitant la logique de progression d'un chapitre à l'autre.\n",
+    "bridge_map_md": "- [section] intro_s1 -> cadre_s2_ss1 (Définir l'ethnopharmacologie critique : fondements et postulats) (epistemique)\n- [section] intro_s2 -> chap1_s1_ss1 (Contexte écologique et adaptations de Sceletium tortuosum) (methodologique)\n- [section] intro_s3 -> cadre_s1_ss1 (Positionnement épistémologique : entre sciences naturelles et sciences sociales) (methodologique)",
+    "blueprint_json": "{\"chapters\": [{\"chapter_id\": \"intro\", \"title\": \"Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum\", \"sections\": [{\"section_id\": \"intro_s1\", \"title\": \"Contexte et enjeux d'une plante psychoactive entre savoirs et marchés\", \"objective\": \"Situer Sceletium tortuosum dans le paysage contemporain des plantes psychoactives, en exposant les tensions entre valorisation scientifique, commercialisation et patrimoine culturel, pour justifier la nécessité d'une approche critique.\", \"subsections\": [{\"subsection_id\": \"intro_s1_ss1\", \"title\": \"Sceletium tortuosum : un objet d'étude à la croisée des chemins\", \"objective\": \"Présenter la plante, ses usages traditionnels et sa trajectoire récente vers la science et le marché global, en identifiant les principaux acteurs et discours en présence.\", \"key_terms\": [\"Sceletium tortuosum\", \"kanna/kougoed\", \"plante psychoactive\", \"bioprospection\", \"discours\"], \"questions\": [\"Comment Sceletium est-elle passée d'une plante utilisée par les Khoi-San à un objet de recherche scientifique et de commerce international ?\", \"Quels sont les principaux récits (traditionnel, scientifique, commercial, bien-être) qui façonnent la perception contemporaine de la plante ?\"], \"expected_evidence_types\": [\"analyse historique\", \"analyse de discours (publications scientifiques, marketing, médias)\", \"données ethnographiques secondaires\"], \"kb_queries\": [\"historique de l'utilisation de Sceletium tortuosum\", \"brevets sur les alcaloïdes de Sceletium\", \"entreprises commercialisant des produits à base de kanna\"], \"acceptance_criteria\": [\"Identification claire d'au moins trois discours distincts sur la plante.\", \"Mise en évidence d'une tension entre valorisation économique et reconnaissance culturelle.\"], \"min_sources\": 3, \"candidate_sources\": []}, {\"subsection_id\": \"intro_s1_ss2\", \"title\": \"Les impasses des approches disciplinaires cloisonnées\", \"objective\": \"Critiquer les approches réductionnistes (exclusivement botanique, chimique ou pharmacologique) pour démontrer leur incapacité à saisir la complexité socio-technique de Sceletium.\", \"key_terms\": [\"réductionnisme\", \"interdisciplinarité\", \"complexité\", \"objet-frontière\"], \"questions\": [\"En quoi une étude purement phytochimique ou pharmacologique de Sceletium est-elle insuffisante pour comprendre ses usages et ses enjeux ?\", \"Quels aspects (historiques, éthiques, de gouvernance) sont typiquement exclus par ces approches disciplinaires conventionnelles ?\"], \"expected_evidence_types\": [\"analyse épistémologique\", \"exemples d'études réductionnistes dans la littérature\", \"argumentation théorique\"], \"kb_queries\": [\"études pharmacologiques sur Sceletium sans contexte ethnographique\", \"définition et critique du réductionnisme en ethnopharmacologie\"], \"acceptance_criteria\": [\"Démonstration convaincante des limites d'au moins deux approches disciplinaires standards.\", \"Articulation de ces limites avec des angles morts identifiés dans la littérature sur Sceletium.\"], \"min_sources\": 3, \"candidate_sources\": []}], \"interconnections\": [{\"target_subsection_hint\": \"cadre_s2_ss1 (Définir l'ethnopharmacologie critique : fondements et postulats)\", \"bridge_type\": \"epistemique\", \"rationale\": \"La critique des approches cloisonnées établit le 'problème' que le cadre théorique de l'ethnopharmacologie critique se propose de résoudre. Cette transition prépare le terrain pour l'introduction d'un paradigme alternatif.\", \"subtlety\": \"medium\"}]}, {\"section_id\": \"intro_s2\", \"title\": \"Cadrage théorique : les fondements d'une ethnopharmacologie critique\", \"objective\": \"Définir et opérationnaliser le concept d'ethnopharmacologie critique comme cadre heuristique pour cette thèse, en explicitant ses postulats et son apport face aux enjeux identifiés.\", \"subsections\": [{\"subsection_id\": \"intro_s2_ss1\", \"title\": \"Définir l'ethnopharmacologie critique : fondements et postulats\", \"objective\": \"Expliciter les racines intellectuelles de l'ethnopharmacologie critique (Science and Technology Studies, anthropologie critique, épistémologie des savoirs situés) et ses principes clés (symétrie, réflexivité, engagement éthique).\", \"key_terms\": [\"ethnopharmacologie critique\", \"STS (Science and Technology Studies)\", \"savoirs situés\", \"réflexivité\", \"symétrie\"], \"questions\": [\"Quels courants théoriques nourrissent l'ethnopharmacologie critique et en quoi diffèrent-ils des approches classiques ?\", \"Quels sont les postulats épistémologiques et éthiques centraux de cette approche ?\"], \"expected_evidence_types\": [\"revue de littérature théorique\", \"analyse conceptuelle comparative\"], \"kb_queries\": [\"définition 'ethnopharmacologie critique'\", \"auteurs clés en STS appliqués aux plantes médicinales\", \"épistémologie des savoirs traditionnels\"], \"acceptance_criteria\": [\"Définition claire et référencée de l'ethnopharmacologie critique.\", \"Distinction nette établie avec l'ethnopharmacologie descriptive ou appliquée.\"], \"min_sources\": 3, \"candidate_sources\": []}, {\"subsection_id\": \"intro_s2_ss2\", \"title\": \"Opérationnaliser le cadre critique pour l'étude de Sceletium tortuosum\", \"objective\": \"Traduire les principes de l'ethnopharmacologie critique en axes d'investigation concrets pour l'étude de Sceletium, en montrant comment ils guident la formulation de la question de recherche et la méthodologie.\", \"key_terms\": [\"opérationnalisation\", \"question de recherche\", \"axe d'analyse\", \"interdisciplinarité intégrative\"], \"questions\": [\"Comment les postulats critiques se traduisent-ils en questions de recherche spécifiques sur Sceletium ?\", \"Quels sont les axes d'analyse privilégiés (ex : traduction des savoirs, politique de la preuve, économie morale) rendus possibles par ce cadre ?\"], \"expected_evidence_types\": [\"schéma heuristique\", \"argumentation déductive\", \"exemples d'application à d'autres cas\"], \"kb_queries\": [\"méthodologies interdisciplinaires plantes psychoactives\", \"analyse critique des cadres réglementaires des plantes médicinales\"], \"acceptance_criteria\": [\"Production d'un schéma ou d'une liste liant explicitement chaque principe critique à un axe d'investigation sur Sceletium.\", \"Justification de la pertinence de ce cadre pour aborder les tensions identifiées en section 1.\"], \"min_sources\": 3, \"candidate_sources\": []}], \"interconnections\": [{\"target_subsection_hint\": \"chap1_s1_ss1 (Contexte écologique et adaptations de Sceletium tortuosum)\", \"bridge_type\": \"methodologique\", \"rationale\": \"L'opérationnalisation du cadre critique inclut nécessairement une attention aux savoirs écologiques locaux. Cela crée un pont subtil vers le premier chapitre empirique, qui débutera par l'écologie de la plante, non comme un simple fait botanique, mais comme un savoir potentiellement co-construit.\", \"subtlety\": \"high\"}]}, {\"section_id\": \"intro_s3\", \"title\": \"Problématisation, démarche et architecture de la thèse\", \"objective\": \"Formuler avec précision la question de recherche centrale, les hypothèses sous-jacentes, présenter la démarche méthodologique globale et l'architecture du manuscrit.\", \"subsections\": [{\"subsection_id\": \"intro_s3_ss1\", \"title\": \"Formulation de la question de recherche et hypothèses directrices\", \"objective\": \"Présenter la question de recherche principale dans sa version affinée et les hypothèses de travail qui guideront l'enquête, en montrant leur ancrage dans le cadre critique défini.\", \"key_terms\": [\"question de recherche\", \"hypothèse directrice\", \"problématique\", \"ethno-psycho-pharmacologie critique\"], \"questions\": [\"Comment la question de recherche intègre-t-elle de manière cohérente les dimensions botanique, chimique, pharmacologique, historique et de gouvernance ?\", \"Quelles hypothèses sous-tendent l'idée qu'une approche critique permet de 'dépasser une vision réductrice' et de 'proposer un cadre renouvelé' ?\"], \"expected_evidence_types\": [\"énoncé formalisé\", \"argumentation logique\", \"mise en relation avec la littérature\"], \"kb_queries\": [\"questions de recherche modèles en études sociales des sciences\", \"hypothèses dans la recherche qualitative interdisciplinaire\"], \"acceptance_criteria\": [\"Question de recherche présentée sous une forme claire, concise et opérationnelle.\", \"Au moins deux hypothèses directrices formulées, explicitement liées aux axes du cadre critique.\"], \"min_sources\": 3, \"candidate_sources\": []}, {\"subsection_id\": \"intro_s3_ss2\", \"title\": \"Démarche méthodologique générale et architecture du manuscrit\", \"objective\": \"Décrire brièvement la stratégie de recherche mixte (revue, analyse critique, synthèse) et justifier la structure choisie pour la thèse, en explicitant la logique de progression d'un chapitre à l'autre.\", \"key_terms\": [\"méthodologie mixte\", \"architecture\", \"logique argumentative\", \"synthèse critique\"], \"questions\": [\"Quelle est la logique générale de collecte et d'analyse des données (littérature, documents, discours) ?\", \"Pourquoi la structure en chapitres proposée (botanique/histoire -> chimie -> pharmacologie -> gouvernance -> discussion) est-elle la plus à même de répondre à la question de recherche ?\"], \"expected_evidence_types\": [\"organigramme méthodologique\", \"justification structurelle\", \"annonce de plan détaillée\"], \"kb_queries\": [\"structures de thèses en ethnopharmacologie\", \"méthodologies pour l'analyse de discours scientifiques\"], \"acceptance_criteria\": [\"Présentation d'un schéma méthodologique cohérent, même sommaire.\", \"Justification convaincante de la progression thématique des chapitres, montrant comment chacun construit une partie de l'argument.\"], \"min_sources\": 3, \"candidate_sources\": []}], \"interconnections\": [{\"target_subsection_hint\": \"cadre_s1_ss1 (Positionnement épistémologique : entre sciences naturelles et sciences sociales)\", \"bridge_type\": \"methodologique\", \"rationale\": \"La description de la démarche méthodologique mixte anticipe et nécessite l'explication approfondie du positionnement épistémologique qui sera donné dans le chapitre suivant sur le cadre théorique et méthodologique. C'est le pont principal annoncé.\", \"subtlety\": \"medium\"}]}]}], \"_user_log\": [{\"action\": \"add_subsection\", \"target_id\": \"intro_s1_ss1\", \"details\": {\"subsection_id\": \"intro_s1_ss1_addendum\", \"title\": \"Sceletium tortuosum : un objet-frontière entre savoirs Khoi-San et marchés globalisés\", \"objective\": \"Ancrer explicitement la présentation de la plante dans ses usages traditionnels Khoi-San et dans les axes noyau de la thèse (phytochimie, pharmacologie, gouvernance) pour éviter un propos trop générique.\", \"key_terms\": [\"usages Khoi-San\", \"alcaloïdes (mesembrine)\", \"gouvernance (Nagoya)\", \"objet-frontière\"], \"questions\": [\"Comment les savoirs Khoi-San sur Sceletium sont-ils mobilisés ou occultés dans les récits scientifiques et commerciaux contemporains ?\", \"En quoi la composition en alcaloïdes et les mécanismes pharmacologiques proposés (SERT/PDE4) deviennent-ils des arguments centraux dans sa valorisation ?\"], \"expected_evidence_types\": [\"analyse historique des usages Khoi-San\", \"revue des brevets sur les alcaloïdes\", \"analyse des discours marketing\"], \"kb_queries\": [\"usages traditionnels Khoi-San de Sceletium tortuosum\", \"brevets sur la mesembrine\", \"entreprises et produits à base de kanna\"], \"acceptance_criteria\": [\"Mention explicite et référencée des usages Khoi-San.\", \"Lien établi entre les propriétés chimiques (alcaloïdes) et les arguments de valorisation économique.\"], \"min_sources\": 3, \"candidate_sources\": []}}, {\"action\": \"modify_subsection\", \"target_id\": \"intro_s1_ss2\", \"details\": {\"title\": \"Les impasses des approches disciplinaires cloisonnées sur Sceletium\", \"objective\": \"Renforcer la critique en l'illustrant par des exemples concrets tirés des axes noyau (ex: études phytochimiques sans contexte, essais cliniques sans considération éthique de bioprospection).\", \"key_terms\": [\"réductionnisme\", \"études phytochimiques isolées\", \"essais cliniques décontextualisés\", \"complexité socio-technique\"], \"questions\": [\"Comment une étude phytochimique standard de Sceletium fait-elle abstraction des questions de sourcing, de variabilité et de savoirs écologiques associés ?\", \"En quoi un essai clinique sur un extrait standardisé peut-il ignorer les enjeux de biopiraterie et de partage des avantages ?\"], \"expected_evidence_types\": [\"analyse épistémologique\", \"exemples concrets d'études réductionnistes dans la littérature sur Sceletium\"], \"kb_queries\": [\"études phytochimiques sur Sceletium sans référence aux savoirs traditionnels\", \"essais cliniques sur Sceletium et questions éthiques\"], \"acceptance_criteria\": [\"Fourniture d'au moins un exemple concret pour chaque type d'approche réductionniste critiquée (botanique, chimique, pharmacologique).\", \"Articulation claire de ces limites avec les angles morts identifiés dans la littérature spécifique à Sceletium.\"]}}, {\"action\": \"modify_subsection\", \"target_id\": \"intro_s2_ss2\", \"details\": {\"title\": \"Opérationnaliser le cadre critique : axes d'analyse pour Sceletium tortuosum\", \"objective\": \"Rendre explicite la traduction des principes critiques en axes d'investigation ancrés sur les composantes de Sceletium (ex: la 'politique de la preuve' appliquée aux données précliniques/ cliniques ; 'l'économie morale' appliquée aux chaînes d'approvisionnement et à la réglementation).\", \"key_terms\": [\"opérationnalisation\", \"axe d'analyse\", \"politique de la preuve (préclinique/clinique)\", \"économie morale (sourcing, Nagoya)\", \"traduction des savoirs\"], \"questions\": [\"Comment le principe de symétrie s'applique-t-il à l'analyse des preuves pharmacologiques (mécanismes SERT/PDE4) et des savoirs d'expérience Khoi-San ?\", \"Comment l'axe 'économie morale' permet-il d'analyser les tensions autour du sourcing, de la standardisation et de la réglementation de Sceletium ?\"], \"expected_evidence_types\": [\"schéma heuristique liant principes et axes\", \"argumentation déductive appliquée à Sceletium\"], \"kb_queries\": [\"analyse critique des preuves pharmacologiques pour Sceletium\", \"gouvernance et réglementation des plantes médicinales sud-africaines\"], \"acceptance_criteria\": [\"Production d'un tableau ou schéma liant explicitement chaque principe critique (symétrie, réflexivité, engagement) à un axe d'investigation concret sur Sceletium (ex: politique de la preuve, traduction des savoirs, gouvernance).\", \"Justification de la pertinence de ces axes pour aborder les tensions identifiées en section 1 (savoir/marché, science/patrimoine).\"]}}, {\"action\": \"modify_subsection\", \"target_id\": \"intro_s3_ss1\", \"details\": {\"title\": \"Question de recherche et hypothèses : une approche ethno-psycho-pharmacologique critique de Sceletium\", \"objective\": \"Affiner la formulation pour qu'elle intègre explicitement les dimensions clés de Sceletium (usages traditionnels, phytochimie, pharmacologie mécanistique, gouvernance) et les postulats du cadre critique.\", \"key_terms\": [\"question de recherche\", \"hypothèse directrice\", \"ethno-psycho-pharmacologie critique\", \"complexité socio-technique\"], \"questions\": [\"En quoi une approche critique permet-elle de comprendre comment les savoirs sur Sceletium (des usages Khoi-San aux mécanismes SERT/PDE4) sont produits, traduits et contestés dans des arènes scientifiques, commerciales et réglementaires ?\", \"Quelles hypothèses guident l'exploration des tensions entre la standardisation chimique (alcaloïdes) et la diversité des usages et des valeurs attribuées à la plante ?\"], \"expected_evidence_types\": [\"énoncé formalisé intégrant les dimensions clés\", \"argumentation logique ancrée dans le cadre\"], \"kb_queries\": [\"questions de recherche modèles en STS pour les plantes médicinales\", \"formulation d'hypothèses en recherche interdisciplinaire critique\"], \"acceptance_criteria\": [\"Question de recherche présentée sous une forme claire, concise et intégrant au moins les dimensions traditionnelle, chimico-pharmacologique et de gouvernance.\", \"Formulation d'au moins deux hypothèses directrices testables, par exemple sur la traduction sélective des savoirs ou sur la co-construction des preuves et des marchés.\"]}}]}"
+  },
+  "gaps_found": false,
+  "axis": {},
+  "chapter": {
+    "chapter_id": "intro",
+    "title": "Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum",
+    "role_in_argument": "Poser le problème, définir le cadre de l'ethnopharmacologie critique, présenter la question de recherche et justifier son importance. Annoncer la structure et la démarche de la thèse.",
+    "goal": "Établir le contexte interdisciplinaire, la pertinence scientifique et sociétale de l'étude, et formuler clairement la problématique centrale.",
+    "expected_length_pages": 20,
+    "key_questions": [
+      "Quels sont les enjeux épistémologiques et éthiques d'une étude sur une plante psychoactive comme Sceletium tortuosum ?",
+      "Pourquoi une approche 'critique' est-elle nécessaire pour dépasser les visions réductrices (exclusivement botanique, chimique ou commerciale) ?",
+      "Comment la question de recherche proposée intègre-t-elle les dimensions multiples (botanique, chimique, pharmacologique, historique, de gouvernance) ?"
+    ],
+    "inputs_needed": [
+      "Revue de la littérature sur l'ethnopharmacologie critique et les études sur les plantes psychoactives.",
+      "Analyse préliminaire des discours dominants sur Sceletium tortuosum (scientifique, commercial, traditionnel)."
+    ],
+    "expected_outputs": [
+      "Cadrage théorique et épistémologique clair.",
+      "Problématique affinée et hypothèses de travail.",
+      "Carte argumentative de la thèse."
+    ],
+    "depends_on": [],
+    "coverage_axes": [
+      "synthese_critique"
+    ],
+    "bridge_to_next": {
+      "bridge_type": "methodologique",
+      "rationale": "L'introduction pose le 'pourquoi' de l'approche critique. Le chapitre suivant doit immédiatement en détailler le 'comment' en exposant le cadre théorique et méthodologique qui opérationnalise cette posture.",
+      "subtlety_note": "Transition attendue mais essentielle pour ancrer la démarche scientifique."
+    }
+  },
+  "subsection": {},
+  "current_axis_result": {},
+  "micro_chapter": "{\n  \"chapter_id\": \"intro\",\n  \"title\": \"Introduction Générale : Vers une ethnopharmacologie critique de Sceletium tortuosum\",\n  \"sections\": [\n    {\n      \"section_id\": \"intro_s1\",\n      \"title\": \"Contexte et enjeux d'une plante psychoactive entre savoirs et marchés\",\n      \"objective\": \"Situer Sceletium tortuosum dans le paysage contemporain des plantes psychoactives, en exposant les tensions entre valorisation scientifique, commercialisation et patrimoine culturel, pour justifier la nécessité d'une approche critique.\",\n      \"subsections\": [\n        {\n          \"subsection_id\": \"intro_s1_ss1\",\n          \"title\": \"Sceletium tortuosum : un objet d'étude à la croisée des chemins\",\n          \"objective\": \"Présenter la plante, ses usages traditionnels et sa trajectoire récente vers la science et le marché global, en identifiant les principaux acteurs et discours en présence.\",\n          \"key_terms\": [\"Sceletium tortuosum\", \"kanna/kougoed\", \"plante psychoactive\", \"bioprospection\", \"discours\"],\n          \"questions\": [\"Comment Sceletium est-elle passée d'une plante utilisée par les Khoi-San à un objet de recherche scientifique et de commerce international ?\", \"Quels sont les principaux récits (traditionnel, scientifique, commercial, bien-être) qui façonnent la perception contemporaine de la plante ?\"],\n          \"expected_evidence_types\": [\"analyse historique\", \"analyse de discours (publications scientifiques, marketing, médias)\", \"données ethnographiques secondaires\"],\n          \"kb_queries\": [\"historique de l'utilisation de Sceletium tortuosum\", \"brevets sur les alcaloïdes de Sceletium\", \"entreprises commercialisant des produits à base de kanna\"],\n          \"acceptance_criteria\": [\"Identification claire d'au moins trois discours distincts sur la plante.\", \"Mise en évidence d'une tension entre valorisation économique et reconnaissance culturelle.\"],\n          \"min_sources\": 3,\n          \"candidate_sources\": []\n        },\n        {\n          \"subsection_id\": \"intro_s1_ss2\",\n          \"title\": \"Les impasses des approches disciplinaires cloisonnées\",\n          \"objective\": \"Critiquer les approches réductionnistes (exclusivement botanique, chimique ou pharmacologique) pour démontrer leur incapacité à saisir la complexité socio-technique de Sceletium.\",\n          \"key_terms\": [\"réductionnisme\", \"interdisciplinarité\", \"complexité\", \"objet-frontière\"],\n          \"questions\": [\"En quoi une étude purement phytochimique ou pharmacologique de Sceletium est-elle insuffisante pour comprendre ses usages et ses enjeux ?\", \"Quels aspects (historiques, éthiques, de gouvernance) sont typiquement exclus par ces approches disciplinaires conventionnelles ?\"],\n          \"expected_evidence_types\": [\"analyse épistémologique\", \"exemples d'études réductionnistes dans la littérature\", \"argumentation théorique\"],\n          \"kb_queries\": [\"études pharmacologiques sur Sceletium sans contexte ethnographique\", \"définition et critique du réductionnisme en ethnopharmacologie\"],\n          \"acceptance_criteria\": [\"Démonstration convaincante des limites d'au moins deux approches disciplinaires standards.\", \"Articulation de ces limites avec des angles morts identifiés dans la littérature sur Sceletium.\"],\n          \"min_sources\": 3,\n          \"candidate_sources\": []\n        }\n      ],\n      \"interconnections\": [\n        {\n          \"target_subsection_hint\": \"cadre_s2_ss1 (Définir l'ethnopharmacologie critique : fondements et postulats)\",\n          \"bridge_type\": \"epistemique\",\n          \"rationale\": \"La critique des approches cloisonnées établit le 'problème' que le cadre théorique de l'ethnopharmacologie critique se propose de résoudre. Cette transition prépare le terrain pour l'introduction d'un paradigme alternatif.\",\n          \"subtlety\": \"medium\"\n        }\n      ]\n    },\n    {\n      \"section_id\": \"intro_s2\",\n      \"title\": \"Cadrage théorique : les fondements d'une ethnopharmacologie critique\",\n      \"objective\": \"Définir et opérationnaliser le concept d'ethnopharmacologie critique comme cadre heuristique pour cette thèse, en explicitant ses postulats et son apport face aux enjeux identifiés.\",\n      \"subsections\": [\n        {\n          \"subsection_id\": \"intro_s2_ss1\",\n          \"title\": \"Définir l'ethnopharmacologie critique : fondements et postulats\",\n          \"objective\": \"Expliciter les racines intellectuelles de l'ethnopharmacologie critique (Science and Technology Studies, anthropologie critique, épistémologie des savoirs situés) et ses principes clés (symétrie, réflexivité, engagement éthique).\",\n          \"key_terms\": [\"ethnopharmacologie critique\", \"STS (Science and Technology Studies)\", \"savoirs situés\", \"réflexivité\", \"symétrie\"],\n          \"questions\": [\"Quels courants théoriques nourrissent l'ethnopharmacologie critique et en quoi diffèrent-ils des approches classiques ?\", \"Quels sont les postulats épistémologiques et éthiques centraux de cette approche ?\"],\n          \"expected_evidence_types\": [\"revue de littérature théorique\", \"analyse conceptuelle comparative\"],\n          \"kb_queries\": [\"définition 'ethnopharmacologie critique'\", \"auteurs clés en STS appliqués aux plantes médicinales\", \"épistémologie des savoirs traditionnels\"],\n          \"acceptance_criteria\": [\"Définition claire et référencée de l'ethnopharmacologie critique.\", \"Distinction nette établie avec l'ethnopharmacologie descriptive ou appliquée.\"],\n          \"min_sources\": 3,\n          \"candidate_sources\": []\n        },\n        {\n          \"subsection_id\": \"intro_s2_ss2\",\n          \"title\": \"Opérationnaliser le cadre critique pour l'étude de Sceletium tortuosum\",\n          \"objective\": \"Traduire les principes de l'ethnopharmacologie critique en axes d'investigation concrets pour l'étude de Sceletium, en montrant comment ils guident la formulation de la question de recherche et la méthodologie.\",\n          \"key_terms\": [\"opérationnalisation\", \"question de recherche\", \"axe d'analyse\", \"interdisciplinarité intégrative\"],\n          \"questions\": [\"Comment les postulats critiques se traduisent-ils en questions de recherche spécifiques sur Sceletium ?\", \"Quels sont les axes d'analyse privilégiés (ex : traduction des savoirs, politique de la preuve, économie morale) rendus possibles par ce cadre ?\"],\n          \"expected_evidence_types\": [\"schéma heuristique\", \"argumentation déductive\", \"exemples d'application à d'autres cas\"],\n          \"kb_queries\": [\"méthodologies interdisciplinaires plantes psychoactives\", \"analyse critique des cadres réglementaires des plantes médicinales\"],\n          \"acceptance_criteria\": [\"Production d'un schéma ou d'une liste liant explicitement chaque principe critique à un axe d'investigation sur Sceletium.\", \"Justification de la pertinence de ce cadre pour aborder les tensions identifiées en section 1.\"],\n          \"min_sources\": 3,\n          \"candidate_sources\": []\n        }\n      ],\n      \"interconnections\": [\n        {\n          \"target_subsection_hint\": \"chap1_s1_ss1 (Contexte écologique et adaptations de Sceletium tortuosum)\",\n          \"bridge_type\": \"methodologique\",\n          \"rationale\": \"L'opérationnalisation du cadre critique inclut nécessairement une attention aux savoirs écologiques locaux. Cela crée un pont subtil vers le premier chapitre empirique, qui débutera par l'écologie de la plante, non comme un simple fait botanique, mais comme un savoir potentiellement co-construit.\",\n          \"subtlety\": \"high\"\n        }\n      ]\n    },\n    {\n      \"section_id\": \"intro_s3\",\n      \"title\": \"Problématisation, démarche et architecture de la thèse\",\n      \"objective\": \"Formuler avec précision la question de recherche centrale, les hypothèses sous-jacentes, présenter la démarche méthodologique globale et l'architecture du manuscrit.\",\n      \"subsections\": [\n        {\n          \"subsection_id\": \"intro_s3_ss1\",\n          \"title\": \"Formulation de la question de recherche et hypothèses directrices\",\n          \"objective\": \"Présenter la question de recherche principale dans sa version affinée et les hypothèses de travail qui guideront l'enquête, en montrant leur ancrage dans le cadre critique défini.\",\n          \"key_terms\": [\"question de recherche\", \"hypothèse directrice\", \"problématique\", \"ethno-psycho-pharmacologie critique\"],\n          \"questions\": [\"Comment la question de recherche intègre-t-elle de manière cohérente les dimensions botanique, chimique, pharmacologique, historique et de gouvernance ?\", \"Quelles hypothèses sous-tendent l'idée qu'une approche critique permet de 'dépasser une vision réductrice' et de 'proposer un cadre renouvelé' ?\"],\n          \"expected_evidence_types\": [\"énoncé formalisé\", \"argumentation logique\", \"mise en relation avec la littérature\"],\n          \"kb_queries\": [\"questions de recherche modèles en études sociales des sciences\", \"hypothèses dans la recherche qualitative interdisciplinaire\"],\n          \"acceptance_criteria\": [\"Question de recherche présentée sous une forme claire, concise et opérationnelle.\", \"Au moins deux hypothèses directrices formulées, explicitement liées aux axes du cadre critique.\"],\n          \"min_sources\": 3,\n          \"candidate_sources\": []\n        },\n        {\n          \"subsection_id\": \"intro_s3_ss2\",\n          \"title\": \"Démarche méthodologique générale et architecture du manuscrit\",\n          \"objective\": \"Décrire brièvement la stratégie de recherche mixte (revue, analyse critique, synthèse) et justifier la structure choisie pour la thèse, en explicitant la logique de progression d'un chapitre à l'autre.\",\n          \"key_terms\": [\"méthodologie mixte\", \"architecture\", \"logique argumentative\", \"synthèse critique\"],\n          \"questions\": [\"Quelle est la logique générale de collecte et d'analyse des données (littérature, documents, discours) ?\", \"Pourquoi la structure en chapitres proposée (botanique/histoire -> chimie -> pharmacologie -> gouvernance -> discussion) est-elle la plus à même de répondre à la question de recherche ?\"],\n          \"expected_evidence_types\": [\"organigramme méthodologique\", \"justification structurelle\", \"annonce de plan détaillée\"],\n          \"kb_queries\": [\"structures de thèses en ethnopharmacologie\", \"méthodologies pour l'analyse de discours scientifiques\"],\n          \"acceptance_criteria\": [\"Présentation d'un schéma méthodologique cohérent, même sommaire.\", \"Justification convaincante de la progression thématique des chapitres, montrant comment chacun construit une partie de l'argument.\"],\n          \"min_sources\": 3,\n          \"candidate_sources\": []\n        }\n      ],\n      \"interconnections\": [\n        {\n          \"target_subsection_hint\": \"cadre_s1_ss1 (Positionnement épistémologique : entre sciences naturelles et sciences sociales)\",\n          \"bridge_type\": \"methodologique\",\n          \"rationale\": \"La description de la démarche méthodologique mixte anticipe et nécessite l'explication approfondie du positionnement épistémologique qui sera donné dans le chapitre suivant sur le cadre théorique et méthodologique. C'est le pont principal annoncé.\",\n          \"subtlety\": \"medium\"\n        }\n      ]\n    }\n  ]\n}",
+  "found_sources": {},
+  "needs_refinement": true,
+  "refine_iter": 0,
+  "rubric": {
+    "coverage_axes": 0.35,
+    "logical_flow": 0.2,
+    "evidence_readiness": 0.25,
+    "academic_clarity": 0.1,
+    "feasibility": 0.1
+  },
+  "eval_json": {},
+  "score": 0.0,
+  "pass_gate": false,
+  "eval_issues": [],
+  "fix_instructions": "",
+  "eval_breakdown": {},
+  "max_refine_iters": 0,
+  "domain_keywords": [
+    "Sceletium tortuosum",
+    "kanna",
+    "kougoed",
+    "Khoi-San",
+    "ethnopharmacologie",
+    "mesembrine",
+    "mesembrenone",
+    "SERT",
+    "PDE4",
+    "Nagoya",
+    "biopiraterie"
+  ],
+  "research_methods_hint": "Revue critique interdisciplinaire, cartographie bibliographique RAG, synthese de preuves et analyse de gouvernance",
+  "max_micro_chapters": 1,
+  "interconnection_subtlety_target": "medium-high",
+  "interconnection_min_links_per_chapter": 3,
+  "rag_enabled": true,
+  "workflow_done": true
+}

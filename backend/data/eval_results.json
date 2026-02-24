@@ -1,0 +1,193 @@
+{
+  "timestamp": "2026-02-05T10:32:34.592960",
+  "summary": {
+    "total_questions": 20,
+    "recall_at_k": 1.0,
+    "mrr": 0.9416666666666667,
+    "avg_latency_ms": 149.54731464385986,
+    "p95_latency_ms": 479.6271085739136,
+    "error_rate": 0.0
+  },
+  "results": [
+    {
+      "question_id": "simple_001",
+      "question": "What are the active compounds in Sceletium tortuosum?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 493.5450553894043,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "simple_002",
+      "question": "What is the mechanism of action of mesembrine?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 136.6865634918213,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "simple_003",
+      "question": "What are the side effects of Zembrin?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 163.57040405273438,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "simple_004",
+      "question": "Which traditional cultures use Sceletium?",
+      "relevant_found": true,
+      "relevant_rank": 2,
+      "latency_ms": 215.18611907958984,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "simple_005",
+      "question": "What is the chemical structure of mesembrine?",
+      "relevant_found": true,
+      "relevant_rank": 3,
+      "latency_ms": 157.03248977661133,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_001",
+      "question": "Compare the antidepressant efficacy of different Sceletium chemotypes",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 138.0321979522705,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_002",
+      "question": "What are the limitations of current Sceletium clinical trials?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 168.49279403686523,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_003",
+      "question": "How does Sceletium compare to SSRIs in terms of side effects?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 147.20726013183594,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_004",
+      "question": "What is the relationship between alkaloid profile and pharmacological activity?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 141.75176620483398,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_005",
+      "question": "How does processing method affect mesembrine content?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 129.9147605895996,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_006",
+      "question": "What is the evidence for Sceletium's anxiolytic effects?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 150.82645416259766,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_007",
+      "question": "How do different extraction solvents affect alkaloid yield?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 106.67133331298828,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_008",
+      "question": "What is the pharmacokinetic profile of mesembrine?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 93.46485137939453,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_009",
+      "question": "Are there documented drug interactions with Sceletium?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 133.43048095703125,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "analytical_010",
+      "question": "What is the historical commercial use of Sceletium?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 127.49648094177246,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "multi_001",
+      "question": "What is the consensus across multiple papers on mesembrine dosage?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 126.76262855529785,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "multi_002",
+      "question": "Which extraction method yields the highest mesembrine content?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 82.49211311340332,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "multi_003",
+      "question": "How do traditional preparations compare to standardized extracts?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 81.4046859741211,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "multi_004",
+      "question": "What is the evidence base for Sceletium's cognitive enhancement claims?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 113.59572410583496,
+      "error": null,
+      "retrieved_count": 5
+    },
+    {
+      "question_id": "multi_005",
+      "question": "How does the alkaloid profile vary by geographical region?",
+      "relevant_found": true,
+      "relevant_rank": 1,
+      "latency_ms": 83.38212966918945,
+      "error": null,
+      "retrieved_count": 5
+    }
+  ]
+}

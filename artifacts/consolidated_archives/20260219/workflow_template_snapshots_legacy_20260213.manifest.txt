@@ -1,0 +1,6 @@
+# Consolidated 2026-02-19
+# Archived legacy workflow template snapshots from workflow_template_archives.
+# NOTE: Tar payload pruned during artifact minimization; mapping retained for provenance.
+artifacts/workflow_template_archives/20260219/workflow_v5_CONFIGURED_FIXED_SANITIZED.json.bak_20260213_2351 -> [pruned_payload:workflow_template_snapshots_legacy_20260213.tar.gz]:workflow_v5_CONFIGURED_FIXED_SANITIZED.json.bak_20260213_2351
+artifacts/workflow_template_archives/20260219/workflow_v5_CONFIGURED_FIXED_SANITIZED.json.bak_20260213_2357 -> [pruned_payload:workflow_template_snapshots_legacy_20260213.tar.gz]:workflow_v5_CONFIGURED_FIXED_SANITIZED.json.bak_20260213_2357
+artifacts/workflow_template_archives/20260219/workflow_v5_CONFIGURED_FIXED_SANITIZED.json.broken_20260213_2359 -> [pruned_payload:workflow_template_snapshots_legacy_20260213.tar.gz]:workflow_v5_CONFIGURED_FIXED_SANITIZED.json.broken_20260213_2359

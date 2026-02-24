@@ -1,0 +1,611 @@
+{
+  "thesis_topic": "Sceletium tortuosum: ethno-psycho-pharmacologie, profils d'alcaloïdes et potentiel thérapeutique",
+  "thesis_language": "fr",
+  "thesis_degree": "PhD",
+  "thesis_format": "standard",
+  "discipline_hint": "Science",
+  "granularity_target": 3,
+  "target_length_pages": 250,
+  "citation_style": "APA",
+  "min_sources_per_subsection": 3,
+  "min_sources_per_chapter": 12,
+  "max_redundancy_ratio": 0.7,
+  "requirements": "{\n  \"research_area\": \"Ethnopharmacologie et neurosciences pharmacologiques\",\n  \"provisional_research_question\": \"Quelles sont les relations entre les profils d'alcaloïdes du Sceletium tortuosum, ses usages ethnopharmacologiques traditionnels et son potentiel thérapeutique démontré pour les troubles anxieux et dépressifs ?\",\n  \"thesis_type\": \"mixed\",\n  \"scope\": {\n    \"in_scope\": [\n      \"Usages ethnopharmacologiques traditionnels du Sceletium tortuosum par les populations Khoisan\",\n      \"Profil phytochimique des alcaloïdes type-mésembrine (mésembrine, mésembrenone, scélétium A, scélétium B)\",\n      \"Variabilité chimiotypique selon les localities géographiques d'Afrique du Sud\",\n      \"Mécanismes d'action pharmacologiques: inhibition du transporteur 5-HT, inhibition de la PDE4\",\n      \"Propriétés pharmacocinétiques in vivo des principaux alcaloïdes\",\n      \"Voies d'administration: perméation buccale, sublinguale, intestinale\",\n      \"Modèles d'évaluation précliniques: modèle poulet anxiety-dépression, études in vitro\",\n      \"Applications thérapeutiques potentielles: anxiolytique, antidépresseur, nootropique\",\n      \"Interactions immunomodulatrices et lien avec la dépression\",\n      \"Produits commerciaux et standardisation des extraits\"\n    ],\n    \"out_of_scope\": [\n      \"Études cliniques randomisées chez l'humain (données insuffisantes dans la littérature)\",\n      \"Synthèse chimique complète des alcaloïdes\",\n      \"Regulatory/ASP aspects pour la mise sur le marché\",\n      \"Comparaison avec d'autres plantes du genre Sceletium (sauf S. tortuosum)\",\n      \"Modèles animaux autres que le modèle poulet et souris\",\n      \"Pharmacogénomique et polymorphismes individuels\"\n    ]\n  },\n  \"mandatory_components\": [\n    \"Chapitre 1: Introduction générale et contexte historique\",\n    \"Chapitre 2: Revue systématique de la littérature phytochimique\",\n    \"Chapitre 3: Ethnopharmacologie et usages traditionnels\",\n    \"Chapitre 4: Pharmacologie des alcaloïdes - mécanismes d'action\",\n    \"Chapitre 5: Étude de la variabilité chimiotypique\",\n    \"Chapitre 6: Pharmacocinétique et biodisponibilité\",\n    \"Chapitre 7: Modèles précliniques et validation thérapeutique\",\n    \"Chapitre 8: Discussion intégrée et perspectives\",\n    \"Chapitre 9: Conclusion générale\"\n  ],\n  \"structure_preferences\": {\n    \"estimated_chapters\": 9,\n    \"estimated_pages\": 250,\n    \"citation_style\": \"APA\",\n    \"language\": \"fr\",\n    \"has_figures\": true,\n    \"has_tables\": true,\n    \"appendices\": [\n      \"Annexe A: Méthodes analytiques (GC-MS, UHPLC-QToF-MS)\",\n      \"Annexe B: Données complémentaires sur les profils alkaloidiens\",\n      \"Annexe C: Protocoles expérimentaux\"\n    ]\n  },\n  \"quality_gates\": {\n    \"min_sources_per_subsection\": 3,\n    \"min_sources_per_chapter\": 12,\n    \"granularity_target\": 3,\n    \"evidence_policy\": \"no-claim-without-evidence\"\n  },\n  \"assumptions\": [\n    \"Le doctorant dispose d'un accès aux bases de données pharmacologiques (PubMed, Scopus, Web of Science)\",\n    \"La thèse sera soutenue dans une université avec programme en sciences pharmaceutiques ou éthnopharmacologie\",\n    \"Les références citées (E01-E12) constituent le socle initial de la littérature - recherche complémentaire nécessaire\",\n    \"L'accès aux échantillons de S. tortuosum provient de collections sauvages d'Afrique du Sud ou de fournisseurs commerciaux\",\n    \"La durée du programme doctoral est de 3-4 ans (standard PhD)\",\n    \"Les composés de référence (mésembrine, mésembrenone) sont disponibles commercialement ou isolés en laboratoire\",\n    \"Le niveau de granularité 3 implique des sous-sections dans chaque chapitre\"\n  ],\n  \"risks\": [\n    \"Risque de données cliniques humaines limitées: la littérature actuelle repose principalement sur des études précliniques (in vitro, modèles animaux)\",\n    \"Risque de variabilité des résultats liés à la hétérogénéité chimiotypique des extraits\",\n    \"Risque de brevetage partiel des données par les entreprises commercialisant des extraits (Trimesemine™, Zembrin™)\",\n    \"Risque de complexité analytique pour la quantification des alcaloïdes dans les matrices biologiques\",\n    \"Risque de durée insuffisante pour des études pharmacocinétiques complètes\",\n    \"Risque de reproductibilité inter-laboratoire des données précliniques\"\n  ],\n  \"output_contract\": {\n    \"format\": \"JSON\",\n    \"deliverable\": \"Cahier des charges opérationnel pour plan de thèse PhD\",\n    \"subject\": \"Sceletium tortuosum: ethno-psycho-pharmacologie, profils d'alcaloïdes et potentiel thérapeutique\",\n    \"version\": \"1.0\",\n    \"keys_required\": [\n      \"research_area\",\n      \"provisional_research_question\",\n      \"thesis_type\",\n      \"scope\",\n      \"mandatory_components\",\n      \"structure_preferences\",\n      \"quality_gates\",\n      \"assumptions\",\n      \"risks\",\n      \"output_contract\"\n    ],\n    \"note\": \"Ce cahier des charges sert de base à la construction du plan détaillé. Les composants obligatoires et la structure peuvent être affinés selon les retours du directeur de thèse.\"\n  }\n}",
+  "seed_axes_json": "```json\n{\n  \"seed_axes\": [\n    {\n      \"axis_id\": \"AX1\",\n      \"label\": \"Usages traditionnels Khoi-San\",\n      \"description\": \"Documentation historique et actuelle des usages ethnopharmacologiques du Sceletium tortuosum par les populations Khoisan, incluant les pratiques de préparation, les indications thérapeutiques traditionnelles et la transmission intergénérationnelle des savoirs.\",\n      \"synonyms\": [\"kougoed\", \"kanna\", \"Khoikhoi\", \"San\", \"traditional use\", \"ethnobotany\", \"indigenous knowledge\", \"chewing\", \"fermented preparation\"],\n      \"signals_to_look_for\": [\n        \"Historical accounts of Khoi-San plant use (17th-20th century)\",\n        \"Traditional preparation methods (chewing, fermentation)\",\n        \"Reported psychoactive effects in oral histories\",\n        \"Contemporary revival of traditional practices\",\n        \"Documentation of indigenous terminology\"\n      ],\n      \"suggested_queries\": [\n        \"Sceletium tortuosum traditional use Khoi San\",\n        \"kougoed kanna psychoactive ethnobotany South Africa\",\n        \"Sceletium tortuosum indigenous knowledge Khoisan historical\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX2\",\n      \"label\": \"Phytochimie - Alcaloïdes\",\n      \"description\": \"Analyse du profil phytochimique des alcaloïdes type-mésembrine présents dans S. tortuosum, incluant la mésembrine, la mésembrenone, le scélétium A et le scélétium B, ainsi que les méthodes d'identification et de quantification.\",\n      \"synonyms\": [\"mesembrine\", \"alkaloids\", \"mesembrenone\", \"phytochemistry\", \"Sceletium A\", \"Sceletium B\", \"total alkaloid content\", \"HPLC quantification\"],\n      \"signals_to_look_for\": [\n        \"Alkaloid concentration ranges in different plant parts\",\n        \"Seasonal variation in alkaloid content\",\n        \"Method validation for alkaloid detection (GC-MS, UHPLC)\",\n        \"Structure-activity relationships of alkaloids\",\n        \"Novel alkaloids isolated from S. tortuosum\"\n      ],\n      \"suggested_queries\": [\n        \"Sceletium alkaloid profile HPLC mesembrine quantification\",\n        \"mesembrine mesembrenone Sceletium tortuosum GC-MS\",\n        \"Sceletium tortuosum phytochemistry alkaloid isolation\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX3\",\n      \"label\": \"Pharmacologie - Mécanismes d'action\",\n      \"description\": \"Étude des mécanismes pharmacologiques des alcaloïdes de S. tortuosum, notamment l'inhibition du transporteur de la sérotonine (SERT), l'inhibition de la phosphodiestérase 4 (PDE4), et les effets sur les récepteurs NMDA et cholinergiques.\",\n      \"synonyms\": [\"SERT\", \"PDE4\", \"pharmacodynamics\", \"mechanism of action\", \"serotonin transporter\", \"phosphodiesterase inhibition\", \"NMDA receptor\", \"acetylcholinesterase\"],\n      \"signals_to_look_for\": [\n        \"SERT inhibition IC50 values for mesembrine alkaloids\",\n        \"PDE4 inhibition studies\",\n        \"Effects on NMDA receptor-mediated currents\",\n        \"AChE inhibition data\",\n        \"Neurotransmitter modulation (5-HT, DA, GABA)\",\n        \"Network pharmacology targets (E02, E05, E06, E10)\"\n      ],\n      \"suggested_queries\": [\n        \"Sceletium serotonin transporter SERT inhibition mesembrine\",\n        \"mesembrine PDE4 phosphodiesterase inhibition\",\n        \"Sceletium tortuosum NMDA receptor acetylcholinesterase\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX4\",\n      \"label\": \"Clinical evidence & Therapeutic potential\",\n      \"description\": \"Évaluation des preuves thérapeutiques émergeant des études précliniques et cliniques sur S. tortuosum et ses extraits commercialisés (Zembrin™), incluant les effets anxiolytiques, antidépresseurs et nootropiques.\",\n      \"synonyms\": [\"clinical trial\", \"Zembrin\", \"human study\", \"efficacy\", \"anxiolytic\", \"antidepressant\", \"nootropic\", \"neuroprotective\", \"therapeutic potential\"],\n      \"signals_to_look_for\": [\n        \"Clinical trial data on Zembrin efficacy\",\n        \"Preclinical anxiolytic/antidepressant models\",\n        \"Effects on anxiety and depression biomarkers\",\n        \"Cognitive enhancement studies\",\n        \"Comparative efficacy with standard treatments\",\n        \"Network pharmacology predictions (E03, E08, E12)\"\n      ],\n      \"suggested_queries\": [\n        \"Sceletium clinical trial depression anxiety Zembrin\",\n        \"Sceletium tortuosum anxiolytic antidepressant preclinical\",\n        \"Zembrin neuropharmacological effects human study\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX5\",\n      \"label\": \"Legal & Ethical - Accès et bénéfices\",\n      \"description\": \"Analyse des enjeux juridiques et éthiques liés à l'utilisation de S. tortuosum, incluant les questions de biopiraterie, l'application du Protocole de Nagoya, les brevets sur les extraits et le partage équitable des bénéfices avec les communautés traditionnelles.\",\n      \"synonyms\": [\"biopiracy\", \"Nagoya\", \"CBD\", \"benefit sharing\", \"patent\", \"intellectual property\", \"traditional knowledge\", \"access and benefit sharing\", \"bioethics\"],\n      \"signals_to_look_for\": [\n        \"Patent landscape for Sceletium extracts\",\n        \"Nagoya Protocol implementation in South Africa\",\n        \"Benefit-sharing agreements with local communities\",\n        \"Traditional Knowledge Digital Library entries\",\n        \"Regulatory status (CITES, national legislation)\",\n        \"Commercialization ethics\"\n      ],\n      \"suggested_queries\": [\n        \"Sceletium tortuosum patent biopiracy intellectual property\",\n        \"Nagoya Protocol South Africa Sceletium benefit sharing\",\n        \"Zembrin Trimesemine patent commercial rights\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX6\",\n      \"label\": \"Taxonomie & Botanique\",\n      \"description\": \"Caractérisation botanique et taxinomique du genre Sceletium et de l'espèce S. tortuosum, incluant la morphologie, la systématique, la distribution géographique et les méthodes d'identification botanique.\",\n      \"synonyms\": [\"taxonomy\", \"Aizoaceae\", \"morphology\", \"identification\", \"Sceletium genus\", \"species identification\", \"distribution\", \"Mesoizoaceae\"],\n      \"signals_to_look_for\": [\n        \"Taxonomic classification within Aizoaceae\",\n        \"Morphological characteristics for identification\",\n        \"Geographic distribution in Southern Africa\",\n        \"Related species differentiation\",\n        \"Herbarium specimen documentation\",\n        \"Phylogenetic relationships within genus\"\n      ],\n      \"suggested_queries\": [\n        \"Sceletium taxonomy Aizoaceae morphology identification\",\n        \"Sceletium tortuosum distribution South Africa botanical\",\n        \"Sceletium genus species classification phylogeny\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX7\",\n      \"label\": \"Écologie & Conservation\",\n      \"description\": \"Étude du statut de conservation de S. tortuosum, de son habitat naturel, des pratiques de récolte sauvage et des méthodes de culture durable, visant à assurer la préservation à long terme de l'espèce.\",\n      \"synonyms\": [\"conservation\", \"endemic\", \"habitat\", \"sustainability\", \"wild harvest\", \"cultivation",
+  "seed_axes": [],
+  "axes_count": 0,
+  "loop_idx": 1,
+  "chapter_idx": 0,
+  "subsection_idx": 0,
+  "chapters_list": [
+    {
+      "chapter_id": "1",
+      "title": "Introduction générale et contexte historique",
+      "role_in_argument": "Établir le cadre contextuel et la pertinence scientifique de l'étude",
+      "goal": "Positionner le Sceletium tortuosum dans l'histoire ethnopharmaceutique sud-africaine et définir les enjeux contemporains de la recherche",
+      "expected_length_pages": 25,
+      "key_questions": [
+        "Quelle est la place historique du S. tortuosum dans la pharmacopée traditionnelle Khoisan ?",
+        "Pourquoi ce végétal fait-il l'objet d'un regain d'intérêt scientifique actuel ?",
+        "Quelle est la structure argumentative de la thèse ?"
+      ],
+      "inputs_needed": [
+        "Littérature historique sur les Khoisan (réferences E01, E02)",
+        "Ouvrages de phytothérapie sud-africaine (E07: Pappe 1857)",
+        "Données ethnobotaniques publiées",
+        "Revues générales sur l'ethnopharmacologie"
+      ],
+      "expected_outputs": [
+        "Contexte historique et géographique détaillé",
+        "Problématique et hypothèses de recherche",
+        "Plan de thèse et objectifs spécifiques",
+        "Synthèse des connaissances actuelles"
+      ],
+      "depends_on": []
+    },
+    {
+      "chapter_id": "2",
+      "title": "Revue systématique de la littérature phytochimique",
+      "role_in_argument": "Établir l'état des connaissances sur la composition chimique du S. tortuosum",
+      "goal": "Cartographier exhaustivement les composés identifiés, leurs structures et leurs méthodes d'analyse",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Quels sont les principaux alcaloïdes isoquinoliniques identifiés dans le S. tortuosum ?",
+        "Quelle est la nomenclature chimique complète (mésembrine, mésembrenone, scélétium A, B, etc.) ?",
+        "Quelles techniques analytiques (GC-MS, UHPLC-QToF-MS) ont été utilisées ?"
+      ],
+      "inputs_needed": [
+        "Base de données PubMed, Scopus, Web of Science",
+        "Revues phytochimiques existantes",
+        "Données des articles de recherche originaux",
+        "Références spectrales des composés purs"
+      ],
+      "expected_outputs": [
+        "Tableau récapitulatif des alcaloïdes identifiés",
+        "Classification structurale des composés",
+        "Synthèse critique des méthodes analytiques",
+        "Identification des lacunes dans la littérature"
+      ],
+      "depends_on": [
+        "1"
+      ]
+    },
+    {
+      "chapter_id": "3",
+      "title": "Ethnopharmacologie et usages traditionnels",
+      "role_in_argument": "Documenter les savoirs traditionnels et leur transmission",
+      "goal": "Recenser et analyser les usages ethniques du S. tortuosum par les populations Khoisan et apparentées",
+      "expected_length_pages": 25,
+      "key_questions": [
+        "Quelles populations traditionnelles ont utilisé le S. tortuosum et pour quelles indications ?",
+        "Quelles parties de la plante étaient utilisées (feuilles, racines, aérienne) ?",
+        "Quels modes de préparation (mastication, infusion, fumigation) étaient pratiqués ?"
+      ],
+      "inputs_needed": [
+        "Études ethnobotaniques publiées",
+        "Documents historiques coloniaux",
+        "Entretiens et relevés ethnographiques",
+        "Base de données ethnopharmacologiques (Napralert)"
+      ],
+      "expected_outputs": [
+        "Cartographie des usages traditionnels",
+        "Analyse des indications thérapeutiques traditionnelles",
+        "Évolution historique des pratiques",
+        "Discussion sur la transposition tradition-modernité"
+      ],
+      "depends_on": [
+        "1"
+      ]
+    },
+    {
+      "chapter_id": "4",
+      "title": "Pharmacologie des alcaloïdes - mécanismes d'action",
+      "role_in_argument": "Élucider les cibles moléculaires et les voies pharmacologiques",
+      "goal": "Caractériser les mécanismes d'action des principaux alcaloïdes sur les systèmes neurobiologiques",
+      "expected_length_pages": 35,
+      "key_questions": [
+        "Quel est le mécanisme d'inhibition du transporteur 5-HT (SERT) ?",
+        "Comment la PDE4 est-elle inhibée par les alcaloïdes type-mésembrine ?",
+        "Quelles sont les interactions avec les récepteurs GABAergiques et glutamatergiques ?"
+      ],
+      "inputs_needed": [
+        "Articles de pharmacologie in vitro",
+        "Données d'affinité réceptorielle",
+        "Études de liaison compétitive",
+        "Modélisation moléculaire"
+      ],
+      "expected_outputs": [
+        "Tableau des cibles pharmacologiques",
+        "Mécanismes d'action détaillés",
+        "Corrélation structure-activité",
+        "Hypothèses sur les effets thérapeutiqes"
+      ],
+      "depends_on": [
+        "2"
+      ]
+    },
+    {
+      "chapter_id": "5",
+      "title": "Étude de la variabilité chimiotypique",
+      "role_in_argument": "Documenter l'influence de la géographique sur la composition chimique",
+      "goal": "Analyser les variations des profils alkaloidiens selon les localities géographiques d'Afrique du Sud",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Existe-t-il une variabilité chimiotypique significative selon les régions ?",
+        "Quels facteurs écologiques influencent la biosynthèse des alcaloïdes ?",
+        "Comment cette variabilité impacte-t-elle la standardisation des extraits ?"
+      ],
+      "inputs_needed": [
+        "Échantillons de S. tortuosum de différentes localités",
+        "Données climatiques et pédologiques",
+        "Techniques analytiques (GC-MS, UHPLC-MS)",
+        "Logiciels de chimiométrie"
+      ],
+      "expected_outputs": [
+        "Profils chimiotypiques par région",
+        "Cartographie de la variabilité chimique",
+        "Analyse des facteurs déterminants",
+        "Recommandations pour la standardisation",
+        "Données complémentaires en annexe"
+      ],
+      "depends_on": [
+        "2",
+        "3"
+      ]
+    },
+    {
+      "chapter_id": "6",
+      "title": "Pharmacocinétique et biodisponibilité",
+      "role_in_argument": "Caractériser le devenir des alcaloïdes dans l'organisme",
+      "goal": "Déterminer les paramètres pharmacocinétiques in vivo des principaux alcaloïdes",
+      "expected_length_pages": 25,
+      "key_questions": [
+        "Quelle est la biodisponibilité des alcaloïdes par voie orale, sublinguale et buccale ?",
+        "Quels sont les métabolites formés et leur activité ?",
+        "Quelle est la demi-vie plasmatique et la distribution tissulaire ?"
+      ],
+      "inputs_needed": [
+        "Études pharmacocinétiques publiées",
+        "Données de perméation membranaire",
+        "Modèles animaux (rongeurs)",
+        "Composés de référence disponibles"
+      ],
+      "expected_outputs": [
+        "Paramètres PK (Cmax, Tmax, demi-vie, ASC)",
+        "Profils métaboliques",
+        "Voies d'administration optimales",
+        "Données de biodisponibilité comparée"
+      ],
+      "depends_on": [
+        "4",
+        "5"
+      ]
+    },
+    {
+      "chapter_id": "7",
+      "title": "Modèles précliniques et validation thérapeutique",
+      "role_in_argument": "Évaluer le potentiel thérapeutiqe dans des modèles expérimentaux",
+      "goal": "Valider les effets anxiolytiques et antidépresseurs dans les modèles précliniques",
+      "expected_length_pages": 35,
+      "key_questions": [
+        "Le modèle poulet anxiety-dépression montre-t-il des effets significatifs ?",
+        "Quelles sont les concentrations efficaces in vitro et in vivo ?",
+        "Y a-t-il des effets nootropiques ou immunomodulateurs associés ?"
+      ],
+      "inputs_needed": [
+        "Protocoles de modèles animauxvalidés",
+        "Tests comportementaux standardisés",
+        "Marqueurs neurobiologiques",
+        "Données de littérature sur les modèles"
+      ],
+      "expected_outputs": [
+        "Résultats des tests comportementaux",
+        "Analyse statistique robuste",
+        "Corrélation dose-effet",
+        "Discussion des limites précliniques"
+      ],
+      "depends_on": [
+        "4",
+        "6"
+      ]
+    },
+    {
+      "chapter_id": "8",
+      "title": "Discussion intégrée et perspectives",
+      "role_in_argument": "Synthétiser les résultats et proposer un modèle intégratif",
+      "goal": "Articuler les données ethnopharmacologiques, phytochimiques, pharmacologiques et cliniques",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Comment les données traditionnelles validates ou infirment-elles les résultats pharmacologiques ?",
+        "Quelle est la cohérence entre les profils chimiotypiques et les effets thérapeutiqes ?",
+        "Quelles sont les perspectives de recherche et de développement ?"
+      ],
+      "inputs_needed": [
+        "Résultats des chapitres précédents",
+        "Données sur les produits commerciaux (Zembrin, Trimesemine)",
+        "Revues de littérature récentes",
+        "Cadres théoriques de l'ethnopharmacologie"
+      ],
+      "expected_outputs": [
+        "Modèle intégratif phytochimie-pharmacologie-thérapeutique",
+        "Identification des gaps de recherche",
+        "Recommandations pour études futures",
+        "Implications pour la standardisation"
+      ],
+      "depends_on": [
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    }
+  ],
+  "chapters_count": 8,
+  "subsections_list": [],
+  "subsections_count": 0,
+  "kb_map": {},
+  "macro_outline": "{\"chapters\":[{\"chapter_id\":\"1\",\"title\":\"Introduction générale et contexte historique\",\"role_in_argument\":\"Établir le cadre contextuel et la pertinence scientifique de l'étude\",\"goal\":\"Positionner le Sceletium tortuosum dans l'histoire ethnopharmaceutique sud-africaine et définir les enjeux contemporains de la recherche\",\"expected_length_pages\":25,\"key_questions\":[\"Quelle est la place historique du S. tortuosum dans la pharmacopée traditionnelle Khoisan ?\",\"Pourquoi ce végétal fait-il l'objet d'un regain d'intérêt scientifique actuel ?\",\"Quelle est la structure argumentative de la thèse ?\"],\"inputs_needed\":[\"Littérature historique sur les Khoisan (réferences E01, E02)\",\"Ouvrages de phytothérapie sud-africaine (E07: Pappe 1857)\",\"Données ethnobotaniques publiées\",\"Revues générales sur l'ethnopharmacologie\"],\"expected_outputs\":[\"Contexte historique et géographique détaillé\",\"Problématique et hypothèses de recherche\",\"Plan de thèse et objectifs spécifiques\",\"Synthèse des connaissances actuelles\"],\"depends_on\":[]},{\"chapter_id\":\"2\",\"title\":\"Revue systématique de la littérature phytochimique\",\"role_in_argument\":\"Établir l'état des connaissances sur la composition chimique du S. tortuosum\",\"goal\":\"Cartographier exhaustivement les composés identifiés, leurs structures et leurs méthodes d'analyse\",\"expected_length_pages\":30,\"key_questions\":[\"Quels sont les principaux alcaloïdes isoquinoliniques identifiés dans le S. tortuosum ?\",\"Quelle est la nomenclature chimique complète (mésembrine, mésembrenone, scélétium A, B, etc.) ?\",\"Quelles techniques analytiques (GC-MS, UHPLC-QToF-MS) ont été utilisées ?\"],\"inputs_needed\":[\"Base de données PubMed, Scopus, Web of Science\",\"Revues phytochimiques existantes\",\"Données des articles de recherche originaux\",\"Références spectrales des composés purs\"],\"expected_outputs\":[\"Tableau récapitulatif des alcaloïdes identifiés\",\"Classification structurale des composés\",\"Synthèse critique des méthodes analytiques\",\"Identification des lacunes dans la littérature\"],\"depends_on\":[\"1\"]},{\"chapter_id\":\"3\",\"title\":\"Ethnopharmacologie et usages traditionnels\",\"role_in_argument\":\"Documenter les savoirs traditionnels et leur transmission\",\"goal\":\"Recenser et analyser les usages ethniques du S. tortuosum par les populations Khoisan et apparentées\",\"expected_length_pages\":25,\"key_questions\":[\"Quelles populations traditionnelles ont utilisé le S. tortuosum et pour quelles indications ?\",\"Quelles parties de la plante étaient utilisées (feuilles, racines, aérienne) ?\",\"Quels modes de préparation (mastication, infusion, fumigation) étaient pratiqués ?\"],\"inputs_needed\":[\"Études ethnobotaniques publiées\",\"Documents historiques coloniaux\",\"Entretiens et relevés ethnographiques\",\"Base de données ethnopharmacologiques (Napralert)\"],\"expected_outputs\":[\"Cartographie des usages traditionnels\",\"Analyse des indications thérapeutiques traditionnelles\",\"Évolution historique des pratiques\",\"Discussion sur la transposition tradition-modernité\"],\"depends_on\":[\"1\"]},{\"chapter_id\":\"4\",\"title\":\"Pharmacologie des alcaloïdes - mécanismes d'action\",\"role_in_argument\":\"Élucider les cibles moléculaires et les voies pharmacologiques\",\"goal\":\"Caractériser les mécanismes d'action des principaux alcaloïdes sur les systèmes neurobiologiques\",\"expected_length_pages\":35,\"key_questions\":[\"Quel est le mécanisme d'inhibition du transporteur 5-HT (SERT) ?\",\"Comment la PDE4 est-elle inhibée par les alcaloïdes type-mésembrine ?\",\"Quelles sont les interactions avec les récepteurs GABAergiques et glutamatergiques ?\"],\"inputs_needed\":[\"Articles de pharmacologie in vitro\",\"Données d'affinité réceptorielle\",\"Études de liaison compétitive\",\"Modélisation moléculaire\"],\"expected_outputs\":[\"Tableau des cibles pharmacologiques\",\"Mécanismes d'action détaillés\",\"Corrélation structure-activité\",\"Hypothèses sur les effets thérapeutiqes\"],\"depends_on\":[\"2\"]},{\"chapter_id\":\"5\",\"title\":\"Étude de la variabilité chimiotypique\",\"role_in_argument\":\"Documenter l'influence de la géographique sur la composition chimique\",\"goal\":\"Analyser les variations des profils alkaloidiens selon les localities géographiques d'Afrique du Sud\",\"expected_length_pages\":30,\"key_questions\":[\"Existe-t-il une variabilité chimiotypique significative selon les régions ?\",\"Quels facteurs écologiques influencent la biosynthèse des alcaloïdes ?\",\"Comment cette variabilité impacte-t-elle la standardisation des extraits ?\"],\"inputs_needed\":[\"Échantillons de S. tortuosum de différentes localités\",\"Données climatiques et pédologiques\",\"Techniques analytiques (GC-MS, UHPLC-MS)\",\"Logiciels de chimiométrie\"],\"expected_outputs\":[\"Profils chimiotypiques par région\",\"Cartographie de la variabilité chimique\",\"Analyse des facteurs déterminants\",\"Recommandations pour la standardisation\",\"Données complémentaires en annexe\"],\"depends_on\":[\"2\",\"3\"]},{\"chapter_id\":\"6\",\"title\":\"Pharmacocinétique et biodisponibilité\",\"role_in_argument\":\"Caractériser le devenir des alcaloïdes dans l'organisme\",\"goal\":\"Déterminer les paramètres pharmacocinétiques in vivo des principaux alcaloïdes\",\"expected_length_pages\":25,\"key_questions\":[\"Quelle est la biodisponibilité des alcaloïdes par voie orale, sublinguale et buccale ?\",\"Quels sont les métabolites formés et leur activité ?\",\"Quelle est la demi-vie plasmatique et la distribution tissulaire ?\"],\"inputs_needed\":[\"Études pharmacocinétiques publiées\",\"Données de perméation membranaire\",\"Modèles animaux (rongeurs)\",\"Composés de référence disponibles\"],\"expected_outputs\":[\"Paramètres PK (Cmax, Tmax, demi-vie, ASC)\",\"Profils métaboliques\",\"Voies d'administration optimales\",\"Données de biodisponibilité comparée\"],\"depends_on\":[\"4\",\"5\"]},{\"chapter_id\":\"7\",\"title\":\"Modèles précliniques et validation thérapeutique\",\"role_in_argument\":\"Évaluer le potentiel thérapeutiqe dans des modèles expérimentaux\",\"goal\":\"Valider les effets anxiolytiques et antidépresseurs dans les modèles précliniques\",\"expected_length_pages\":35,\"key_questions\":[\"Le modèle poulet anxiety-dépression montre-t-il des effets significatifs ?\",\"Quelles sont les concentrations efficaces in vitro et in vivo ?\",\"Y a-t-il des effets nootropiques ou immunomodulateurs associés ?\"],\"inputs_needed\":[\"Protocoles de modèles animauxvalidés\",\"Tests comportementaux standardisés\",\"Marqueurs neurobiologiques\",\"Données de littérature sur les modèles\"],\"expected_outputs\":[\"Résultats des tests comportementaux\",\"Analyse statistique robuste\",\"Corrélation dose-effet\",\"Discussion des limites précliniques\"],\"depends_on\":[\"4\",\"6\"]},{\"chapter_id\":\"8\",\"title\":\"Discussion intégrée et perspectives\",\"role_in_argument\":\"Synthétiser les résultats et proposer un modèle intégratif\",\"goal\":\"Articuler les données ethnopharmacologiques, phytochimiques, pharmacologiques et cliniques\",\"expected_length_pages\":30,\"key_questions\":[\"Comment les données traditionnelles validates ou infirment-elles les résultats pharmacologiques ?\",\"Quelle est la cohérence entre les profils chimiotypiques et les effets thérapeutiqes ?\",\"Quelles sont les perspectives de recherche et de développement ?\"],\"inputs_needed\":[\"Résultats des chapitres précédents\",\"Données sur les produits commerciaux (Zembrin, Trimesemine)\",\"Revues de littérature récentes\",\"Cadres théoriques de l'ethnopharmacologie\"],\"expected_outputs\":[\"Modèle intégratif phytochimie-pharmacologie-thérapeutique\",\"Identification des gaps de recherche\",\"Recommandations pour études futures\",\"Implications pour la standardisation\"],\"depends_on\":[\"2\",\"3\",\"4\",\"5\",\"6\",\"7\"]},{\"chapter_id\":\"9\",\"title\":\"Conclusion générale\",\"role_in_argument\":\"Synthétiser les apports originaux et répondre à la question de recherche\",\"goal\":\"Rédiger les conclusions définitives et les perspectives\",\"expected_length_pages\":15,\"key_questions\":[\"La question de recherche trouve-t-elle une réponse satisfaisante ?\",\"Quelles sont les contributions originales de cette thèse ?\",\"Quelles sont les limites et les pistes de recherche futures ?\"],\"inputs_needed\":[\"Synthèse de tous les chapitres\",\"Objectifs initiaux\",\"Résultats expérimentaux\"],\"expected_outputs\":[\"Résumé des conclusions principales\",\"Contributions scientifiques\",\"Perspectives de",
+  "micro_outline": {
+    "chapters": [
+      {
+        "chapter_id": "1",
+        "title": "Introduction générale et contexte historique",
+        "role_in_argument": "Établir le cadre contextuel et la pertinence scientifique de l'étude",
+        "goal": "Positionner le Sceletium tortuosum dans l'histoire ethnopharmaceutique sud-africaine et définir les enjeux contemporains de la recherche",
+        "expected_length_pages": 25,
+        "key_questions": [
+          "Quelle est la place historique du S. tortuosum dans la pharmacopée traditionnelle Khoisan ?",
+          "Pourquoi ce végétal fait-il l'objet d'un regain d'intérêt scientifique actuel ?",
+          "Quelle est la structure argumentative de la thèse ?"
+        ],
+        "inputs_needed": [
+          "Littérature historique sur les Khoisan (réferences E01, E02)",
+          "Ouvrages de phytothérapie sud-africaine (E07: Pappe 1857)",
+          "Données ethnobotaniques publiées",
+          "Revues générales sur l'ethnopharmacologie"
+        ],
+        "expected_outputs": [
+          "Contexte historique et géographique détaillé",
+          "Problématique et hypothèses de recherche",
+          "Plan de thèse et objectifs spécifiques",
+          "Synthèse des connaissances actuelles"
+        ],
+        "depends_on": [],
+        "chapter_opener": "Ce chapitre introduit Introduction générale et contexte historique et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Introduction générale et contexte historique et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "2",
+        "title": "Revue systématique de la littérature phytochimique",
+        "role_in_argument": "Établir l'état des connaissances sur la composition chimique du S. tortuosum",
+        "goal": "Cartographier exhaustivement les composés identifiés, leurs structures et leurs méthodes d'analyse",
+        "expected_length_pages": 30,
+        "key_questions": [
+          "Quels sont les principaux alcaloïdes isoquinoliniques identifiés dans le S. tortuosum ?",
+          "Quelle est la nomenclature chimique complète (mésembrine, mésembrenone, scélétium A, B, etc.) ?",
+          "Quelles techniques analytiques (GC-MS, UHPLC-QToF-MS) ont été utilisées ?"
+        ],
+        "inputs_needed": [
+          "Base de données PubMed, Scopus, Web of Science",
+          "Revues phytochimiques existantes",
+          "Données des articles de recherche originaux",
+          "Références spectrales des composés purs"
+        ],
+        "expected_outputs": [
+          "Tableau récapitulatif des alcaloïdes identifiés",
+          "Classification structurale des composés",
+          "Synthèse critique des méthodes analytiques",
+          "Identification des lacunes dans la littérature"
+        ],
+        "depends_on": [
+          "1"
+        ],
+        "chapter_opener": "Ce chapitre introduit Revue systématique de la littérature phytochimique et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Revue systématique de la littérature phytochimique et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "3",
+        "title": "Ethnopharmacologie et usages traditionnels",
+        "role_in_argument": "Documenter les savoirs traditionnels et leur transmission",
+        "goal": "Recenser et analyser les usages ethniques du S. tortuosum par les populations Khoisan et apparentées",
+        "expected_length_pages": 25,
+        "key_questions": [
+          "Quelles populations traditionnelles ont utilisé le S. tortuosum et pour quelles indications ?",
+          "Quelles parties de la plante étaient utilisées (feuilles, racines, aérienne) ?",
+          "Quels modes de préparation (mastication, infusion, fumigation) étaient pratiqués ?"
+        ],
+        "inputs_needed": [
+          "Études ethnobotaniques publiées",
+          "Documents historiques coloniaux",
+          "Entretiens et relevés ethnographiques",
+          "Base de données ethnopharmacologiques (Napralert)"
+        ],
+        "expected_outputs": [
+          "Cartographie des usages traditionnels",
+          "Analyse des indications thérapeutiques traditionnelles",
+          "Évolution historique des pratiques",
+          "Discussion sur la transposition tradition-modernité"
+        ],
+        "depends_on": [
+          "1"
+        ],
+        "chapter_opener": "Ce chapitre introduit Ethnopharmacologie et usages traditionnels et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Ethnopharmacologie et usages traditionnels et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "4",
+        "title": "Pharmacologie des alcaloïdes - mécanismes d'action",
+        "role_in_argument": "Élucider les cibles moléculaires et les voies pharmacologiques",
+        "goal": "Caractériser les mécanismes d'action des principaux alcaloïdes sur les systèmes neurobiologiques",
+        "expected_length_pages": 35,
+        "key_questions": [
+          "Quel est le mécanisme d'inhibition du transporteur 5-HT (SERT) ?",
+          "Comment la PDE4 est-elle inhibée par les alcaloïdes type-mésembrine ?",
+          "Quelles sont les interactions avec les récepteurs GABAergiques et glutamatergiques ?"
+        ],
+        "inputs_needed": [
+          "Articles de pharmacologie in vitro",
+          "Données d'affinité réceptorielle",
+          "Études de liaison compétitive",
+          "Modélisation moléculaire"
+        ],
+        "expected_outputs": [
+          "Tableau des cibles pharmacologiques",
+          "Mécanismes d'action détaillés",
+          "Corrélation structure-activité",
+          "Hypothèses sur les effets thérapeutiqes"
+        ],
+        "depends_on": [
+          "2"
+        ],
+        "chapter_opener": "Ce chapitre introduit Pharmacologie des alcaloïdes - mécanismes d'action et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Pharmacologie des alcaloïdes - mécanismes d'action et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "5",
+        "title": "Étude de la variabilité chimiotypique",
+        "role_in_argument": "Documenter l'influence de la géographique sur la composition chimique",
+        "goal": "Analyser les variations des profils alkaloidiens selon les localities géographiques d'Afrique du Sud",
+        "expected_length_pages": 30,
+        "key_questions": [
+          "Existe-t-il une variabilité chimiotypique significative selon les régions ?",
+          "Quels facteurs écologiques influencent la biosynthèse des alcaloïdes ?",
+          "Comment cette variabilité impacte-t-elle la standardisation des extraits ?"
+        ],
+        "inputs_needed": [
+          "Échantillons de S. tortuosum de différentes localités",
+          "Données climatiques et pédologiques",
+          "Techniques analytiques (GC-MS, UHPLC-MS)",
+          "Logiciels de chimiométrie"
+        ],
+        "expected_outputs": [
+          "Profils chimiotypiques par région",
+          "Cartographie de la variabilité chimique",
+          "Analyse des facteurs déterminants",
+          "Recommandations pour la standardisation",
+          "Données complémentaires en annexe"
+        ],
+        "depends_on": [
+          "2",
+          "3"
+        ],
+        "chapter_opener": "Ce chapitre introduit Étude de la variabilité chimiotypique et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Étude de la variabilité chimiotypique et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "6",
+        "title": "Pharmacocinétique et biodisponibilité",
+        "role_in_argument": "Caractériser le devenir des alcaloïdes dans l'organisme",
+        "goal": "Déterminer les paramètres pharmacocinétiques in vivo des principaux alcaloïdes",
+        "expected_length_pages": 25,
+        "key_questions": [
+          "Quelle est la biodisponibilité des alcaloïdes par voie orale, sublinguale et buccale ?",
+          "Quels sont les métabolites formés et leur activité ?",
+          "Quelle est la demi-vie plasmatique et la distribution tissulaire ?"
+        ],
+        "inputs_needed": [
+          "Études pharmacocinétiques publiées",
+          "Données de perméation membranaire",
+          "Modèles animaux (rongeurs)",
+          "Composés de référence disponibles"
+        ],
+        "expected_outputs": [
+          "Paramètres PK (Cmax, Tmax, demi-vie, ASC)",
+          "Profils métaboliques",
+          "Voies d'administration optimales",
+          "Données de biodisponibilité comparée"
+        ],
+        "depends_on": [
+          "4",
+          "5"
+        ],
+        "chapter_opener": "Ce chapitre introduit Pharmacocinétique et biodisponibilité et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Pharmacocinétique et biodisponibilité et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "7",
+        "title": "Modèles précliniques et validation thérapeutique",
+        "role_in_argument": "Évaluer le potentiel thérapeutiqe dans des modèles expérimentaux",
+        "goal": "Valider les effets anxiolytiques et antidépresseurs dans les modèles précliniques",
+        "expected_length_pages": 35,
+        "key_questions": [
+          "Le modèle poulet anxiety-dépression montre-t-il des effets significatifs ?",
+          "Quelles sont les concentrations efficaces in vitro et in vivo ?",
+          "Y a-t-il des effets nootropiques ou immunomodulateurs associés ?"
+        ],
+        "inputs_needed": [
+          "Protocoles de modèles animauxvalidés",
+          "Tests comportementaux standardisés",
+          "Marqueurs neurobiologiques",
+          "Données de littérature sur les modèles"
+        ],
+        "expected_outputs": [
+          "Résultats des tests comportementaux",
+          "Analyse statistique robuste",
+          "Corrélation dose-effet",
+          "Discussion des limites précliniques"
+        ],
+        "depends_on": [
+          "4",
+          "6"
+        ],
+        "chapter_opener": "Ce chapitre introduit Modèles précliniques et validation thérapeutique et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Modèles précliniques et validation thérapeutique et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "8",
+        "title": "Discussion intégrée et perspectives",
+        "role_in_argument": "Synthétiser les résultats et proposer un modèle intégratif",
+        "goal": "Articuler les données ethnopharmacologiques, phytochimiques, pharmacologiques et cliniques",
+        "expected_length_pages": 30,
+        "key_questions": [
+          "Comment les données traditionnelles validates ou infirment-elles les résultats pharmacologiques ?",
+          "Quelle est la cohérence entre les profils chimiotypiques et les effets thérapeutiqes ?",
+          "Quelles sont les perspectives de recherche et de développement ?"
+        ],
+        "inputs_needed": [
+          "Résultats des chapitres précédents",
+          "Données sur les produits commerciaux (Zembrin, Trimesemine)",
+          "Revues de littérature récentes",
+          "Cadres théoriques de l'ethnopharmacologie"
+        ],
+        "expected_outputs": [
+          "Modèle intégratif phytochimie-pharmacologie-thérapeutique",
+          "Identification des gaps de recherche",
+          "Recommandations pour études futures",
+          "Implications pour la standardisation"
+        ],
+        "depends_on": [
+          "2",
+          "3",
+          "4",
+          "5",
+          "6",
+          "7"
+        ],
+        "chapter_opener": "Ce chapitre introduit Discussion intégrée et perspectives et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Discussion intégrée et perspectives et prépare la transition vers le chapitre suivant."
+      }
+    ],
+    "_bridges": [
+      {
+        "from_id": "1",
+        "to_id": "2",
+        "transition": "Transition de Introduction générale et contexte historique vers Revue systématique de la littérature phytochimique",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "2",
+        "to_id": "3",
+        "transition": "Transition de Revue systématique de la littérature phytochimique vers Ethnopharmacologie et usages traditionnels",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "3",
+        "to_id": "4",
+        "transition": "Transition de Ethnopharmacologie et usages traditionnels vers Pharmacologie des alcaloïdes - mécanismes d'action",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "4",
+        "to_id": "5",
+        "transition": "Transition de Pharmacologie des alcaloïdes - mécanismes d'action vers Étude de la variabilité chimiotypique",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "5",
+        "to_id": "6",
+        "transition": "Transition de Étude de la variabilité chimiotypique vers Pharmacocinétique et biodisponibilité",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "6",
+        "to_id": "7",
+        "transition": "Transition de Pharmacocinétique et biodisponibilité vers Modèles précliniques et validation thérapeutique",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "7",
+        "to_id": "8",
+        "transition": "Transition de Modèles précliniques et validation thérapeutique vers Discussion intégrée et perspectives",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      }
+    ]
+  },
+  "coverage": {
+    "gaps": [],
+    "total_gaps": 0,
+    "min_sources_per_subsection": 3
+  },
+  "patch_actions": {},
+  "user_changes": {},
+  "exports": {
+    "chapter_count": 8,
+    "section_count": 0,
+    "subsection_count": 0
+  },
+  "gaps_found": false,
+  "axis": "",
+  "chapter": {},
+  "subsection": {},
+  "current_axis_result": "{\"axis_id\":\"unknown\",\"themes_found\":[{\"name\":\"Indigenous Knowledge and Traditional Practices\",\"rationale\":\"Multiple sources discuss indigenous knowledge, its context-specificity, and challenges of transferability across communities\",\"signals\":[\"E06 - context specificity of IK\",\"E02 - Indigenous Peoples participation in CBD\"]},{\"name\":\"Medicinal and Aromatic Plants\",\"rationale\":\"Several documents focus on South African indigenous plants used for medicinal purposes, including Sceletium tortuosum and Aloe ferox\",\"signals\":[\"E09 - Florae Capensis medicae prodromus\",\"E10 - HPTLC methods for plant analysis\",\"E11 - Network pharmacology of Sceletium tortuosum\",\"E12 - HPTLC of Aloe ferox\"]},{\"name\":\"Environmental Governance and Conservation\",\"rationale\":\"Documents discuss protected area management, Access and Benefit-Sharing regulations, and institutional frameworks\",\"signals\":[\"E04 - ABS regulations in Kenya\",\"E02 - CBD and KMGBF implementation\"]},{\"name\":\"Archaeological Heritage\",\"rationale\":\"Khoisan archaeological sites documented with excavation and resilience modeling\",\"signals\":[\"E03 - Kasteelberg excavation sites\",\"E05 - Kasteelberg location map\",\"E08 - Resilience and transformation model\"]}],\"concepts_found\":[{\"name\":\"Hypothalamic-Pituitary-Adrenal (HPA) axis\",\"definition_hint\":\"Neuroendocrine system controlling stress response through cortisol release\",\"notes\":\"E01/E15 - Shows CRH, ACTH, and cortisol pathway; related to addiction determinants\"},{\"name\":\"Article 8(j) - Traditional Knowledge\",\"definition_hint\":\"CBD provision on traditional knowledge of indigenous peoples\",\"notes\":\"E02 - Subsidiary Body SB8j establishment at COP16\"},{\"name\":\"Access and Benefit-Sharing (ABS)\",\"definition_hint\":\"Framework for sharing benefits from genetic resources\",\"notes\":\"E04 - Kenya regulations and institutional responsibilities (KWS, NEMA)\"},{\"name\":\"Resilience and Transformation Model\",\"definition_hint\":\"Conceptual model for understanding socio-ecological system dynamics\",\"notes\":\"E08 - Based on Redman & Kinzig 2003\"}],\"methods_found\":[{\"name\":\"High-Performance Thin-Layer Chromatography (HPTLC)\",\"how_used\":\"Chromatographic separation and identification of plant compounds\",\"notes\":\"E10/E12 - Used for Aloe ferox and herbal pharmacopoeia analysis\"},{\"name\":\"Network Pharmacology\",\"how_used\":\"Systems biology approach to explore therapeutic potential of compounds\",\"notes\":\"E11 - KEGG pathway enrichment analysis for Sceletium tortuosum\"},{\"name\":\"Excavation Survey\",\"how_used\":\"Archaeological site documentation and mapping\",\"notes\":\"E03/E05 - Kasteelberg sites documentation\"}],\"datasets_found\":[],\"debates_found\":[],\"candidate_sources\":[{\"doc_ref\":\"2023 - Yates - Determinants of Addiction Neurobiological Behavioral Cognitive and Sociocultural Factors\",\"year\":\"2023\",\"why_relevant\":\"Contains HPA axis diagram relevant to stress/addiction research\",\"useful_for\":[\"Stress physiology\",\"Neuroendocrine pathways\"]},{\"doc_ref\":\"2025 - ed. - The Indigenous World\",\"year\":\"2025\",\"why_relevant\":\"Documents CBD implementation and Indigenous Peoples participation frameworks\",\"useful_for\":[\"Environmental governance\",\"Traditional knowledge\"]},{\"doc_ref\":\"2022 - Smith - First People The Lost History of the Khoisan\",\"year\":\"2022\",\"why_relevant\":\"Archaeological documentation of Khoisan sites and resilience modeling\",\"useful_for\":[\"Heritage studies\",\"Archaeology\"]},{\"doc_ref\":\"2008 - Laird - Access and Benefit-Sharing in Practice Trends in Partnerships across Sectors\",\"year\":\"2008\",\"why_relevant\":\"ABS implementation in practice across sectors\",\"useful_for\":[\"ABS regulations\",\"Conservation policy\"]},{\"doc_ref\":\"2004 - World Bank - Indigenous knowledge local pathways to global development\",\"year\":\"2004\",\"why_relevant\":\"IK transferability and scaling challenges\",\"useful_for\":[\"Indigenous knowledge\",\"Development\"]},{\"doc_ref\":\"2014 - Murbach - A toxicological safety assessment of a standardized extract of Sceletium tortuosum Zembrin in rats\",\"year\":\"2014\",\"why_relevant\":\"Safety assessment of Sceletium tortuosum extract\",\"useful_for\":[\"Toxicology\",\"Medicinal plants\"]},{\"doc_ref\":\"1857 - Pappe - Florae Capensis medicae prodromus An enumeration of South African indigenous plants used as remedies\",\"year\":\"1857\",\"why_relevant\":\"Historical documentation of South African medicinal plants\",\"useful_for\":[\"Ethnobotany\",\"Traditional medicine\"]},{\"doc_ref\":\"2023",
+  "micro_chapter": {},
+  "found_sources": {},
+  "needs_refinement": true,
+  "refine_iter": 0,
+  "perf_profile": "BALANCED",
+  "perf_heavy_nodes": [
+    "n1",
+    "n2",
+    "n6",
+    "n8_gen",
+    "n13_coh",
+    "n15_rev"
+  ],
+  "active_max_length_heavy": 2200,
+  "active_max_length_default": 1400,
+  "active_top_k": 30,
+  "active_score_threshold": 0,
+  "active_rag_max_query_vecs": 32,
+  "active_rag_default_top_k": 30,
+  "active_rag_default_score_threshold": 0.0,
+  "active_rag_evidence_blocks_top_k": 14,
+  "active_rag_evidence_blocks_max_file_ids": 16,
+  "active_rag_evidence_blocks_prompt_max_items": 12,
+  "active_rag_evidence_blocks_prompt_max_text_chars": 450,
+  "active_rag_evidence_blocks_attach_images": true,
+  "active_rag_evidence_blocks_max_images": 2,
+  "max_coverage_iter": 2,
+  "max_sequencing_iter": 2,
+  "max_gaps_per_iter": 6,
+  "coverage_iter": 0,
+  "coverage_targets": [],
+  "coverage_report": {
+    "coverage_iter": 0,
+    "max_coverage_iter": 2,
+    "total_targets": 0,
+    "targets": []
+  },
+  "coverage_gaps_found": false,
+  "expanded_gap_queries": {},
+  "gap_evidence": {},
+  "coverage_patch_actions": {},
+  "sequencing_iter": 0,
+  "sequencing_analysis": {
+    "sequencing_issues": [],
+    "method": "deterministic-structure-check"
+  },
+  "sequencing_score": {
+    "sequencing_iter": 0,
+    "max_sequencing_iter": 2,
+    "issues_count": 0,
+    "issues": []
+  },
+  "sequencing_gaps_found": false,
+  "sequencing_patch_actions": {},
+  "bridging_validation_errors": [],
+  "bridging_ready": true,
+  "max_refine_iters": 3
+}

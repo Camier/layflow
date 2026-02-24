@@ -1,0 +1,20 @@
+{
+  "start_node": "node_start",
+  "global_variables": {},
+  "nodes": [
+    {"id": "node_start", "type": "start", "data": {"name": "Start"}},
+    {
+      "id": "node_code",
+      "type": "code",
+      "data": {
+        "name": "Hello",
+        "code": "def main(inputs):\n    print('Hello workflow')",
+        "pip": {},
+        "imageUrl": ""
+      }
+    }
+  ],
+  "edges": [
+    {"source": "node_start", "target": "node_code"}
+  ]
+}

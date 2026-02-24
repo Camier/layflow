@@ -1,0 +1,573 @@
+{
+  "thesis_topic": "",
+  "thesis_language": "fr",
+  "thesis_degree": "PhD",
+  "thesis_format": "standard",
+  "discipline_hint": "Science",
+  "granularity_target": 3,
+  "target_length_pages": 250,
+  "citation_style": "APA",
+  "min_sources_per_subsection": 3,
+  "min_sources_per_chapter": 12,
+  "max_redundancy_ratio": 0.7,
+  "requirements": "{\n  \"research_area\": \"unknown\",\n  \"provisional_research_question\": null,\n  \"thesis_type\": \"unknown\",\n  \"scope\": {\n    \"in_scope\": [],\n    \"out_of_scope\": []\n  },\n  \"mandatory_components\": [],\n  \"structure_preferences\": {\n    \"chapters_count\": null,\n    \"has_literature_review\": true,\n    \"has_methodology\": true,\n    \"has_results\": true,\n    \"has_discussion\": true,\n    \"language\": \"fr\",\n    \"citation_format\": \"APA\"\n  },\n  \"quality_gates\": {\n    \"min_sources_per_subsection\": 3,\n    \"min_sources_per_chapter\": 12,\n    \"granularity_target\": 3,\n    \"evidence_policy\": \"no-claim-without-evidence\"\n  },\n  \"assumptions\": [\n    \"Aucun sujet de thèse n'a été fourni par l'utilisateur - le topic est vide dans la requête\",\n    \"Le format standard (PhD, 250 pages, niveau 3 de granularité) est confirmé par les variables d'entrée\",\n    \"Le style de citation APA est confirmé par les variables d'entrée\",\n    \"La discipline 'Science' est confirmée par les variables d'entrée\"\n  ],\n  \"risks\": [\n    \"Sujet de thèse non défini - impossible de générer un cahier des charges opérationnel sans topic\",\n    \"Impossible de déterminer le type de thèse (empirical/theoretical/mixed/review-based) sans sujet\",\n    \"Impossible de définir les composants obligatoires sans domaine de recherche\",\n    \"Impossible d'établir le scope (in_scope/out_of_scope) sans question de recherche\"\n  ],\n  \"output_contract\": {\n    \"format\": \"JSON\",\n    \"status\": \"incomplete\",\n    \"missing_information\": [\n      \"research_topic\",\n      \"provisional_research_question\",\n      \"thesis_type\",\n      \"scope_definitions\"\n    ],\n    \"next_action_required\": \"L'utilisateur doit fournir un sujet de thèse explicite pour générer un cahier des charges complet\"\n  }\n}",
+  "seed_axes_json": "```json\n{\n  \"seed_axes\": [\n    {\n      \"axis_id\": \"AX1\",\n      \"label\": \"Usages traditionnels Khoi-San\",\n      \"description\": \"Connaissances ethnobotaniques et pratiques rituelles ancestrales des populations Khoikhoi et San relatives au Sceletium tortuosum (kougoed, kanna)\",\n      \"synonyms\": [\"kougoed\", \"kanna\", \"Khoikhoi traditional medicine\", \"San ethnobotany\", \"indigenous psychoactive plants Southern Africa\"],\n      \"signals_to_look_for\": [\"historical texts 17th-19th century\", \"colonial accounts\", \"anthropological field studies\", \"oral tradition records\", \"ethnobotanical surveys modern validity\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" traditional use Khoi San\",\n        \"kougoed kanna ethnographic history Southern Africa\",\n        \"\\\"Sceletium\\\" indigenous knowledge ceremony ritual\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX2\",\n      \"label\": \"Phytochimie - Alcaloïdes\",\n      \"description\": \"Profil chimique des alcaloïdes du Sceletium: isolation, structure, quantification (mesembrine, mesembrenone, sceletenone, tortuosamine)\",\n      \"synonyms\": [\"mesembrine alkaloids\", \"Sceletium chemistry\", \"phytochemistry analysis\", \"alkaloid profiling HPLC\", \"mesembrenone structure\"],\n      \"signals_to_look_for\": [\"Jin 2007 Sceletium alkaloids review\", \"HPLC-MS alkaloid quantification\", \"structure elucidation NMR\", \"seasonal variation alkaloid content\", \"chemotype differentiation\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" phytochemistry alkaloid profile HPLC\",\n        \"mesembrine serotonin reuptake inhibition mechanism\",\n        \"\\\"Sceletium\\\" alkaloid biosynthesis NMR structure\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX3\",\n      \"label\": \"Pharmacologie - Mécanismes d'action\",\n      \"description\": \"Étude des cibles pharmacologiques: inhibition de la recapture de la sérotonine (SERT), inhibition de la PDE4, modulation monoaminergique\",\n      \"synonyms\": [\"SERT inhibition\", \"PDE4 phosphodiesterase\", \"serotonin transporter\", \"monoamine modulation\", \"neuropharmacology mechanism\"],\n      \"signals_to_look_for\": [\"in vitro binding assays SERT\", \"PDE4 inhibition IC50\", \"animal model behavioral effects\", \"neurotransmitter level modulation\", \"structure-activity relationship\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" serotonin transporter SERT inhibition\",\n        \"mesembrine PDE4 phosphodiesterase inhibition\",\n        \"\\\"Sceletium tortuosum\\\" neuropharmacology mechanism\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX4\",\n      \"label\": \"Clinical evidence & Zembrin\",\n      \"description\": \"Essais cliniques, études humaines, efficacité thérapeutique, sécurité d'emploi du produit commercialisé Zembrin®\",\n      \"synonyms\": [\"Zembrin clinical trial\", \"human study Sceletium\", \"clinical efficacy depression anxiety\", \"phytopharmaceutical standardization\", \"safety assessment Zembrin\"],\n      \"signals_to_look_for\": [\"Murbach 2014 toxicological safety\", \"randomized controlled trials\", \"open-label studies\", \"pharmacokinetic profile\", \"adverse events reporting\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" clinical trial depression anxiety\",\n        \"\\\"Zembrin\\\" human study efficacy safety\",\n        \"\\\"Sceletium tortuosum\\\" standardized extract clinical\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX5\",\n      \"label\": \"Legal & Ethical - Biopiracy & Access Benefit Sharing\",\n      \"description\": \"Enjeux de propriété intellectuelle, protocole de Nagoya, accès aux ressources génétiques, partage des avantages avec les communautés autochtones\",\n      \"synonyms\": [\"biopiracy Sceletium\", \"Nagoya Protocol South Africa\", \"benefit sharing indigenous\", \"patent landscape\", \"CBD traditional knowledge\"],\n      \"signals_to_look_for\": [\"patent analysis Sceletium\", \"ABS legislation South Africa\", \"TK documentation frameworks\", \"commercialization ethics\", \"community consent protocols\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" patent biopiracy controversy\",\n        \"Nagoya Protocol South Africa medicinal plants\",\n        \"\\\"Sceletium\\\" traditional knowledge benefit sharing\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX6\",\n      \"label\": \"Taxonomie & Botanique\",\n      \"description\": \"Classification taxonomique, morphologie, identification botanique, relations au sein de la famille Aizoaceae (Mesembryanthemaceae)\",\n      \"synonyms\": [\"Sceletium taxonomy Aizoaceae\", \"Mesembryanthemum nomenclature\", \"plant identification morphology\", \"Sceletium distribution endemic\", \"species delimitation\"],\n      \"signals_to_look_for\": [\"taxonomic revision history\", \"morphological characters diagnostic\", \"phylogenetic analysis\", \"geographic distribution map\", \"synonymy clarification\"],\n      \"suggested_queries\": [\n        \"Sceletium taxonomy Aizoaceae phylogeny\",\n        \"\\\"Sceletium tortuosum\\\" botanical identification morphology\",\n        \"Mesembryanthemum Sceletium classification South Africa\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX7\",\n      \"label\": \"Écologie & Conservation\",\n      \"description\": \"Statut de conservation, habitat naturel, vulnérabilité des populations sauvages, pratiques de récolte durable\",\n      \"synonyms\": [\"Sceletium conservation status\", \"endemic South Africa habitat\", \"sustainable wild harvest\", \"IUCN red list assessment\", \"ecosystem vulnerability\"],\n      \"signals_to_look_for\": [\"population decline studies\", \"harvesting impact assessment\", \"cultivation as alternative\", \"CITES appendix\", \"national red list South Africa\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" conservation status IUCN\",\n        \"Sceletium wild harvest sustainability South Africa\",\n        \"\\\"Sceletium\\\" endangered habitat distribution\"\n      ]\n    },\n    {\n      \"axis_id\": \"AX8\",\n      \"label\": \"Production & Standardisation\",\n      \"description\": \"Méthodes de culture, extraction, standardisation, contrôle qualité, production commerciale (Zembrin®, autres extraits)\",\n      \"synonyms\": [\"Sceletium cultivation methods\", \"standardized extract production\", \"quality control phytochemical\", \"agricultural practices\", \"Good Manufacturing Practice\"],\n      \"signals_to_look_for\": [\"agronomic studies\", \"hydroponic cultivation\", \"extraction optimization\", \"marker compound standardization\", \"batch-to-batch consistency\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" cultivation methods agriculture\",\n        \"Zembrin production quality standardization\",\n        \"\\\"Sceletium\\\" extract manufacturing GMP\"\n      ]\n    }\n  ],\n  \"mapping_strategy\": {\n    \"pass_1_goal\": \"Cartographier la diversité des sources:覆盖 les 8 axes simultanément via requêtes broad-spectrum, identifier les corpus documentaires principaux (ethnographie, phytochimie, pharmacologie, études cliniques, juridique)\",\n    \"pass_2_goal\": \"Approfondir les axes clés identifiés comme déficitaires via requêtes ciblées et recherche de grey literature (thèses, rapports, brevets), focus sur mol→effet (AX2-AX3-AX4) et équité (AX5-AX7)\",\n    \"stop_condition\": \"≥80% des axes couverts par ≥3 sources primaires validées chacune, avec au moins 1 source récent (<5 ans) pour les axes pharmacologiques et cliniques\"\n  },\n  \"metadata",
+  "seed_axes": [],
+  "axes_count": 0,
+  "loop_idx": 1,
+  "chapter_idx": 0,
+  "subsection_idx": 0,
+  "chapters_list": [
+    {
+      "chapter_id": "ch1",
+      "title": "Introduction générale",
+      "role_in_argument": "Établir le cadre et la problématique de recherche",
+      "goal": "Présenter le contexte géographique, historique et scientifique de l'étude",
+      "expected_length_pages": 20,
+      "key_questions": [
+        "Quelle est la pertinence de l'étude de l'Afrique australe dans le contexte des recherches actuelles?",
+        "Quelles sont les lacunes knowledge gaps dans la littérature actuelle?",
+        "Quelle est la contribution originale de cette thèse?"
+      ],
+      "inputs_needed": [
+        "Sujet de thèse explicite",
+        "Question de recherche provisional",
+        "Type de thèse (empirical/theoretical/mixed)",
+        "Définition du scope (in_scope/out_of_scope)"
+      ],
+      "expected_outputs": [
+        "Énoncé clair de la problématique",
+        "Présentation des objectifs de recherche",
+        "Planification de la structure du manuscrit"
+      ],
+      "depends_on": []
+    },
+    {
+      "chapter_id": "ch2",
+      "title": "Contexte géo-historique de l'Afrique australe",
+      "role_in_argument": "Poser les fondations contextuelles",
+      "goal": " dresser un portrait géographique et historique de la région",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Quelles sont les caractéristiques géographiques majeures de l'Afrique australe?",
+        "Comment les dynamiques historiques ont-elles façonné la région?",
+        "Quelle est la pertinence des zones écosystémiques (Succulent Karoo, Fynbos, Nama Karoo) [E05]?"
+      ],
+      "inputs_needed": [
+        "Sources sur la géographie de l'Afrique australe",
+        "Données historiques",
+        "Cartographie des écosystèmes"
+      ],
+      "expected_outputs": [
+        "Analyse du contexte géographique",
+        "Synthèse historique",
+        "Carte des régions étudiées"
+      ],
+      "depends_on": [
+        "ch1"
+      ]
+    },
+    {
+      "chapter_id": "ch3",
+      "title": "Les populations Khoisan : revue de littérature",
+      "role_in_argument": "État de l'art sur les Khoisan",
+      "goal": "Analyser les connaissances existantes sur les populations Khoisan",
+      "expected_length_pages": 35,
+      "key_questions": [
+        "Quelle est l'histoire préhistorique des groupes Khoisan? [E01]",
+        "Comment les migrations de l'âge du fer ont-elles impacté la région? [E08]",
+        "Quelle est la diversité génétique des populations actuelles? [E15]"
+      ],
+      "inputs_needed": [
+        "Littérature archéologique",
+        "Études génétiques",
+        "Documents ethnographiques",
+        "Sources sur Kasteelberg [E02]"
+      ],
+      "expected_outputs": [
+        "Synthèse critique de la littérature",
+        "Identification des lacunes de recherche",
+        "Cadre théorique préliminaire"
+      ],
+      "depends_on": [
+        "ch2"
+      ]
+    },
+    {
+      "chapter_id": "ch4",
+      "title": "Diversité botanique et pharmacopée traditionnelle",
+      "role_in_argument": "Explorer le lien entre flore et cultures",
+      "goal": "Étudier la diversité botanique de l'Afrique du Sud et ses usages traditionnels",
+      "expected_length_pages": 35,
+      "key_questions": [
+        "Quelle est la diversité des plantes medicinales en Afrique du Sud? [E04] [E10] [E11] [E12]",
+        "Comment les communautés autochtones utilisent-elles ces ressources? [E17] [E21] [E22] [E23]",
+        "Quel est le lien entre diversité botanique et écosystèmes? [E09] [E18] [E20]"
+      ],
+      "inputs_needed": [
+        "Monographies botaniques",
+        "Études ethnobotaniques",
+        "Données sur la pharmacopée traditionnelle",
+        "Sources historiques (ex: Pappe 1857)"
+      ],
+      "expected_outputs": [
+        "Catalogue des especes végétales pertinentes",
+        "Analyse des usages traditionnels",
+        "Cartographie de la distribution géographique"
+      ],
+      "depends_on": [
+        "ch2"
+      ]
+    },
+    {
+      "chapter_id": "ch5",
+      "title": "Cadre théorique et méthodologique",
+      "role_in_argument": "Définir l'approche de recherche",
+      "goal": "Présenter le cadre théorique et la méthodologie adoptée",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Quel cadre théorique oriente l'étude?",
+        "Quelle méthodologie (qualitative, quantitative, mixte)?",
+        "Quelles sont les sources de données utilisées?",
+        "Comment la validité des résultats sera-t-elle assurée?"
+      ],
+      "inputs_needed": [
+        "Question de recherche finalisée",
+        "Type de thèse confirmé",
+        "Données primaires ou secondaires",
+        "Outils d'analyse identifiés"
+      ],
+      "expected_outputs": [
+        "Cadre théorique cohérent",
+        "Protocole méthodologique détaillé",
+        "Plan d'analyse"
+      ],
+      "depends_on": [
+        "ch3",
+        "ch4"
+      ]
+    },
+    {
+      "chapter_id": "ch6",
+      "title": "Résultats",
+      "role_in_argument": "Présenter les découvertes",
+      "goal": "Exposer les résultats de la recherche",
+      "expected_length_pages": 50,
+      "key_questions": [
+        "Quels sont les résultats principaux obtenus?",
+        "Comment ces résultats répondent-ils aux questions de recherche?",
+        "Quelle est la significance des découverte?"
+      ],
+      "inputs_needed": [
+        "Données collectées",
+        "Analyses effectuées",
+        "Résultats préliminaires"
+      ],
+      "expected_outputs": [
+        "Résultats structurés",
+        "Tableaux et figures",
+        "Analyse statistique ou qualitative"
+      ],
+      "depends_on": [
+        "ch5"
+      ]
+    },
+    {
+      "chapter_id": "ch7",
+      "title": "Discussion",
+      "role_in_argument": "Interpréter et contextualiser les résultats",
+      "goal": "Discuter les résultats en les confrontant à la littérature",
+      "expected_length_pages": 30,
+      "key_questions": [
+        "Comment les résultats s'inscrivent-ils dans la littérature existante?",
+        "Quelles sont les implications théoriques et pratiques?",
+        "Quelles sont les limites de l'étude?"
+      ],
+      "inputs_needed": [
+        "Résultats du chapitre 6",
+        "Littérature pertinente",
+        "Analyse critique"
+      ],
+      "expected_outputs": [
+        "Interprétation des résultats",
+        "Comparaison avec la littérature",
+        "Identification des contributions originales"
+      ],
+      "depends_on": [
+        "ch6"
+      ]
+    },
+    {
+      "chapter_id": "ch8",
+      "title": "Conclusion générale",
+      "role_in_argument": "Synthétiser et ouvrir",
+      "goal": "Résumer les contributions et proposer des perspectives",
+      "expected_length_pages": 15,
+      "key_questions": [
+        "Quelles sont les principales conclusions de la thèse?",
+        "Quelles sont les contributions au domaine de recherche?",
+        "Quelles pistes de recherche futures sont suggérées?"
+      ],
+      "inputs_needed": [
+        "Synthèse des chapitres précédents",
+        "Implications identifiées",
+        "Recommandations"
+      ],
+      "expected_outputs": [
+        "Résumé des conclusions",
+        "Contributions et limites",
+        "Perspectives de recherche"
+      ],
+      "depends_on": [
+        "ch7"
+      ]
+    }
+  ],
+  "chapters_count": 8,
+  "subsections_list": [],
+  "subsections_count": 0,
+  "kb_map": {},
+  "macro_outline": "{\"chapters\":[{\"chapter_id\":\"ch1\",\"title\":\"Introduction générale\",\"role_in_argument\":\"Établir le cadre et la problématique de recherche\",\"goal\":\"Présenter le contexte géographique, historique et scientifique de l'étude\",\"expected_length_pages\":20,\"key_questions\":[\"Quelle est la pertinence de l'étude de l'Afrique australe dans le contexte des recherches actuelles?\",\"Quelles sont les lacunes knowledge gaps dans la littérature actuelle?\",\"Quelle est la contribution originale de cette thèse?\"],\"inputs_needed\":[\"Sujet de thèse explicite\",\"Question de recherche provisional\",\"Type de thèse (empirical/theoretical/mixed)\",\"Définition du scope (in_scope/out_of_scope)\"],\"expected_outputs\":[\"Énoncé clair de la problématique\",\"Présentation des objectifs de recherche\",\"Planification de la structure du manuscrit\"],\"depends_on\":[]},{\"chapter_id\":\"ch2\",\"title\":\"Contexte géo-historique de l'Afrique australe\",\"role_in_argument\":\"Poser les fondations contextuelles\",\"goal\":\" dresser un portrait géographique et historique de la région\",\"expected_length_pages\":30,\"key_questions\":[\"Quelles sont les caractéristiques géographiques majeures de l'Afrique australe?\",\"Comment les dynamiques historiques ont-elles façonné la région?\",\"Quelle est la pertinence des zones écosystémiques (Succulent Karoo, Fynbos, Nama Karoo) [E05]?\"],\"inputs_needed\":[\"Sources sur la géographie de l'Afrique australe\",\"Données historiques\",\"Cartographie des écosystèmes\"],\"expected_outputs\":[\"Analyse du contexte géographique\",\"Synthèse historique\",\"Carte des régions étudiées\"],\"depends_on\":[\"ch1\"]},{\"chapter_id\":\"ch3\",\"title\":\"Les populations Khoisan : revue de littérature\",\"role_in_argument\":\"État de l'art sur les Khoisan\",\"goal\":\"Analyser les connaissances existantes sur les populations Khoisan\",\"expected_length_pages\":35,\"key_questions\":[\"Quelle est l'histoire préhistorique des groupes Khoisan? [E01]\",\"Comment les migrations de l'âge du fer ont-elles impacté la région? [E08]\",\"Quelle est la diversité génétique des populations actuelles? [E15]\"],\"inputs_needed\":[\"Littérature archéologique\",\"Études génétiques\",\"Documents ethnographiques\",\"Sources sur Kasteelberg [E02]\"],\"expected_outputs\":[\"Synthèse critique de la littérature\",\"Identification des lacunes de recherche\",\"Cadre théorique préliminaire\"],\"depends_on\":[\"ch2\"]},{\"chapter_id\":\"ch4\",\"title\":\"Diversité botanique et pharmacopée traditionnelle\",\"role_in_argument\":\"Explorer le lien entre flore et cultures\",\"goal\":\"Étudier la diversité botanique de l'Afrique du Sud et ses usages traditionnels\",\"expected_length_pages\":35,\"key_questions\":[\"Quelle est la diversité des plantes medicinales en Afrique du Sud? [E04] [E10] [E11] [E12]\",\"Comment les communautés autochtones utilisent-elles ces ressources? [E17] [E21] [E22] [E23]\",\"Quel est le lien entre diversité botanique et écosystèmes? [E09] [E18] [E20]\"],\"inputs_needed\":[\"Monographies botaniques\",\"Études ethnobotaniques\",\"Données sur la pharmacopée traditionnelle\",\"Sources historiques (ex: Pappe 1857)\"],\"expected_outputs\":[\"Catalogue des especes végétales pertinentes\",\"Analyse des usages traditionnels\",\"Cartographie de la distribution géographique\"],\"depends_on\":[\"ch2\"]},{\"chapter_id\":\"ch5\",\"title\":\"Cadre théorique et méthodologique\",\"role_in_argument\":\"Définir l'approche de recherche\",\"goal\":\"Présenter le cadre théorique et la méthodologie adoptée\",\"expected_length_pages\":30,\"key_questions\":[\"Quel cadre théorique oriente l'étude?\",\"Quelle méthodologie (qualitative, quantitative, mixte)?\",\"Quelles sont les sources de données utilisées?\",\"Comment la validité des résultats sera-t-elle assurée?\"],\"inputs_needed\":[\"Question de recherche finalisée\",\"Type de thèse confirmé\",\"Données primaires ou secondaires\",\"Outils d'analyse identifiés\"],\"expected_outputs\":[\"Cadre théorique cohérent\",\"Protocole méthodologique détaillé\",\"Plan d'analyse\"],\"depends_on\":[\"ch3\",\"ch4\"]},{\"chapter_id\":\"ch6\",\"title\":\"Résultats\",\"role_in_argument\":\"Présenter les découvertes\",\"goal\":\"Exposer les résultats de la recherche\",\"expected_length_pages\":50,\"key_questions\":[\"Quels sont les résultats principaux obtenus?\",\"Comment ces résultats répondent-ils aux questions de recherche?\",\"Quelle est la significance des découverte?\"],\"inputs_needed\":[\"Données collectées\",\"Analyses effectuées\",\"Résultats préliminaires\"],\"expected_outputs\":[\"Résultats structurés\",\"Tableaux et figures\",\"Analyse statistique ou qualitative\"],\"depends_on\":[\"ch5\"]},{\"chapter_id\":\"ch7\",\"title\":\"Discussion\",\"role_in_argument\":\"Interpréter et contextualiser les résultats\",\"goal\":\"Discuter les résultats en les confrontant à la littérature\",\"expected_length_pages\":30,\"key_questions\":[\"Comment les résultats s'inscrivent-ils dans la littérature existante?\",\"Quelles sont les implications théoriques et pratiques?\",\"Quelles sont les limites de l'étude?\"],\"inputs_needed\":[\"Résultats du chapitre 6\",\"Littérature pertinente\",\"Analyse critique\"],\"expected_outputs\":[\"Interprétation des résultats\",\"Comparaison avec la littérature\",\"Identification des contributions originales\"],\"depends_on\":[\"ch6\"]},{\"chapter_id\":\"ch8\",\"title\":\"Conclusion générale\",\"role_in_argument\":\"Synthétiser et ouvrir\",\"goal\":\"Résumer les contributions et proposer des perspectives\",\"expected_length_pages\":15,\"key_questions\":[\"Quelles sont les principales conclusions de la thèse?\",\"Quelles sont les contributions au domaine de recherche?\",\"Quelles pistes de recherche futures sont suggérées?\"],\"inputs_needed\":[\"Synthèse des chapitres précédents\",\"Implications identifiées\",\"Recommandations\"],\"expected_outputs\":[\"Résumé des conclusions\",\"Contributions et limites\",\"Perspectives de recherche\"],\"depends_on\":[\"ch7\"]}]}",
+  "micro_outline": {
+    "chapters": [
+      {
+        "chapter_id": "ch1",
+        "title": "Introduction générale",
+        "role_in_argument": "Établir le cadre et la problématique de recherche",
+        "goal": "Présenter le contexte géographique, historique et scientifique de l'étude",
+        "expected_length_pages": 20,
+        "key_questions": [
+          "Quelle est la pertinence de l'étude de l'Afrique australe dans le contexte des recherches actuelles?",
+          "Quelles sont les lacunes knowledge gaps dans la littérature actuelle?",
+          "Quelle est la contribution originale de cette thèse?"
+        ],
+        "inputs_needed": [
+          "Sujet de thèse explicite",
+          "Question de recherche provisional",
+          "Type de thèse (empirical/theoretical/mixed)",
+          "Définition du scope (in_scope/out_of_scope)"
+        ],
+        "expected_outputs": [
+          "Énoncé clair de la problématique",
+          "Présentation des objectifs de recherche",
+          "Planification de la structure du manuscrit"
+        ],
+        "depends_on": [],
+        "chapter_opener": "Ce chapitre introduit Introduction générale et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Introduction générale et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch2",
+        "title": "Contexte géo-historique de l'Afrique australe",
+        "role_in_argument": "Poser les fondations contextuelles",
+        "goal": " dresser un portrait géographique et historique de la région",
+        "expected_length_pages": 30,
+        "key_questions": [
+          "Quelles sont les caractéristiques géographiques majeures de l'Afrique australe?",
+          "Comment les dynamiques historiques ont-elles façonné la région?",
+          "Quelle est la pertinence des zones écosystémiques (Succulent Karoo, Fynbos, Nama Karoo) [E05]?"
+        ],
+        "inputs_needed": [
+          "Sources sur la géographie de l'Afrique australe",
+          "Données historiques",
+          "Cartographie des écosystèmes"
+        ],
+        "expected_outputs": [
+          "Analyse du contexte géographique",
+          "Synthèse historique",
+          "Carte des régions étudiées"
+        ],
+        "depends_on": [
+          "ch1"
+        ],
+        "chapter_opener": "Ce chapitre introduit Contexte géo-historique de l'Afrique australe et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Contexte géo-historique de l'Afrique australe et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch3",
+        "title": "Les populations Khoisan : revue de littérature",
+        "role_in_argument": "État de l'art sur les Khoisan",
+        "goal": "Analyser les connaissances existantes sur les populations Khoisan",
+        "expected_length_pages": 35,
+        "key_questions": [
+          "Quelle est l'histoire préhistorique des groupes Khoisan? [E01]",
+          "Comment les migrations de l'âge du fer ont-elles impacté la région? [E08]",
+          "Quelle est la diversité génétique des populations actuelles? [E15]"
+        ],
+        "inputs_needed": [
+          "Littérature archéologique",
+          "Études génétiques",
+          "Documents ethnographiques",
+          "Sources sur Kasteelberg [E02]"
+        ],
+        "expected_outputs": [
+          "Synthèse critique de la littérature",
+          "Identification des lacunes de recherche",
+          "Cadre théorique préliminaire"
+        ],
+        "depends_on": [
+          "ch2"
+        ],
+        "chapter_opener": "Ce chapitre introduit Les populations Khoisan : revue de littérature et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Les populations Khoisan : revue de littérature et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch4",
+        "title": "Diversité botanique et pharmacopée traditionnelle",
+        "role_in_argument": "Explorer le lien entre flore et cultures",
+        "goal": "Étudier la diversité botanique de l'Afrique du Sud et ses usages traditionnels",
+        "expected_length_pages": 35,
+        "key_questions": [
+          "Quelle est la diversité des plantes medicinales en Afrique du Sud? [E04] [E10] [E11] [E12]",
+          "Comment les communautés autochtones utilisent-elles ces ressources? [E17] [E21] [E22] [E23]",
+          "Quel est le lien entre diversité botanique et écosystèmes? [E09] [E18] [E20]"
+        ],
+        "inputs_needed": [
+          "Monographies botaniques",
+          "Études ethnobotaniques",
+          "Données sur la pharmacopée traditionnelle",
+          "Sources historiques (ex: Pappe 1857)"
+        ],
+        "expected_outputs": [
+          "Catalogue des especes végétales pertinentes",
+          "Analyse des usages traditionnels",
+          "Cartographie de la distribution géographique"
+        ],
+        "depends_on": [
+          "ch2"
+        ],
+        "chapter_opener": "Ce chapitre introduit Diversité botanique et pharmacopée traditionnelle et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Diversité botanique et pharmacopée traditionnelle et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch5",
+        "title": "Cadre théorique et méthodologique",
+        "role_in_argument": "Définir l'approche de recherche",
+        "goal": "Présenter le cadre théorique et la méthodologie adoptée",
+        "expected_length_pages": 30,
+        "key_questions": [
+          "Quel cadre théorique oriente l'étude?",
+          "Quelle méthodologie (qualitative, quantitative, mixte)?",
+          "Quelles sont les sources de données utilisées?",
+          "Comment la validité des résultats sera-t-elle assurée?"
+        ],
+        "inputs_needed": [
+          "Question de recherche finalisée",
+          "Type de thèse confirmé",
+          "Données primaires ou secondaires",
+          "Outils d'analyse identifiés"
+        ],
+        "expected_outputs": [
+          "Cadre théorique cohérent",
+          "Protocole méthodologique détaillé",
+          "Plan d'analyse"
+        ],
+        "depends_on": [
+          "ch3",
+          "ch4"
+        ],
+        "chapter_opener": "Ce chapitre introduit Cadre théorique et méthodologique et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Cadre théorique et méthodologique et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch6",
+        "title": "Résultats",
+        "role_in_argument": "Présenter les découvertes",
+        "goal": "Exposer les résultats de la recherche",
+        "expected_length_pages": 50,
+        "key_questions": [
+          "Quels sont les résultats principaux obtenus?",
+          "Comment ces résultats répondent-ils aux questions de recherche?",
+          "Quelle est la significance des découverte?"
+        ],
+        "inputs_needed": [
+          "Données collectées",
+          "Analyses effectuées",
+          "Résultats préliminaires"
+        ],
+        "expected_outputs": [
+          "Résultats structurés",
+          "Tableaux et figures",
+          "Analyse statistique ou qualitative"
+        ],
+        "depends_on": [
+          "ch5"
+        ],
+        "chapter_opener": "Ce chapitre introduit Résultats et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Résultats et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch7",
+        "title": "Discussion",
+        "role_in_argument": "Interpréter et contextualiser les résultats",
+        "goal": "Discuter les résultats en les confrontant à la littérature",
+        "expected_length_pages": 30,
+        "key_questions": [
+          "Comment les résultats s'inscrivent-ils dans la littérature existante?",
+          "Quelles sont les implications théoriques et pratiques?",
+          "Quelles sont les limites de l'étude?"
+        ],
+        "inputs_needed": [
+          "Résultats du chapitre 6",
+          "Littérature pertinente",
+          "Analyse critique"
+        ],
+        "expected_outputs": [
+          "Interprétation des résultats",
+          "Comparaison avec la littérature",
+          "Identification des contributions originales"
+        ],
+        "depends_on": [
+          "ch6"
+        ],
+        "chapter_opener": "Ce chapitre introduit Discussion et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Discussion et prépare la transition vers le chapitre suivant."
+      },
+      {
+        "chapter_id": "ch8",
+        "title": "Conclusion générale",
+        "role_in_argument": "Synthétiser et ouvrir",
+        "goal": "Résumer les contributions et proposer des perspectives",
+        "expected_length_pages": 15,
+        "key_questions": [
+          "Quelles sont les principales conclusions de la thèse?",
+          "Quelles sont les contributions au domaine de recherche?",
+          "Quelles pistes de recherche futures sont suggérées?"
+        ],
+        "inputs_needed": [
+          "Synthèse des chapitres précédents",
+          "Implications identifiées",
+          "Recommandations"
+        ],
+        "expected_outputs": [
+          "Résumé des conclusions",
+          "Contributions et limites",
+          "Perspectives de recherche"
+        ],
+        "depends_on": [
+          "ch7"
+        ],
+        "chapter_opener": "Ce chapitre introduit Conclusion générale et positionne son rôle dans la progression argumentative de la thèse.",
+        "chapter_closer": "Ce chapitre synthétise les acquis de Conclusion générale et prépare la transition vers le chapitre suivant."
+      }
+    ],
+    "_bridges": [
+      {
+        "from_id": "ch1",
+        "to_id": "ch2",
+        "transition": "Transition de Introduction générale vers Contexte géo-historique de l'Afrique australe",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "ch2",
+        "to_id": "ch3",
+        "transition": "Transition de Contexte géo-historique de l'Afrique australe vers Les populations Khoisan : revue de littérature",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "ch3",
+        "to_id": "ch4",
+        "transition": "Transition de Les populations Khoisan : revue de littérature vers Diversité botanique et pharmacopée traditionnelle",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "ch4",
+        "to_id": "ch5",
+        "transition": "Transition de Diversité botanique et pharmacopée traditionnelle vers Cadre théorique et méthodologique",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "ch5",
+        "to_id": "ch6",
+        "transition": "Transition de Cadre théorique et méthodologique vers Résultats",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "ch6",
+        "to_id": "ch7",
+        "transition": "Transition de Résultats vers Discussion",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      },
+      {
+        "from_id": "ch7",
+        "to_id": "ch8",
+        "transition": "Transition de Discussion vers Conclusion générale",
+        "rationale": "Assurer la continuité logique inter-chapitres."
+      }
+    ]
+  },
+  "coverage": {
+    "gaps": [],
+    "total_gaps": 0,
+    "min_sources_per_subsection": 3
+  },
+  "patch_actions": {},
+  "user_changes": {},
+  "exports": {
+    "chapter_count": 8,
+    "section_count": 0,
+    "subsection_count": 0
+  },
+  "gaps_found": false,
+  "axis": "",
+  "chapter": {},
+  "subsection": {},
+  "current_axis_result": "{\"axis_id\":\"unknown\",\"themes_found\":[{\"name\":\"HPA Axis and Stress Response\",\"rationale\":\"The hypothalamic-pituitary-adrenal (HPA) axis is a key neuroendocrine system involved in stress response and addiction mechanisms\",\"signals\":[\"CRH release from hypothalamus\",\"ACTH stimulation from pituitary\",\"Cortisol release from adrenal cortex\",\"Stress-addiction relationship\"]},{\"name\":\"Indigenous Knowledge Systems\",\"rationale\":\"Traditional ecological knowledge and indigenous practices in South Africa\",\"signals\":[\"Context-specific knowledge transfer\",\"IK limitations in replicability\",\"Leveraging indigenous practices with other knowledge systems\"]},{\"name\":\"Khoisan Heritage and Archaeology\",\"rationale\":\"Historical research on the indigenous Khoisan peoples of South Africa\",\"signals\":[\"Kasteelberg excavation sites\",\"Vredenburg Peninsula archaeological findings\",\"Resilience and transformation model\"]},{\"name\":\"South African Medicinal Plants\",\"rationale\":\"Traditional and pharmacological research on indigenous medicinal flora\",\"signals\":[\"Sceletium tortuosum (Zembrin) therapeutic potential\",\"Aloe ferox applications\",\"Traditional remedies documentation\"]},{\"name\":\"Access and Benefit-Sharing (ABS)\",\"rationale\":\"International frameworks for genetic resources and traditional knowledge\",\"signals\":[\"CBD implementation\",\"Article 8(j) subsidiary body\",\"KMGBF targets\"]}],\"concepts_found\":[{\"name\":\"HPA Axis\",\"definition_hint\":\"Neuroendocrine system controlling stress response via cortisol release\",\"notes\":\"E01, E15 - Figure showing hypothalamus → pituitary → adrenal cortex pathway with CRH and ACTH signaling\"},{\"name\":\"Resilience and Transformation Model\",\"definition_hint\":\"Framework for understanding socio-ecological system dynamics\",\"notes\":\"E08, E18 - Based on Redman & Kinzig (2003)\"},{\"name\":\"Indigenous Knowledge (IK)\",\"definition_hint\":\"Context-specific traditional knowledge held by indigenous communities\",\"notes\":\"E06 - Highly localized, limitations to transferability and scaling-up\"},{\"name\":\"Access and Benefit-Sharing (ABS)\",\"definition_hint\":\"International framework for sharing benefits from genetic resources\",\"notes\":\"E04, E02 - CBD COP16, SB8j, KMGBF implementation\"},{\"name\":\"Network Pharmacology\",\"definition_hint\":\"Bioinformatics approach to explore multi-target drug mechanisms\",\"notes\":\"E11, E19 - KEGG pathway enrichment analysis for Sceletium tortuosum\"}],\"methods_found\":[{\"name\":\"HPTLC (High-Performance Thin-Layer Chromatography)\",\"how_used\":\"Chromatographic separation and identification of plant compounds\",\"notes\":\"E10, E12 - Used for Aloe ferox and herbal extract analysis\"},{\"name\":\"KEGG Pathway Enrichment Analysis\",\"how_used\":\"Bioinformatics method to identify affected biological pathways\",\"notes\":\"E11 - Used for Sceletium tortuosum neuroprotective mechanisms\"},{\"name\":\"ActiMot System\",\"how_used\":\"Behavioral tracking in toxicological studies\",\"notes\":\"E07 - X/Y-axis movement monitoring with sensor arrays\"},{\"name\":\"Archaeological Excavation\",\"how_used\":\"Systematic dig sites documentation\",\"notes\":\"E03, E05, E16, E17 - Kasteelberg sites mapping\"}],\"datasets_found\":[{\"name\":\"KEGG Pathway Database\",\"what_it_is\":\"Knowledge-based pathway database for biological systems\",\"notes\":\"E11 - Used for enrichment analysis in neuroprotective study\"},{\"name\":\"South African Herbal Pharmacopoeia\",\"what_it_is\":\"Official monographs of medicinal and aromatic plants\",\"notes\":\"E10 - Contains standardized protocols for plant analysis\"},{\"name\":\"Florae Capensis Medicae Prodromus\",\"what_it_is\":\"Historical enumeration of South African medicinal plants\",\"notes\":\"E09 - 1857 document of indigenous plant remedies\"}],\"debates_found\":[{\"topic\":\"Transferability of Indigenous Knowledge\",\"positions\":[\"IK is context-specific and not easily replicable\",\"Indigenous practices can be adapted to other contexts\",\"Leveraging IK with other knowledge systems possible\"],\"notes\":\"E06 - Debates around scaling-up traditional practices\"},{\"topic\":\"ABS Implementation Challenges\",\"positions\":[\"Unclear responsibilities between agencies (KWS/NEMA)\",\"Need for effective Indigenous Peoples participation\",\"Integration with KMGBF objectives\"],\"notes\":\"E04 - Kenya case study on ABS regulations post-2006\"}],\"candidate_sources\":[{\"doc_ref\":\"2023 - Yates - Determinants of Addiction Neurobiological Behavioral Cognitive and Sociocultural Factors\",\"year\":\"2023\",\"why_relevant\":\"Contains HPA axis schematic relevant to stress-addiction mechanisms\",\"useful_for\":[\"Stress physiology",
+  "micro_chapter": {},
+  "found_sources": {},
+  "needs_refinement": true,
+  "refine_iter": 0,
+  "perf_profile": "BALANCED",
+  "perf_heavy_nodes": [
+    "n1",
+    "n2",
+    "n6",
+    "n8_gen",
+    "n13_coh",
+    "n15_rev"
+  ],
+  "active_max_length_heavy": 2200,
+  "active_max_length_default": 1400,
+  "active_top_k": 30,
+  "active_score_threshold": 0,
+  "active_rag_max_query_vecs": 32,
+  "active_rag_default_top_k": 30,
+  "active_rag_default_score_threshold": 0.0,
+  "active_rag_evidence_blocks_top_k": 14,
+  "active_rag_evidence_blocks_max_file_ids": 16,
+  "active_rag_evidence_blocks_prompt_max_items": 12,
+  "active_rag_evidence_blocks_prompt_max_text_chars": 450,
+  "active_rag_evidence_blocks_attach_images": true,
+  "active_rag_evidence_blocks_max_images": 2,
+  "max_coverage_iter": 2,
+  "max_sequencing_iter": 2,
+  "max_gaps_per_iter": 6,
+  "coverage_iter": 0,
+  "coverage_targets": [],
+  "coverage_report": {
+    "coverage_iter": 0,
+    "max_coverage_iter": 2,
+    "total_targets": 0,
+    "targets": []
+  },
+  "coverage_gaps_found": false,
+  "expanded_gap_queries": {},
+  "gap_evidence": {},
+  "coverage_patch_actions": {},
+  "sequencing_iter": 0,
+  "sequencing_analysis": {
+    "sequencing_issues": [],
+    "method": "deterministic-structure-check"
+  },
+  "sequencing_score": {
+    "sequencing_iter": 0,
+    "max_sequencing_iter": 2,
+    "issues_count": 0,
+    "issues": []
+  },
+  "sequencing_gaps_found": false,
+  "sequencing_patch_actions": {},
+  "bridging_validation_errors": [],
+  "bridging_ready": true,
+  "max_refine_iters": 3
+}

@@ -1,0 +1,4 @@
+# Consolidated 2026-02-19
+# Archived transient workflow backup files moved out of source tree.
+# NOTE: Tar payload pruned during artifact minimization; mapping retained for provenance.
+backend/app/workflow/graph.py.bak_codex_20260217_0001 -> [pruned_payload:backend_workflow_backup_files_20260217.tar.gz]:backend_workflow_graph.py.bak_codex_20260217_0001

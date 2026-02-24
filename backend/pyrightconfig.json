@@ -1,0 +1,9 @@
+{
+  "include": ["app", "rag_proxy"],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": [".."]
+    }
+  ]
+}

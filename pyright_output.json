@@ -1,0 +1,2190 @@
+{
+    "version": "1.1.408",
+    "time": "1771874350017",
+    "generalDiagnostics": [
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/base.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 253,
+                    "character": 10
+                },
+                "end": {
+                    "line": 261,
+                    "character": 5
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/chat.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 236,
+                    "character": 10
+                },
+                "end": {
+                    "line": 244,
+                    "character": 5
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/health.py",
+            "severity": "error",
+            "message": "Argument of type \"Awaitable[bool] | bool\" cannot be assigned to parameter \"fut\" of type \"_FutureLike[_T@wait_for]\" in function \"wait_for\"\n  Type \"Awaitable[bool] | bool\" is not assignable to type \"_FutureLike[bool]\"\n    Type \"bool\" is not assignable to type \"_FutureLike[bool]\"\n      \"bool\" is not assignable to \"Future[bool]\"\n      \"bool\" is incompatible with protocol \"Generator[Any, None, bool]\"\n        \"__next__\" is not present\n        \"send\" is not present\n        \"throw\" is not present\n        \"close\" is not present\n  ...",
+            "range": {
+                "start": {
+                    "line": 40,
+                    "character": 12
+                },
+                "end": {
+                    "line": 40,
+                    "character": 23
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"dict[Unknown, Unknown]\" is not awaitable\n  \"dict[Unknown, Unknown]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 44,
+                    "character": 30
+                },
+                "end": {
+                    "line": 44,
+                    "character": 73
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"str\" is not awaitable\n  \"str\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 159,
+                    "character": 18
+                },
+                "end": {
+                    "line": 159,
+                    "character": 57
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"None\" is not awaitable\n  \"None\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 159,
+                    "character": 18
+                },
+                "end": {
+                    "line": 159,
+                    "character": 57
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"str\" is not awaitable\n  \"str\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 169,
+                    "character": 22
+                },
+                "end": {
+                    "line": 169,
+                    "character": 61
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"None\" is not awaitable\n  \"None\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 169,
+                    "character": 22
+                },
+                "end": {
+                    "line": 169,
+                    "character": 61
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"str\" is not awaitable\n  \"str\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 172,
+                    "character": 22
+                },
+                "end": {
+                    "line": 172,
+                    "character": 60
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/sse.py",
+            "severity": "error",
+            "message": "\"None\" is not awaitable\n  \"None\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 172,
+                    "character": 22
+                },
+                "end": {
+                    "line": 172,
+                    "character": 60
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/workflow.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 93,
+                    "character": 10
+                },
+                "end": {
+                    "line": 102,
+                    "character": 5
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/workflow.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 106,
+                    "character": 10
+                },
+                "end": {
+                    "line": 106,
+                    "character": 81
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/api/endpoints/workflow.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 383,
+                    "character": 10
+                },
+                "end": {
+                    "line": 386,
+                    "character": 5
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/middlewares.py",
+            "severity": "error",
+            "message": "Operator \"in\" not supported for types \"Literal['text/event-stream']\" and \"str | None\"\n  Operator \"in\" not supported for types \"Literal['text/event-stream']\" and \"None\"",
+            "range": {
+                "start": {
+                    "line": 81,
+                    "character": 17
+                },
+                "end": {
+                    "line": 81,
+                    "character": 59
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/middlewares.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"body_iterator\" for class \"Response\"\n  Attribute \"body_iterator\" is unknown",
+            "range": {
+                "start": {
+                    "line": 87,
+                    "character": 48
+                },
+                "end": {
+                    "line": 87,
+                    "character": 61
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/middlewares.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"body_iterator\" for class \"Response\"\n  Attribute \"body_iterator\" is unknown",
+            "range": {
+                "start": {
+                    "line": 102,
+                    "character": 40
+                },
+                "end": {
+                    "line": 102,
+                    "character": 53
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/task_queue.py",
+            "severity": "error",
+            "message": "Argument of type \"dict[str, Unknown]\" cannot be assigned to parameter \"fields\" of type \"Dict[FieldT, EncodableT]\" in function \"xadd\"\n  \"dict[str, Unknown]\" is not assignable to \"Dict[FieldT, EncodableT]\"\n    Type parameter \"_KT@dict\" is invariant, but \"str\" is not the same as \"FieldT\"",
+            "range": {
+                "start": {
+                    "line": 220,
+                    "character": 43
+                },
+                "end": {
+                    "line": 220,
+                    "character": 54
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/task_queue.py",
+            "severity": "error",
+            "message": "\"str\" is not awaitable\n  \"str\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 315,
+                    "character": 31
+                },
+                "end": {
+                    "line": 315,
+                    "character": 88
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/task_queue.py",
+            "severity": "error",
+            "message": "\"None\" is not awaitable\n  \"None\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 315,
+                    "character": 31
+                },
+                "end": {
+                    "line": 315,
+                    "character": 88
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/task_queue.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 330,
+                    "character": 18
+                },
+                "end": {
+                    "line": 330,
+                    "character": 77
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/task_queue.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 369,
+                    "character": 22
+                },
+                "end": {
+                    "line": 376,
+                    "character": 17
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/task_queue.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 399,
+                    "character": 18
+                },
+                "end": {
+                    "line": 406,
+                    "character": 13
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/types.py",
+            "severity": "error",
+            "message": "Type \"Self@PyObjectId\" is not assignable to return type \"ObjectId\"\n  \"PyObjectId*\" is not assignable to \"ObjectId\"",
+            "range": {
+                "start": {
+                    "line": 38,
+                    "character": 15
+                },
+                "end": {
+                    "line": 38,
+                    "character": 30
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/unoconverter.py",
+            "severity": "error",
+            "message": "Function with declared return type \"bytes\" must return value on all code paths\n  \"None\" is not assignable to \"bytes\"",
+            "range": {
+                "start": {
+                    "line": 31,
+                    "character": 9
+                },
+                "end": {
+                    "line": 31,
+                    "character": 14
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/unoconverter.py",
+            "severity": "error",
+            "message": "Argument of type \"tuple[bytes, str, str | None, List[Any]]\" cannot be assigned to parameter \"args\" of type \"_Ts@run_in_executor\" in function \"run_in_executor\"\n  Type \"*tuple[bytes, str, str | None, List[Any]]\" is not assignable to type \"*tuple[bytes, str, str | None, str | None, List[Any], bool, str | None]\"\n    \"*tuple[bytes, str, str | None, List[Any]]\" is not assignable to \"*tuple[bytes, str, str | None, str | None, List[Any], bool, str | None]\"\n      Tuple entry 4 is incorrect type\n        Type \"List[Any]\" is not assignable to type \"str | None\"\n          \"List[Any]\" is not assignable to \"str\"\n          \"List[Any]\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 70,
+                    "character": 21
+                },
+                "end": {
+                    "line": 77,
+                    "character": 9
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/common/validation.py",
+            "severity": "error",
+            "message": "Object of type \"BaseModel\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 8,
+                    "character": 15
+                },
+                "end": {
+                    "line": 8,
+                    "character": 29
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Argument of type \"_Wrapped[..., Unknown, ..., AsyncGenerator[Unknown, Any]] | _Wrapped[..., Unknown, ..., CoroutineType[Any, Any, Unknown]] | _Wrapped[..., Unknown, ..., Generator[Unknown, Unknown, None]] | _Wrapped[..., Unknown, ..., Unknown] | AsyncGenerator[Unknown, Any] | CoroutineType[Any, Any, Unknown] | Generator[Unknown, Unknown, None] | Unknown\" cannot be assigned to parameter \"wrapped\" of type \"(**_PWrapped@wraps) -> _RWrapped@wraps\" in function \"wraps\"\n  Type \"_Wrapped[..., Unknown, ..., AsyncGenerator[Unknown, Any]] | _Wrapped[..., Unknown, ..., CoroutineType[Any, Any, Unknown]] | _Wrapped[..., Unknown, ..., Generator[Unknown, Unknown, None]] | _Wrapped[..., Unknown, ..., Unknown] | AsyncGenerator[Unknown, Any] | CoroutineType[Any, Any, Unknown] | Generator[Unknown, Unknown, None] | Unknown\" is not assignable to type \"(**_PWrapped@wraps) -> _RWrapped@wraps\"\n    Type \"AsyncGenerator[Unknown, Any]\" is not assignable to type \"(**_PWrapped@wraps) -> _RWrapped@wraps\"",
+            "range": {
+                "start": {
+                    "line": 75,
+                    "character": 15
+                },
+                "end": {
+                    "line": 75,
+                    "character": 17
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Object of type \"AsyncGenerator[Unknown, Any]\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 79,
+                    "character": 29
+                },
+                "end": {
+                    "line": 79,
+                    "character": 48
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Object of type \"CoroutineType[Any, Any, Unknown]\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 79,
+                    "character": 29
+                },
+                "end": {
+                    "line": 79,
+                    "character": 48
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Object of type \"Generator[Unknown, Unknown, None]\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 79,
+                    "character": 29
+                },
+                "end": {
+                    "line": 79,
+                    "character": 48
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "\"AsyncGenerator[Unknown, Any]\" is not awaitable\n  \"AsyncGenerator[Unknown, Any]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 79,
+                    "character": 29
+                },
+                "end": {
+                    "line": 79,
+                    "character": 48
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "\"Generator[Unknown, Unknown, None]\" is not awaitable\n  \"Generator[Unknown, Unknown, None]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 79,
+                    "character": 29
+                },
+                "end": {
+                    "line": 79,
+                    "character": 48
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Argument of type \"_Wrapped[..., Unknown, ..., AsyncGenerator[Unknown, Any]] | _Wrapped[..., Unknown, ..., CoroutineType[Any, Any, Unknown]] | _Wrapped[..., Unknown, ..., Generator[Unknown, Unknown, None]] | _Wrapped[..., Unknown, ..., Unknown] | AsyncGenerator[Unknown, Any] | CoroutineType[Any, Any, Unknown] | Generator[Unknown, Unknown, None] | Unknown\" cannot be assigned to parameter \"wrapped\" of type \"(**_PWrapped@wraps) -> _RWrapped@wraps\" in function \"wraps\"\n  Type \"_Wrapped[..., Unknown, ..., AsyncGenerator[Unknown, Any]] | _Wrapped[..., Unknown, ..., CoroutineType[Any, Any, Unknown]] | _Wrapped[..., Unknown, ..., Generator[Unknown, Unknown, None]] | _Wrapped[..., Unknown, ..., Unknown] | AsyncGenerator[Unknown, Any] | CoroutineType[Any, Any, Unknown] | Generator[Unknown, Unknown, None] | Unknown\" is not assignable to type \"(**_PWrapped@wraps) -> _RWrapped@wraps\"\n    Type \"AsyncGenerator[Unknown, Any]\" is not assignable to type \"(**_PWrapped@wraps) -> _RWrapped@wraps\"",
+            "range": {
+                "start": {
+                    "line": 93,
+                    "character": 15
+                },
+                "end": {
+                    "line": 93,
+                    "character": 17
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Object of type \"AsyncGenerator[Unknown, Any]\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 97,
+                    "character": 23
+                },
+                "end": {
+                    "line": 97,
+                    "character": 42
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Object of type \"CoroutineType[Any, Any, Unknown]\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 97,
+                    "character": 23
+                },
+                "end": {
+                    "line": 97,
+                    "character": 42
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/circuit_breaker.py",
+            "severity": "error",
+            "message": "Object of type \"Generator[Unknown, Unknown, None]\" is not callable\n  Attribute \"__call__\" is unknown",
+            "range": {
+                "start": {
+                    "line": 97,
+                    "character": 23
+                },
+                "end": {
+                    "line": 97,
+                    "character": 42
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/corpus_qa_auditor.py",
+            "severity": "error",
+            "message": "Operator \"-\" not supported for type \"str | Any\"",
+            "range": {
+                "start": {
+                    "line": 447,
+                    "character": 23
+                },
+                "end": {
+                    "line": 447,
+                    "character": 34
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/corpus_qa_auditor.py",
+            "severity": "error",
+            "message": "Operator \"-\" not supported for type \"str | int\"",
+            "range": {
+                "start": {
+                    "line": 455,
+                    "character": 23
+                },
+                "end": {
+                    "line": 455,
+                    "character": 34
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/base/llm_client.py",
+            "severity": "error",
+            "message": "\"chat\" is not a known attribute of \"None\"",
+            "range": {
+                "start": {
+                    "line": 146,
+                    "character": 42
+                },
+                "end": {
+                    "line": 146,
+                    "character": 46
+                }
+            },
+            "rule": "reportOptionalMemberAccess"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/base/llm_client.py",
+            "severity": "error",
+            "message": "\"chat\" is not a known attribute of \"None\"",
+            "range": {
+                "start": {
+                    "line": 188,
+                    "character": 42
+                },
+                "end": {
+                    "line": 188,
+                    "character": 46
+                }
+            },
+            "rule": "reportOptionalMemberAccess"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/chat_service.py",
+            "severity": "error",
+            "message": "Argument of type \"list[dict[str, Any]]\" cannot be assigned to parameter \"hits\" of type \"list[VectorSearchHit]\" in function \"get_hit_asset_info\"\n  \"list[dict[str, Any]]\" is not assignable to \"list[VectorSearchHit]\"\n    Type parameter \"_T@list\" is invariant, but \"dict[str, Any]\" is not the same as \"VectorSearchHit\"\n    Consider switching from \"list\" to \"Sequence\" which is covariant",
+            "range": {
+                "start": {
+                    "line": 816,
+                    "character": 28
+                },
+                "end": {
+                    "line": 816,
+                    "character": 37
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/chat_service.py",
+            "severity": "error",
+            "message": "\"chat\" is not a known attribute of \"None\"",
+            "range": {
+                "start": {
+                    "line": 1137,
+                    "character": 47
+                },
+                "end": {
+                    "line": 1137,
+                    "character": 51
+                }
+            },
+            "rule": "reportOptionalMemberAccess"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/chat_service.py",
+            "severity": "error",
+            "message": "Argument of type \"EvidenceLedger | None\" cannot be assigned to parameter \"ledger\" of type \"EvidenceLedger\" in function \"validate_citations\"\n  Type \"EvidenceLedger | None\" is not assignable to type \"EvidenceLedger\"\n    \"None\" is not assignable to \"EvidenceLedger\"",
+            "range": {
+                "start": {
+                    "line": 1359,
+                    "character": 72
+                },
+                "end": {
+                    "line": 1359,
+                    "character": 87
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/chat_service.py",
+            "severity": "error",
+            "message": "Argument of type \"EvidenceLedger | None\" cannot be assigned to parameter \"ledger\" of type \"EvidenceLedger\" in function \"validate_citations\"\n  Type \"EvidenceLedger | None\" is not assignable to type \"EvidenceLedger\"\n    \"None\" is not assignable to \"EvidenceLedger\"",
+            "range": {
+                "start": {
+                    "line": 1365,
+                    "character": 69
+                },
+                "end": {
+                    "line": 1365,
+                    "character": 84
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/context/history_provider.py",
+            "severity": "error",
+            "message": "Argument missing for parameter \"message_id\"",
+            "range": {
+                "start": {
+                    "line": 45,
+                    "character": 28
+                },
+                "end": {
+                    "line": 50,
+                    "character": 13
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/context/history_provider.py",
+            "severity": "error",
+            "message": "No parameter named \"parent_id\"",
+            "range": {
+                "start": {
+                    "line": 47,
+                    "character": 16
+                },
+                "end": {
+                    "line": 47,
+                    "character": 25
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/context/history_provider.py",
+            "severity": "error",
+            "message": "No parameter named \"depth\"",
+            "range": {
+                "start": {
+                    "line": 48,
+                    "character": 16
+                },
+                "end": {
+                    "line": 48,
+                    "character": 21
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/llm/context/history_provider.py",
+            "severity": "error",
+            "message": "No parameter named \"is_chatflow\"",
+            "range": {
+                "start": {
+                    "line": 49,
+                    "character": 16
+                },
+                "end": {
+                    "line": 49,
+                    "character": 27
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/logging.py",
+            "severity": "error",
+            "message": "Class declaration \"CustomJsonFormatter\" is obscured by a declaration of the same name",
+            "range": {
+                "start": {
+                    "line": 48,
+                    "character": 10
+                },
+                "end": {
+                    "line": 48,
+                    "character": 29
+                }
+            },
+            "rule": "reportRedeclaration"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/interfaces.py",
+            "severity": "warning",
+            "message": "Type variable \"TConfig\" used in generic Protocol \"ConfigurableProvider\" should be contravariant",
+            "range": {
+                "start": {
+                    "line": 666,
+                    "character": 6
+                },
+                "end": {
+                    "line": 666,
+                    "character": 26
+                }
+            },
+            "rule": "reportInvalidTypeVarUse"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/interfaces.py",
+            "severity": "warning",
+            "message": "Type variable \"TResult\" used in generic Protocol \"ConfigurableProvider\" should be covariant",
+            "range": {
+                "start": {
+                    "line": 666,
+                    "character": 6
+                },
+                "end": {
+                    "line": 666,
+                    "character": 26
+                }
+            },
+            "rule": "reportInvalidTypeVarUse"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/interfaces.py",
+            "severity": "error",
+            "message": "Only one Generic[...] or Protocol[...] base class allowed",
+            "range": {
+                "start": {
+                    "line": 666,
+                    "character": 55
+                },
+                "end": {
+                    "line": 666,
+                    "character": 80
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/provider_registry.py",
+            "severity": "warning",
+            "message": "TypeVar \"T\" appears only once in generic function signature\n  Use \"object\" instead",
+            "range": {
+                "start": {
+                    "line": 30,
+                    "character": 61
+                },
+                "end": {
+                    "line": 30,
+                    "character": 62
+                }
+            },
+            "rule": "reportInvalidTypeVarUse"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/provider_registry.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"cache_clear\" for class \"FunctionType\"\n  Attribute \"cache_clear\" is unknown",
+            "range": {
+                "start": {
+                    "line": 52,
+                    "character": 13
+                },
+                "end": {
+                    "line": 52,
+                    "character": 24
+                }
+            },
+            "rule": "reportFunctionMemberAccess"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers.py",
+            "severity": "error",
+            "message": "Function with declared return type \"bool\" must return value on all code paths\n  \"None\" is not assignable to \"bool\"",
+            "range": {
+                "start": {
+                    "line": 75,
+                    "character": 49
+                },
+                "end": {
+                    "line": 75,
+                    "character": 53
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers.py",
+            "severity": "error",
+            "message": "Function with declared return type \"list[VectorSearchHit]\" must return value on all code paths\n  \"None\" is not assignable to \"list[VectorSearchHit]\"",
+            "range": {
+                "start": {
+                    "line": 80,
+                    "character": 9
+                },
+                "end": {
+                    "line": 80,
+                    "character": 30
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers.py",
+            "severity": "error",
+            "message": "Function with declared return type \"dict[tuple[str, int], str]\" must return value on all code paths\n  \"None\" is not assignable to \"dict[tuple[str, int], str]\"",
+            "range": {
+                "start": {
+                    "line": 89,
+                    "character": 9
+                },
+                "end": {
+                    "line": 89,
+                    "character": 35
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers.py",
+            "severity": "error",
+            "message": "Function with declared return type \"list[HitAssetInfo]\" must return value on all code paths\n  \"None\" is not assignable to \"list[HitAssetInfo]\"",
+            "range": {
+                "start": {
+                    "line": 99,
+                    "character": 9
+                },
+                "end": {
+                    "line": 99,
+                    "character": 27
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers.py",
+            "severity": "error",
+            "message": "Function with declared return type \"list[EvidenceBlockHit]\" must return value on all code paths\n  \"None\" is not assignable to \"list[EvidenceBlockHit]\"",
+            "range": {
+                "start": {
+                    "line": 152,
+                    "character": 9
+                },
+                "end": {
+                    "line": 152,
+                    "character": 31
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_external_milvus.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"SearchFuture\"",
+            "range": {
+                "start": {
+                    "line": 251,
+                    "character": 20
+                },
+                "end": {
+                    "line": 251,
+                    "character": 23
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_external_milvus.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"CoroutineType[Any, Any, Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 251,
+                    "character": 20
+                },
+                "end": {
+                    "line": 251,
+                    "character": 23
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_external_milvus.py",
+            "severity": "error",
+            "message": "Type \"CoroutineType[Any, Any, Unknown]\" is not assignable to return type \"list[dict[str, Any]]\"\n  \"CoroutineType[Any, Any, Unknown]\" is not assignable to \"list[dict[str, Any]]\"",
+            "range": {
+                "start": {
+                    "line": 309,
+                    "character": 23
+                },
+                "end": {
+                    "line": 313,
+                    "character": 17
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_external_milvus.py",
+            "severity": "error",
+            "message": "Argument of type \"tuple[float, str, int, str | None, str | None] | BaseException\" cannot be assigned to parameter \"object\" of type \"tuple[float, str, int, str | None, str | None]\" in function \"append\"\n  Type \"tuple[float, str, int, str | None, str | None] | BaseException\" is not assignable to type \"tuple[float, str, int, str | None, str | None]\"\n    \"BaseException\" is not assignable to \"tuple[float, str, int, str | None, str | None]\"",
+            "range": {
+                "start": {
+                    "line": 346,
+                    "character": 29
+                },
+                "end": {
+                    "line": 346,
+                    "character": 33
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_external_milvus.py",
+            "severity": "error",
+            "message": "Type \"CoroutineType[Any, Any, Unknown]\" is not assignable to return type \"list[dict[str, Any]]\"\n  \"CoroutineType[Any, Any, Unknown]\" is not assignable to \"list[dict[str, Any]]\"",
+            "range": {
+                "start": {
+                    "line": 416,
+                    "character": 19
+                },
+                "end": {
+                    "line": 420,
+                    "character": 13
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_layflow_data.py",
+            "severity": "error",
+            "message": "Argument of type \"Unknown | None\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\"\n  Type \"Unknown | None\" is not assignable to type \"ConvertibleToInt\"\n    Type \"None\" is not assignable to type \"ConvertibleToInt\"\n      \"None\" is not assignable to \"str\"\n      \"None\" is incompatible with protocol \"Buffer\"\n        \"__buffer__\" is not present\n      \"None\" is incompatible with protocol \"SupportsInt\"\n        \"__int__\" is not present\n      \"None\" is incompatible with protocol \"SupportsIndex\"\n  ...",
+            "range": {
+                "start": {
+                    "line": 341,
+                    "character": 25
+                },
+                "end": {
+                    "line": 341,
+                    "character": 46
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/core/rag/providers_layflow_data.py",
+            "severity": "error",
+            "message": "Argument of type \"Unknown | None\" cannot be assigned to parameter \"x\" of type \"ConvertibleToInt\" in function \"__new__\"\n  Type \"Unknown | None\" is not assignable to type \"ConvertibleToInt\"\n    Type \"None\" is not assignable to type \"ConvertibleToInt\"\n      \"None\" is not assignable to \"str\"\n      \"None\" is incompatible with protocol \"Buffer\"\n        \"__buffer__\" is not present\n      \"None\" is incompatible with protocol \"SupportsInt\"\n        \"__int__\" is not present\n      \"None\" is incompatible with protocol \"SupportsIndex\"",
+            "range": {
+                "start": {
+                    "line": 341,
+                    "character": 25
+                },
+                "end": {
+                    "line": 341,
+                    "character": 46
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"Dict[str, Any]\"\n  \"None\" is not assignable to \"Dict[str, Any]\"",
+            "range": {
+                "start": {
+                    "line": 33,
+                    "character": 38
+                },
+                "end": {
+                    "line": 33,
+                    "character": 42
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"List[tuple[Unknown, ...]]\"\n  \"None\" is not assignable to \"List[tuple[Unknown, ...]]\"",
+            "range": {
+                "start": {
+                    "line": 33,
+                    "character": 64
+                },
+                "end": {
+                    "line": 33,
+                    "character": 68
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"int\"\n  \"None\" is not assignable to \"int\"",
+            "range": {
+                "start": {
+                    "line": 33,
+                    "character": 83
+                },
+                "end": {
+                    "line": 33,
+                    "character": 87
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"Dict[str, Any]\"\n  \"None\" is not assignable to \"Dict[str, Any]\"",
+            "range": {
+                "start": {
+                    "line": 85,
+                    "character": 50
+                },
+                "end": {
+                    "line": 85,
+                    "character": 54
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"Dict[str, Any]\"\n  \"None\" is not assignable to \"Dict[str, Any]\"",
+            "range": {
+                "start": {
+                    "line": 101,
+                    "character": 61
+                },
+                "end": {
+                    "line": 101,
+                    "character": 65
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"Dict[str, Any]\"\n  \"None\" is not assignable to \"Dict[str, Any]\"",
+            "range": {
+                "start": {
+                    "line": 125,
+                    "character": 61
+                },
+                "end": {
+                    "line": 125,
+                    "character": 65
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/base.py",
+            "severity": "error",
+            "message": "Type \"AsyncIOMotorCursor[Unknown]\" is not assignable to return type \"Cursor[Unknown]\"\n  \"AsyncIOMotorCursor[Unknown]\" is not assignable to \"Cursor[Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 137,
+                    "character": 15
+                },
+                "end": {
+                    "line": 137,
+                    "character": 69
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/chatflow.py",
+            "severity": "error",
+            "message": "\"list[Unknown]\" is not awaitable\n  \"list[Unknown]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 53,
+                    "character": 21
+                },
+                "end": {
+                    "line": 53,
+                    "character": 47
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/conversation.py",
+            "severity": "error",
+            "message": "\"list[Unknown]\" is not awaitable\n  \"list[Unknown]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 74,
+                    "character": 21
+                },
+                "end": {
+                    "line": 74,
+                    "character": 47
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/knowledge_base.py",
+            "severity": "error",
+            "message": "\"list[Unknown]\" is not awaitable\n  \"list[Unknown]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 59,
+                    "character": 21
+                },
+                "end": {
+                    "line": 59,
+                    "character": 47
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/repository_manager.py",
+            "severity": "error",
+            "message": "Argument of type \"AsyncIOMotorDatabase[Unknown] | None\" cannot be assigned to parameter \"db\" of type \"AsyncIOMotorDatabase[Unknown]\" in function \"__init__\"\n  Type \"AsyncIOMotorDatabase[Unknown] | None\" is not assignable to type \"AsyncIOMotorDatabase[Unknown]\"\n    \"None\" is not assignable to \"AsyncIOMotorDatabase[Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 87,
+                    "character": 29
+                },
+                "end": {
+                    "line": 87,
+                    "character": 39
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/workflow.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"dict[Unknown, Unknown]\"\n  \"None\" is not assignable to \"dict[Unknown, Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 21,
+                    "character": 33
+                },
+                "end": {
+                    "line": 21,
+                    "character": 37
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/workflow.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"list[Unknown]\"\n  \"None\" is not assignable to \"list[Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 22,
+                    "character": 22
+                },
+                "end": {
+                    "line": 22,
+                    "character": 26
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/workflow.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"list[Unknown]\"\n  \"None\" is not assignable to \"list[Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 23,
+                    "character": 22
+                },
+                "end": {
+                    "line": 23,
+                    "character": 26
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/workflow.py",
+            "severity": "error",
+            "message": "\"list[Unknown]\" is not awaitable\n  \"list[Unknown]\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 82,
+                    "character": 21
+                },
+                "end": {
+                    "line": 82,
+                    "character": 47
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/db/repositories/workflow.py",
+            "severity": "error",
+            "message": "Expression of type \"None\" cannot be assigned to parameter of type \"dict[Unknown, Unknown]\"\n  \"None\" is not assignable to \"dict[Unknown, Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 132,
+                    "character": 28
+                },
+                "end": {
+                    "line": 132,
+                    "character": 32
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/llm_service.py",
+            "severity": "error",
+            "message": "Argument of type \"dict[str, str]\" cannot be assigned to parameter \"fields\" of type \"Dict[FieldT, EncodableT]\" in function \"xadd\"\n  \"dict[str, str]\" is not assignable to \"Dict[FieldT, EncodableT]\"\n    Type parameter \"_KT@dict\" is invariant, but \"str\" is not the same as \"FieldT\"\n    Type parameter \"_VT@dict\" is invariant, but \"str\" is not the same as \"EncodableT\"",
+            "range": {
+                "start": {
+                    "line": 245,
+                    "character": 65
+                },
+                "end": {
+                    "line": 245,
+                    "character": 75
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/rag_adapter.py",
+            "severity": "error",
+            "message": "Type \"list[VectorSearchHit] | list[dict[str, Any]]\" is not assignable to return type \"list[dict[str, Any]]\"\n  Type \"list[VectorSearchHit] | list[dict[str, Any]]\" is not assignable to type \"list[dict[str, Any]]\"\n    \"list[VectorSearchHit]\" is not assignable to \"list[dict[str, Any]]\"\n      Type parameter \"_T@list\" is invariant, but \"VectorSearchHit\" is not the same as \"dict[str, Any]\"\n      Consider switching from \"list\" to \"Sequence\" which is covariant",
+            "range": {
+                "start": {
+                    "line": 129,
+                    "character": 11
+                },
+                "end": {
+                    "line": 129,
+                    "character": 21
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/rag_adapter.py",
+            "severity": "error",
+            "message": "Type \"list[EvidenceBlockHit] | list[dict[str, Any]]\" is not assignable to return type \"list[dict[str, Any]]\"\n  Type \"list[EvidenceBlockHit] | list[dict[str, Any]]\" is not assignable to type \"list[dict[str, Any]]\"\n    \"list[EvidenceBlockHit]\" is not assignable to \"list[dict[str, Any]]\"\n      Type parameter \"_T@list\" is invariant, but \"EvidenceBlockHit\" is not the same as \"dict[str, Any]\"\n      Consider switching from \"list\" to \"Sequence\" which is covariant",
+            "range": {
+                "start": {
+                    "line": 163,
+                    "character": 15
+                },
+                "end": {
+                    "line": 163,
+                    "character": 25
+                }
+            },
+            "rule": "reportReturnType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/accumulate_kb_map.py",
+            "severity": "error",
+            "message": "No overloads for \"__getitem__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 40,
+                    "character": 16
+                },
+                "end": {
+                    "line": 40,
+                    "character": 30
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/accumulate_kb_map.py",
+            "severity": "error",
+            "message": "Argument of type \"str\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[Any, Any, Any]\" in function \"__getitem__\"\n  Type \"str\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n    \"str\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"str\" is not assignable to \"slice[Any, Any, Any]\"",
+            "range": {
+                "start": {
+                    "line": 40,
+                    "character": 16
+                },
+                "end": {
+                    "line": 40,
+                    "character": 30
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/append_to_micro_outline.py",
+            "severity": "error",
+            "message": "No overloads for \"__getitem__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 22,
+                    "character": 8
+                },
+                "end": {
+                    "line": 22,
+                    "character": 25
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/append_to_micro_outline.py",
+            "severity": "error",
+            "message": "Argument of type \"Literal['chapters']\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[Any, Any, Any]\" in function \"__getitem__\"\n  Type \"Literal['chapters']\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n    \"Literal['chapters']\" is incompatible with protocol \"SupportsIndex\"\n      \"__index__\" is not present\n    \"Literal['chapters']\" is not assignable to \"slice[Any, Any, Any]\"",
+            "range": {
+                "start": {
+                    "line": 22,
+                    "character": 8
+                },
+                "end": {
+                    "line": 22,
+                    "character": 25
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/check_refinement.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 19,
+                    "character": 15
+                },
+                "end": {
+                    "line": 19,
+                    "character": 18
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/check_refinement.py",
+            "severity": "error",
+            "message": "Operator \"+\" not supported for types \"Any | Unknown | Literal['']\" and \"Literal[1]\"\n  Operator \"+\" not supported for types \"Literal['']\" and \"Literal[1]\"",
+            "range": {
+                "start": {
+                    "line": 24,
+                    "character": 27
+                },
+                "end": {
+                    "line": 24,
+                    "character": 39
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/coverage_scoring.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 18,
+                    "character": 19
+                },
+                "end": {
+                    "line": 18,
+                    "character": 22
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/coverage_scoring.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 21,
+                    "character": 20
+                },
+                "end": {
+                    "line": 21,
+                    "character": 23
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/export_toc_md_latex.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 19,
+                    "character": 20
+                },
+                "end": {
+                    "line": 19,
+                    "character": 23
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/flatten_subsections.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 18,
+                    "character": 20
+                },
+                "end": {
+                    "line": 18,
+                    "character": 23
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/get_axis_by_index.py",
+            "severity": "error",
+            "message": "Operator \"<\" not supported for types \"Any | str | Unknown\" and \"int\"\n  Operator \"<\" not supported for types \"str\" and \"int\"",
+            "range": {
+                "start": {
+                    "line": 19,
+                    "character": 7
+                },
+                "end": {
+                    "line": 19,
+                    "character": 22
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/get_axis_by_index.py",
+            "severity": "error",
+            "message": "Argument of type \"Any | str | Unknown\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[Any, Any, Any]\" in function \"__getitem__\"\n  Type \"Any | str | Unknown\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n    Type \"str\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n      \"str\" is incompatible with protocol \"SupportsIndex\"\n        \"__index__\" is not present\n      \"str\" is not assignable to \"slice[Any, Any, Any]\"",
+            "range": {
+                "start": {
+                    "line": 20,
+                    "character": 15
+                },
+                "end": {
+                    "line": 20,
+                    "character": 24
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/get_chapter_by_index.py",
+            "severity": "error",
+            "message": "Operator \"<\" not supported for types \"Any | str | Unknown\" and \"int\"\n  Operator \"<\" not supported for types \"str\" and \"int\"",
+            "range": {
+                "start": {
+                    "line": 18,
+                    "character": 7
+                },
+                "end": {
+                    "line": 18,
+                    "character": 21
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/get_chapter_by_index.py",
+            "severity": "error",
+            "message": "Argument of type \"Any | str | Unknown\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[Any, Any, Any]\" in function \"__getitem__\"\n  Type \"Any | str | Unknown\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n    Type \"str\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n      \"str\" is incompatible with protocol \"SupportsIndex\"\n        \"__index__\" is not present\n      \"str\" is not assignable to \"slice[Any, Any, Any]\"",
+            "range": {
+                "start": {
+                    "line": 19,
+                    "character": 38
+                },
+                "end": {
+                    "line": 19,
+                    "character": 46
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/get_subsection_by_index.py",
+            "severity": "error",
+            "message": "Operator \"<\" not supported for types \"Any | str | Unknown\" and \"int\"\n  Operator \"<\" not supported for types \"str\" and \"int\"",
+            "range": {
+                "start": {
+                    "line": 19,
+                    "character": 7
+                },
+                "end": {
+                    "line": 19,
+                    "character": 21
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/get_subsection_by_index.py",
+            "severity": "error",
+            "message": "Argument of type \"Any | str | Unknown\" cannot be assigned to parameter \"key\" of type \"SupportsIndex | slice[Any, Any, Any]\" in function \"__getitem__\"\n  Type \"Any | str | Unknown\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n    Type \"str\" is not assignable to type \"SupportsIndex | slice[Any, Any, Any]\"\n      \"str\" is incompatible with protocol \"SupportsIndex\"\n        \"__index__\" is not present\n      \"str\" is not assignable to \"slice[Any, Any, Any]\"",
+            "range": {
+                "start": {
+                    "line": 20,
+                    "character": 41
+                },
+                "end": {
+                    "line": 20,
+                    "character": 49
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/inc_chapter_index.py",
+            "severity": "error",
+            "message": "Operator \"+\" not supported for types \"Any | str | Unknown\" and \"Literal[1]\"\n  Operator \"+\" not supported for types \"str\" and \"Literal[1]\"",
+            "range": {
+                "start": {
+                    "line": 16,
+                    "character": 27
+                },
+                "end": {
+                    "line": 16,
+                    "character": 34
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/inc_loop_idx.py",
+            "severity": "error",
+            "message": "Operator \"+\" not supported for types \"Any | str | Unknown\" and \"Literal[1]\"\n  Operator \"+\" not supported for types \"str\" and \"Literal[1]\"",
+            "range": {
+                "start": {
+                    "line": 16,
+                    "character": 24
+                },
+                "end": {
+                    "line": 16,
+                    "character": 31
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/inc_subsection_index.py",
+            "severity": "error",
+            "message": "Operator \"+\" not supported for types \"Any | str | Unknown\" and \"Literal[1]\"\n  Operator \"+\" not supported for types \"str\" and \"Literal[1]\"",
+            "range": {
+                "start": {
+                    "line": 15,
+                    "character": 30
+                },
+                "end": {
+                    "line": 15,
+                    "character": 37
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/merge_sources_into_micro_outline.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 19,
+                    "character": 16
+                },
+                "end": {
+                    "line": 19,
+                    "character": 19
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/merge_sources_into_micro_outline.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 20,
+                    "character": 17
+                },
+                "end": {
+                    "line": 20,
+                    "character": 20
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/merge_sources_into_micro_outline.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 23,
+                    "character": 24
+                },
+                "end": {
+                    "line": 23,
+                    "character": 27
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_minutieux/code_nodes/parse_macro_chapters.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"get\" for class \"Literal['']\"\n  Attribute \"get\" is unknown",
+            "range": {
+                "start": {
+                    "line": 17,
+                    "character": 21
+                },
+                "end": {
+                    "line": 17,
+                    "character": 24
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_v3/code_nodes/apply_scope_changes.py",
+            "severity": "error",
+            "message": "Cannot access attribute \"update\" for class \"str\"\n  Attribute \"update\" is unknown",
+            "range": {
+                "start": {
+                    "line": 28,
+                    "character": 29
+                },
+                "end": {
+                    "line": 28,
+                    "character": 35
+                }
+            },
+            "rule": "reportAttributeAccessIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_v3/code_nodes/get_current_chapter.py",
+            "severity": "error",
+            "message": "Operator \"<\" not supported for types \"Any | str | Unknown\" and \"int\"\n  Operator \"<\" not supported for types \"str\" and \"int\"",
+            "range": {
+                "start": {
+                    "line": 25,
+                    "character": 33
+                },
+                "end": {
+                    "line": 25,
+                    "character": 47
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_v3/code_nodes/get_current_chapter.py",
+            "severity": "error",
+            "message": "No overloads for \"__getitem__\" match the provided arguments",
+            "range": {
+                "start": {
+                    "line": 26,
+                    "character": 46
+                },
+                "end": {
+                    "line": 26,
+                    "character": 54
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_v3/code_nodes/get_current_chapter.py",
+            "severity": "error",
+            "message": "Argument of type \"Any | str | Unknown\" cannot be assigned to parameter \"s\" of type \"slice[Any, Any, Any]\" in function \"__getitem__\"\n  Type \"Any | str | Unknown\" is not assignable to type \"slice[Any, Any, Any]\"\n    \"str\" is not assignable to \"slice[Any, Any, Any]\"",
+            "range": {
+                "start": {
+                    "line": 26,
+                    "character": 46
+                },
+                "end": {
+                    "line": 26,
+                    "character": 54
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/thesis_blueprint_v3/code_nodes/inc_chapter_idx.py",
+            "severity": "error",
+            "message": "Operator \"+\" not supported for types \"Any | str | Unknown\" and \"Literal[1]\"\n  Operator \"+\" not supported for types \"str\" and \"Literal[1]\"",
+            "range": {
+                "start": {
+                    "line": 15,
+                    "character": 27
+                },
+                "end": {
+                    "line": 15,
+                    "character": 34
+                }
+            },
+            "rule": "reportOperatorIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/workflow_engine.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 633,
+                    "character": 18
+                },
+                "end": {
+                    "line": 635,
+                    "character": 13
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/workflow_engine.py",
+            "severity": "error",
+            "message": "\"str\" is not awaitable\n  \"str\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 903,
+                    "character": 23
+                },
+                "end": {
+                    "line": 903,
+                    "character": 85
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/workflow_engine.py",
+            "severity": "error",
+            "message": "\"None\" is not awaitable\n  \"None\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 903,
+                    "character": 23
+                },
+                "end": {
+                    "line": 903,
+                    "character": 85
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/engine/workflow_engine.py",
+            "severity": "error",
+            "message": "\"int\" is not awaitable\n  \"int\" is incompatible with protocol \"Awaitable[_T_co@Awaitable]\"\n    \"__await__\" is not present",
+            "range": {
+                "start": {
+                    "line": 918,
+                    "character": 14
+                },
+                "end": {
+                    "line": 921,
+                    "character": 9
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Argument of type \"(request: Request[State], exc: HTTPException) -> CoroutineType[Any, Any, JSONResponse]\" cannot be assigned to parameter \"handler\" of type \"ExceptionHandler\" in function \"add_exception_handler\"\n  Type \"(request: Request[State], exc: HTTPException) -> CoroutineType[Any, Any, JSONResponse]\" is not assignable to type \"ExceptionHandler\"\n    Type \"(request: Request[State], exc: HTTPException) -> CoroutineType[Any, Any, JSONResponse]\" is not assignable to type \"HTTPExceptionHandler\"\n      Parameter 2: type \"Exception\" is incompatible with type \"HTTPException\"\n        \"Exception\" is not assignable to \"HTTPException\"\n    Type \"(request: Request[State], exc: HTTPException) -> CoroutineType[Any, Any, JSONResponse]\" is not assignable to type \"WebSocketExceptionHandler\"\n      Parameter 1: type \"WebSocket\" is incompatible with type \"Request[State]\"\n        \"WebSocket\" is not assignable to \"Request[State]\"\n      Parameter 2: type \"Exception\" is incompatible with type \"HTTPException\"\n  ...",
+            "range": {
+                "start": {
+                    "line": 67,
+                    "character": 54
+                },
+                "end": {
+                    "line": 67,
+                    "character": 76
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Argument of type \"type[BaseModel]\" cannot be assigned to parameter \"schema\" of type \"BaseModel\" in function \"validate_json\"\n  Type \"type[BaseModel]\" is not assignable to type \"BaseModel\"",
+            "range": {
+                "start": {
+                    "line": 89,
+                    "character": 55
+                },
+                "end": {
+                    "line": 89,
+                    "character": 68
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Expected 1 more positional argument",
+            "range": {
+                "start": {
+                    "line": 90,
+                    "character": 55
+                },
+                "end": {
+                    "line": 90,
+                    "character": 82
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Expected 1 more positional argument",
+            "range": {
+                "start": {
+                    "line": 92,
+                    "character": 39
+                },
+                "end": {
+                    "line": 92,
+                    "character": 54
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Argument of type \"type[BaseModel]\" cannot be assigned to parameter \"schema\" of type \"BaseModel\" in function \"validate_json\"\n  Type \"type[BaseModel]\" is not assignable to type \"BaseModel\"",
+            "range": {
+                "start": {
+                    "line": 110,
+                    "character": 55
+                },
+                "end": {
+                    "line": 110,
+                    "character": 68
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Expected 1 more positional argument",
+            "range": {
+                "start": {
+                    "line": 113,
+                    "character": 67
+                },
+                "end": {
+                    "line": 113,
+                    "character": 76
+                }
+            },
+            "rule": "reportCallIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/framework/app_framework.py",
+            "severity": "error",
+            "message": "Argument of type \"tuple[()]\" cannot be assigned to parameter \"args\" of type \"_Ts@run_in_executor\" in function \"run_in_executor\"\n  Type \"*tuple[()]\" is not assignable to type \"*tuple[Any]\"\n    \"*tuple[()]\" is not assignable to \"*tuple[Any]\"\n      Tuple size mismatch; expected 1 but received 0",
+            "range": {
+                "start": {
+                    "line": 116,
+                    "character": 39
+                },
+                "end": {
+                    "line": 118,
+                    "character": 25
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/models/workflow.py",
+            "severity": "error",
+            "message": "Type \"None\" is not assignable to declared type \"dict[Unknown, Unknown]\"\n  \"None\" is not assignable to \"dict[Unknown, Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 60,
+                    "character": 24
+                },
+                "end": {
+                    "line": 60,
+                    "character": 28
+                }
+            },
+            "rule": "reportAssignmentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/schemas/chat_responses.py",
+            "severity": "error",
+            "message": "Type \"None\" is not assignable to declared type \"str\"\n  \"None\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 6,
+                    "character": 27
+                },
+                "end": {
+                    "line": 6,
+                    "character": 31
+                }
+            },
+            "rule": "reportAssignmentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/app/schemas/chat_responses.py",
+            "severity": "error",
+            "message": "Type \"None\" is not assignable to declared type \"str\"\n  \"None\" is not assignable to \"str\"",
+            "range": {
+                "start": {
+                    "line": 11,
+                    "character": 19
+                },
+                "end": {
+                    "line": 11,
+                    "character": 23
+                }
+            },
+            "rule": "reportAssignmentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/rag_proxy/app.py",
+            "severity": "error",
+            "message": "Argument of type \"list[list[float]]\" cannot be assigned to parameter \"embeddings\" of type \"List[ndarray[_AnyShape, dtype[Any]]] | ndarray[_AnyShape, dtype[Any]] | None\" in function \"__init__\"\n  Type \"list[list[float]]\" is not assignable to type \"List[ndarray[_AnyShape, dtype[Any]]] | ndarray[_AnyShape, dtype[Any]] | None\"\n    \"list[list[float]]\" is not assignable to \"List[ndarray[_AnyShape, dtype[Any]]]\"\n      Type parameter \"_T@list\" is invariant, but \"list[float]\" is not the same as \"ndarray[_AnyShape, dtype[Any]]\"\n      Consider switching from \"list\" to \"Sequence\" which is covariant\n    \"list[list[float]]\" is not assignable to \"ndarray[_AnyShape, dtype[Any]]\"\n    \"list[list[float]]\" is not assignable to \"None\"",
+            "range": {
+                "start": {
+                    "line": 267,
+                    "character": 23
+                },
+                "end": {
+                    "line": 267,
+                    "character": 33
+                }
+            },
+            "rule": "reportArgumentType"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/rag_proxy/app.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"SearchFuture\"",
+            "range": {
+                "start": {
+                    "line": 393,
+                    "character": 12
+                },
+                "end": {
+                    "line": 393,
+                    "character": 15
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/rag_proxy/app.py",
+            "severity": "error",
+            "message": "\"__getitem__\" method not defined on type \"CoroutineType[Any, Any, Unknown]\"",
+            "range": {
+                "start": {
+                    "line": 393,
+                    "character": 12
+                },
+                "end": {
+                    "line": 393,
+                    "character": 15
+                }
+            },
+            "rule": "reportIndexIssue"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/rag_proxy/app.py",
+            "severity": "error",
+            "message": "\"CoroutineType[Any, Any, Unknown]\" is not iterable\n  \"__iter__\" method not defined",
+            "range": {
+                "start": {
+                    "line": 435,
+                    "character": 19
+                },
+                "end": {
+                    "line": 435,
+                    "character": 29
+                }
+            },
+            "rule": "reportGeneralTypeIssues"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/scripts/run_workflow_headless.py",
+            "severity": "error",
+            "message": "\"settings\" is possibly unbound",
+            "range": {
+                "start": {
+                    "line": 93,
+                    "character": 45
+                },
+                "end": {
+                    "line": 93,
+                    "character": 53
+                }
+            },
+            "rule": "reportPossiblyUnboundVariable"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/scripts/run_workflow_headless.py",
+            "severity": "error",
+            "message": "\"settings\" is possibly unbound",
+            "range": {
+                "start": {
+                    "line": 106,
+                    "character": 44
+                },
+                "end": {
+                    "line": 106,
+                    "character": 52
+                }
+            },
+            "rule": "reportPossiblyUnboundVariable"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/scripts/run_workflow_headless.py",
+            "severity": "error",
+            "message": "\"settings\" is possibly unbound",
+            "range": {
+                "start": {
+                    "line": 107,
+                    "character": 22
+                },
+                "end": {
+                    "line": 107,
+                    "character": 30
+                }
+            },
+            "rule": "reportPossiblyUnboundVariable"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/scripts/run_workflow_headless.py",
+            "severity": "error",
+            "message": "\"settings\" is possibly unbound",
+            "range": {
+                "start": {
+                    "line": 126,
+                    "character": 48
+                },
+                "end": {
+                    "line": 126,
+                    "character": 56
+                }
+            },
+            "rule": "reportPossiblyUnboundVariable"
+        },
+        {
+            "file": "/LAB/@thesis/layflow/backend/scripts/run_workflow_headless.py",
+            "severity": "error",
+            "message": "\"settings\" is possibly unbound",
+            "range": {
+                "start": {
+                    "line": 127,
+                    "character": 26
+                },
+                "end": {
+                    "line": 127,
+                    "character": 34
+                }
+            },
+            "rule": "reportPossiblyUnboundVariable"
+        }
+    ],
+    "summary": {
+        "filesAnalyzed": 176,
+        "errorCount": 133,
+        "warningCount": 3,
+        "informationCount": 0,
+        "timeInSec": 33.103
+    }
+}
+

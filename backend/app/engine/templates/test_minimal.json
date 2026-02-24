@@ -1,0 +1,30 @@
+{
+  "start_node": "node_start",
+  "nodes": [
+    {
+      "id": "node_start",
+      "type": "start",
+      "data": {"name": "Start"}
+    },
+    {
+      "id": "node_code",
+      "type": "code",
+      "data": {
+        "name": "Test Code Node",
+        "code": "def main(inputs):\n    result = {'message': 'Hello from workflow!', 'inputs': inputs}\n    print('####Global variable updated####')\n    print(f'test_result = {result}')\n    return result"
+      }
+    },
+    {
+      "id": "node_end",
+      "type": "end",
+      "data": {"name": "End"}
+    }
+  ],
+  "edges": [
+    {"id": "e1", "source": "node_start", "target": "node_code"},
+    {"id": "e2", "source": "node_code", "target": "node_end"}
+  ],
+  "global_variables": {
+    "test_input": "initial_value"
+  }
+}

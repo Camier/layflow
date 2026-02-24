@@ -1,0 +1,4 @@
+# smoke_ledgers legacy archive manifest
+# created: 2026-02-19T07:21:58+01:00
+# keep_live: artifacts/smoke_ledgers/20260215_213713_one_for_each
+artifacts/smoke_ledgers/20260215_212440

@@ -1,0 +1,15 @@
+{
+  "include": ["backend"],
+  "exclude": [
+    "datalab_extraction",
+    "artifacts",
+    "model_weights",
+    "workflow_output"
+  ],
+  "executionEnvironments": [
+    {
+      "root": ".",
+      "extraPaths": ["backend"]
+    }
+  ]
+}

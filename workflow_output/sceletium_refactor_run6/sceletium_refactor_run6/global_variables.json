@@ -1,0 +1,1227 @@
+{
+  "thesis_topic": "Ethnopharmacology of Sceletium tortuosum: evidence, mechanisms, and governance",
+  "thesis_language": "fr",
+  "thesis_degree": "PhD",
+  "thesis_format": "standard",
+  "discipline_hint": "Ethnopharmacologie",
+  "granularity_target": 3,
+  "target_length_pages": 250,
+  "citation_style": "APA",
+  "min_sources_per_subsection": 3,
+  "min_sources_per_chapter": 12,
+  "max_redundancy_ratio": 0.7,
+  "requirements": "```json\n{\n    \"research_area\": \"Ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed)\",\n    \"provisional_research_question\": \"Comment l'étude intégrée des usages traditionnels, des mécanismes pharmacologiques et des enjeux de gouvernance permet-elle d'évaluer de manière critique la valeur thérapeutique, la légitimité et la durabilité de l'exploitation de Sceletium tortuosum ?\",\n    \"thesis_type\": \"mixed\",\n    \"scope\": {\n        \"in_scope\": [\n            \"Usages historiques et contemporains de S. tortuosum par les peuples Khoi-San\",\n            \"Botanique, taxonomie et écologie de S. tortuosum\",\n            \"Phytochimie des alcaloïdes de S. tortuosum (mesembrine, mesembrenone, etc.)\",\n            \"Pharmacologie mécanistique (cibles SERT, PDE4, voies de signalisation associées)\",\n            \"Évidence préclinique (études in vitro et in vivo sur modèles animaux)\",\n            \"Évidence clinique (études chez l'humain, sécurité, efficacité)\",\n            \"Sourcing, culture, standardisation et contrôle qualité des produits\",\n            \"Gouvernance juridique et éthique (Protocole de Nagoya, biopiraterie, partage des avantages)\",\n            \"Syntèse critique intégrant les dimensions scientifiques, culturelles et éthiques\"\n        ],\n        \"out_of_scope\": [\n            \"Étude comparative approfondie avec d'autres plantes psychotropes non directement liées\",\n            \"Développement de formulations galéniques commerciales\",\n            \"Analyse de marché économique détaillée\",\n            \"Histoire générale de l'ethnobotanique sud-africaine sans lien direct avec S. tortuosum\",\n            \"Mécanismes pharmacologiques non pertinents pour les alcaloïdes de S. tortuosum\"\n        ]\n    },\n    \"mandatory_components\": [\n        \"Introduction problématisée ancrant le sujet dans l'ethnopharmacologie critique\",\n        \"Chapitre de revue systématique/narrative sur les usages traditionnels et l'histoire\",\n        \"Chapitre dédié à la phytochimie et à la standardisation\",\n        \"Chapitre dédié à la pharmacologie mécanistique (cibles moléculaires, voies)\",\n        \"Chapitre dédié à l'évidence préclinique et clinique (analyse critique)\",\n        \"Chapitre dédié à la gouvernance, l'éthique et les enjeux de durabilité\",\n        \"Discussion générale intégrant les axes et répondant à la question de recherche\",\n        \"Conclusion avec perspectives (recherche, régulation, pratiques)\",\n        \"Bibliographie exhaustive (APA)\",\n        \"Annexes potentielles (protocoles, données brutes si applicable, glossaire)\"\n    ],\n    \"structure_preferences\": {\n        \"format\": \"standard\",\n        \"language\": \"fr\",\n        \"target_length\": 250,\n        \"citation_style\": \"APA\",\n        \"chapter_depth\": 3,\n        \"preferred_flow\": \"Du contexte historique et culturel vers la science fondamentale, puis l'application clinique et enfin la réflexion gouvernance/éthique\",\n        \"integration_points\": [\"Transition entre ethnographie et phytochimie\", \"Lien entre mécanismes et essais cliniques\", \"Articulation science/politique dans la discussion\"]\n    },\n    \"quality_gates\": {\n        \"min_sources_per_subsection\": 3,\n        \"min_sources_per_chapter\": 12,\n        \"granularity_target\": 3,\n        \"evidence_policy\": \"no-claim-without-evidence\"\n    },\n    \"interconnection_policy\": {\n        \"allowed_bridge_types\": [\"methodologique\", \"causal\", \"epistemique\", \"historique\", \"gouvernance\"],\n        \"subtlety_target\": \"medium\",\n        \"avoid_obvious_transitions\": true,\n        \"max_repeated_bridge_pattern\": 2\n    },\n    \"coverage_plan\": {\n        \"core_axes_min\": 8,\n        \"optional_axes_max\": 4,\n        \"blind_spots_to_monitor\": [\"Interactions médicamenteuses spécifiques\", \"Variabilité intra-spécifique des profils alcaloïdiques\", \"Perception et acceptation par les communautés sources actuelles\", \"Impact écologique de la cueillette/culture commerciale\"]\n    },\n    \"assumptions\": [\n        \"assumed: Le format 'standard' correspond à une thèse par articles ou monographique classique, au choix du candidat après discussion.\",\n        \"assumed: La longueur cible de 250 pages inclut le corps du texte, hors annexes et bibliographie.\",\n        \"assumed: Des données primaires (analyse critique de littérature, méta-analyse, analyse de politiques) seront produites ; si des données de laboratoire sont impossibles, le travail sera théorique/critique.\",\n        \"assumed: L'accès à la littérature grise et aux sources historiques est possible.\",\n        \"assumed: La langue de rédaction est le français, mais la bibliographie inclura des sources majoritairement en anglais.\"\n    ],\n    \"risks\": [\n        \"Déséquilibre entre les parties : excès de détails phytochimiques au détriment de l'analyse critique de gouvernance.\",\n        \"Difficulté à accéder à des sources primaires sur les usages Khoi-San (langue, accès).\",\n        \"Évolution rapide du cadre juridique international sur les ressources génétiques pendant la thèse.\",\n        \"Volume limité d'études cliniques robustes sur S. tortuosum, risquant un chapitre clinique court.\",\n        \"Tentative de couvrir trop d'axes optionnels, diluant le focus sur les axes noyau.\"\n    ],\n    \"output_contract\": {\n        \"final_product\": \"Manuscrit de thèse soutenable\",\n        \"deliverables\": [\"Plan détaillé validé\", \"Chapitres rédigés et révisés\", \"Bibliographie formatée APA\", \"Version finale prête à imprimer/soumettre\"],\n        \"success_criteria\": [\"Couverture complète des 8 axes noyau définis\", \"Réponse argumentée à la question de recherche\", \"Respect des quality_gates (sources, granularité)\", \"Articulation fluide entre les chapitres via les interconnections policy\", \"Respect des contraintes de longueur et de format\"]\n    }\n}\n```",
+  "seed_axes_json": "{\n  \"seed_axes\": [\n    {\n      \"axis_id\": \"AXIS_ETHNO_HIST\",\n      \"label\": \"Ethnographie historique et contemporaine des usages Khoi-San\",\n      \"description\": \"Documentation et analyse critique des pratiques traditionnelles d'utilisation de S. tortuosum (préparation, consommation, contextes rituels et thérapeutiques) par les peuples Khoi et San, incluant l'évolution historique et les usages actuels.\",\n      \"synonyms\": [\"usages traditionnels\", \"ethnobotanique Khoi-San\", \"histoire culturelle\", \"kougoed\"],\n      \"signals_to_look_for\": [\"Mentions de pratiques de chasseurs-cueilleurs\", \"Description de méthodes de fermentation/séchage\", \"Terminologie en langues Khoi-San\", \"Références aux récits de voyageurs/colonisateurs\"],\n      \"suggested_queries\": [\n        \"\\\"Khoi\\\" \\\"San\\\" \\\"Sceletium tortuosum\\\" traditional use\",\n        \"\\\"kougoed\\\" history ethnography\",\n        \"\\\"Sceletium\\\" fermentation \\\"traditional preparation\\\"\",\n        \"« usage traditionnel » « Sceletium tortuosum » Afrique du Sud\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_BOT_ECO\",\n      \"label\": \"Botanique, systématique et écologie de Sceletium tortuosum\",\n      \"description\": \"Caractéristiques botaniques, taxonomie (y compris les synonymes et espèces proches), distribution géographique, conditions écologiques (sol, climat) et statut de conservation de S. tortuosum.\",\n      \"synonyms\": [\"taxonomie\", \"distribution géographique\", \"écologie\", \"conservation\"],\n      \"signals_to_look_for\": [\"Cartes de distribution\", \"Descriptions morphologiques\", \"Débats taxonomiques (Sceletium spp.)\", \"Menaces (surpâturage, cueillette excessive)\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" distribution habitat\",\n        \"\\\"Sceletium\\\" taxonomy phylogeny\",\n        \"\\\"Sceletium\\\" ecology succulent Karoo\",\n        \"« Sceletium tortuosum » botanique description\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_PHYTO_CHEM\",\n      \"label\": \"Phytochimie et profil alcaloïdique de S. tortuosum\",\n      \"description\": \"Identification, isolement et caractérisation des alcaloïdes principaux (mesembrine, mesembrenone, mesembranol, etc.), y compris leurs stéréochimie, et étude des facteurs influençant leur teneur (variété, stade de croissance, traitement post-récolte).\",\n      \"synonyms\": [\"alcaloïdes\", \"mesembrine\", \"composition chimique\", \"méthodes d'analyse\"],\n      \"signals_to_look_for\": [\"Structures chimiques\", \"Chromatographies (HPLC, GC-MS)\", \"Teneurs en mesembrine\", \"Effet de la fermentation sur le profil\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" alkaloids mesembrine\",\n        \"\\\"mesembrenone\\\" isolation characterization\",\n        \"HPLC analysis \\\"Sceletium\\\" alkaloids\",\n        \"« alcaloïdes du Sceletium » chimie\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_PHARM_MECH\",\n      \"label\": \"Pharmacologie mécanistique : cibles moléculaires et voies de signalisation\",\n      \"description\": \"Étude des interactions des alcaloïdes avec leurs cibles biologiques primaires (inhibition de la recapture de la sérotonine - SERT, inhibition de la PDE4) et exploration des cascades de signalisation intracellulaires conséquentes (AMPc, etc.).\",\n      \"synonyms\": [\"mécanisme d'action\", \"SERT\", \"PDE4\", \"voies de signalisation\"],\n      \"signals_to_look_for\": [\"Tests de liaison/affinité\", \"Mesures d'activité enzymatique (PDE4)\", \"Études sur cellules transfectées\", \"Comparaison avec antidépresseurs ISRS\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" serotonin reuptake inhibition SERT\",\n        \"\\\"mesembrine\\\" PDE4 inhibitor\",\n        \"\\\"Sceletium tortuosum\\\" mechanism of action\",\n        \"« inhibition de la recapture de la sérotonine » « Sceletium »\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_PRECLIN\",\n      \"label\": \"Évidence préclinique : modèles animaux et études in vitro\",\n      \"description\": \"Évaluation des effets pharmacologiques (comportement anxiolytique, antidépresseur, cognitif) et de la toxicité dans des modèles animaux (rongeurs) et des systèmes cellulaires, incluant les études de pharmacocinétique.\",\n      \"synonyms\": [\"études animales\", \"modèles in vivo\", \"toxicologie préclinique\", \"pharmacocinétique\"],\n      \"signals_to_look_for\": [\"Tests du labyrinthe, test de nage forcée\", \"Doses efficaces (ED50)\", \"Profils de toxicité aiguë/subchronique\", \"Données d'absorption/distribution\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" animal study antidepressant\",\n        \"\\\"mesembrine\\\" in vivo anxiolytic\",\n        \"\\\"Sceletium\\\" extract forced swim test\",\n        \"« étude préclinique » « Sceletium » souris\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_CLINICAL\",\n      \"label\": \"Évidence clinique chez l'humain : sécurité et efficacité\",\n      \"description\": \"Revue critique des essais cliniques, études observationnelles et rapports de cas évaluant l'efficacité (pour l'anxiété, la dépression, le stress) et la sécurité (effets indésirables) des extraits ou produits de S. tortuosum chez l'Homme.\",\n      \"synonyms\": [\"essais cliniques\", \"sécurité\", \"efficacité\", \"études humaines\"],\n      \"signals_to_look_for\": [\"Design d'étude (randomisé, contrôlé)\", \"Échelles d'évaluation (HAM-A, HAM-D)\", \"Profil d'effets secondaires\", \"Métabolites dans le plasma/urine\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" clinical trial\",\n        \"\\\"Zembrin\\\" clinical study anxiety\",\n        \"\\\"Sceletium\\\" human safety tolerability\",\n        \"« essai contrôlé randomisé » « Sceletium »\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_SOURCING_QUAL\",\n      \"label\": \"Sourcing, culture durable et contrôle qualité\",\n      \"description\": \"Analyse des modes d'approvisionnement (cueillette sauvage vs. culture), des pratiques agricoles durables, et des défis de standardisation des matières premières et produits finis (extraits standardisés, spécifications).\",\n      \"synonyms\": [\"agriculture\", \"cultivation\", \"standardisation\", \"bonnes pratiques agricoles\"],\n      \"signals_to_look_for\": [\"Protocoles de culture\", \"Rendements en alcaloïdes\", \"Certifications (biologique, durable)\", \"Spécifications de produit (Zembrin®)\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" cultivation\",\n        \"\\\"Sceletium\\\" sustainable harvesting\",\n        \"\\\"Zembrin\\\" standardized extract\",\n        \"« culture de Sceletium » qualité standardisation\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_GOV_ETHICS\",\n      \"label\": \"Gouvernance, éthique et accès aux ressources génétiques\",\n      \"description\": \"Examen des cadres juridiques (Protocole de Nagoya, lois nationales sud-africaines), des enjeux de bioprospection/biopiraterie, et des mécanismes de partage juste et équitable des avantages avec les communautés détentrices des savoirs.\",\n      \"synonyms\": [\"Protocole de Nagoya\", \"partage des avantages\", \"biopiraterie\", \"consentement préalable\"],\n      \"signals_to_look_for\": [\"Cas d'étude de S. tortuosum\", \"Accords de partage des avantages (ABS)\", \"Litiges ou controverses\", \"Implication des communautés Khoi-San\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" Nagoya Protocol benefit sharing\",\n        \"\\\"biopiracy\\\" \\\"Sceletium tortuosum\\\"\",\n        \"\\\"Traditional Knowledge\\\" \\\"Khoisan\\\" \\\"Sceletium\\\"\",\n        \"« ressources génétiques » « Sceletium » gouvernance\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_EPIST_CRIT\",\n      \"label\": \"Épistémologie et critique des savoirs en ethnopharmacologie\",\n      \"description\": \"Réflexion critique sur la construction des savoirs scientifiques (pharmacologie) par rapport aux savoirs traditionnels, et sur les biais potentiels dans l'interprétation et la validation des usages traditionnels.\",\n      \"synonyms\": [\"épistémologie\", \"savoirs traditionnels\", \"validation scientifique\", \"critique\"],\n      \"signals_to_look_for\": [\"Discussions sur la réductionnisme\", \"Débats sur la légitimité des savoirs\", \"Méthodologies de validation ethnopharmacologique\"],\n      \"suggested_queries\": [\n        \"ethnopharmacology epistemology \\\"traditional knowledge\\\"\",\n        \"\\\"Sceletium\\\" reductionism pharmacology critique\",\n        \"validation of traditional medicine \\\"Sceletium\\\"\",\n        \"« épistémologie » « ethnopharmacologie » critique\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_ECOL_IMPACT\",\n      \"label\": \"Impact écologique et durabilité de l'exploitation\",\n      \"description\": \"Évaluation des impacts environnementaux de la cueillette sauvage et de la culture à grande échelle sur les écosystèmes du Karoo succulent, et analyse des stratégies de conservation et de restauration.\",\n      \"synonyms\": [\"impact environnemental\", \"durabilité écologique\", \"conservation\", \"biodiversité\"],\n      \"signals_to_look_for\": [\"Études d'impact\", \"Statut de conservation (IUCN)\", \"Pratiques de régénération\", \"Pressions commerciales sur les populations sauvages\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium tortuosum\\\" conservation status\",\n        \"\\\"overharvesting\\\" \\\"Sceletium\\\" ecological impact\",\n        \"sustainable wild collection \\\"Sceletium\\\"\",\n        \"« impact écologique » cueillette « Sceletium »\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_POL_ECON\",\n      \"label\": \"Politiques économiques et circuits de commercialisation\",\n      \"description\": \"Analyse des chaînes de valeur, des acteurs (des cueilleurs aux entreprises), des régulations du marché (compléments alimentaires, médicaments à base de plantes) et des inégalités économiques dans l'exploitation de S. tortuosum.\",\n      \"synonyms\": [\"chaîne de valeur\", \"marché\", \"compléments alimentaires\", \"économie politique\"],\n      \"signals_to_look_for\": [\"Prix à différents stades\", \"Rôle des entreprises (HG&H, etc.)\", \"Classifications réglementaires (novel food, supplement)\", \"Répartition des revenus\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" market supplement trade\",\n        \"\\\"Zembrin\\\" commercial product\",\n        \"\\\"Sceletium tortuosum\\\" economic value chain\",\n        \"« complément alimentaire » « Sceletium » réglementation\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_SOCIO_CULT_IMPACT\",\n      \"label\": \"Impacts socioculturels et appropriation contemporaine\",\n      \"description\": \"Examen des perceptions actuelles des communautés sources, des phénomènes d'appropriation culturelle, et des usages détournés ou récréatifs de S. tortuosum en dehors de son contexte traditionnel.\",\n      \"synonyms\": [\"appropriation culturelle\", \"usages récréatifs\", \"perceptions communautaires\", \"changements sociaux\"],\n      \"signals_to_look_for\": [\"Enquêtes auprès des communautés\", \"Discussions sur les forums en ligne\", \"Usage comme \\\"nootropique\\\" ou \\\"legal high\\\"\", \"Revendications identitaires\"],\n      \"suggested_queries\": [\n        \"\\\"Sceletium\\\" recreational use \\\"legal high\\\"\",\n        \"\\\"Khoisan\\\" perception \\\"Sceletium\\\" commercialization\",\n        \"\\\"cultural appropriation\\\" \\\"kanna\\\"\",\n        \"« usage récréatif » « kanna » forum\"\n      ]\n    },\n    {\n      \"axis_id\": \"AXIS_META_ANALYSIS\",\n      \"label\": \"Méta-analyse et synthèse des données précliniques/cliniques\",\n      \"description\": \"Approche méthodologique pour une revue systématique et/ou méta-analyse quantitative des données de la littérature sur l'efficacité et la sécurité, visant à fournir une évaluation agrégée et critique.\",\n      \"synonyms\": [\"revue systématique\", \"méthodologie\", \"analyse agrégée\", \"niveau de preuve\"],\n      \"signals_to_look_for\": [\"Flowcharts PRISMA\", \"Analyses statistiques (forest plots)\", \"Évaluation du risque de biais\", \"Hétérogénéité des études\"],\n      \"suggested_queries\": [\n        \"\\\"systematic review\\\" \\\"Sceletium tortuosum\\\"\",\n        \"\\\"meta-analysis\\\" \\\"mesembrine\\\" anxiety\",\n        \"PRISMA guidelines \\\"Sceletium\\\"\",\n        \"« revue systématique » « Sceletium » méthodologie\"\n      ]\n    }\n  ],\n  \"axis_relations\": [\n    {\n      \"from_axis\": \"AXIS_ETHNO_HIST\",\n      \"to_axis\": \"AXIS_PHYTO_CHEM\",\n      \"bridge_type\": \"methodologique\",\n      \"non_obvious_angle\": \"La méthode de fermentation traditionnelle, documentée ethnographiquement, modifie délibérément le profil alcaloïdique (réduction des alcaloïdes potentiellement toxiques). Ce n'est pas une simple préparation mais une bio-transformation intentionnelle qui préfigure la standardisation pharmaceutique.\",\n      \"why_it_matters\": \"Établit un lien causal entre le savoir-faire traditionnel (process) et l'optimisation du profil chimique/toxique, renforçant la légitimité des savoirs autochtones comme technologie pré-scientifique.\"\n    },\n    {\n      \"from_axis\": \"AXIS_PHARM_MECH\",\n      \"to_axis\": \"AXIS_CLINICAL\",\n      \"bridge_type\": \"epistemique\",\n      \"non_obvious_angle\": \"Le décalage entre la spécificité mécanistique supposée (inhibition SERT/PDE4) et les effets cliniques observés (largement subjectifs et multi-domaines) questionne la validité des modèles réductionnistes pour prédire l'efficacité d'un extrait complexe dans un contexte humain holistique.\",\n      \"why_it_matters\": \"Souligne les limites de la pharmacologie moléculaire pour valider les médecines traditionnelles et ouvre un débat sur les critères d'efficacité pertinents en ethnopharmacologie.\"\n    },\n    {\n      \"from_axis\": \"AXIS_SOURCING_QUAL\",\n      \"to_axis\": \"AXIS_GOV_ETHICS\",\n      \"bridge_type\": \"gouvernance\",\n      \"non_obvious_angle\": \"La standardisation industrielle (ex: extrait Zembrin®) nécessite un approvisionnement constant et homogène, ce qui peut marginaliser les systèmes de cueillette sauvage à petite échelle des communautés et centraliser la valeur économique, créant une tension avec les principes de partage équitable des avantages.\",\n      \"why_it_matters\": \"Montre comment les impératifs techniques du contrôle qualité pharmaceutique peuvent structurer les chaînes d'approvisionnement d'une manière qui contredit les objectifs éthiques d'inclusion et d'équité.\"\n    },\n    {\n      \"from_axis\": \"AXIS_PRECLIN\",\n      \"to_axis\": \"AXIS_ECOL_IMPACT\",\n      \"bridge_type\": \"causal\",\n      \"non_obvious_angle\": \"Les doses efficaces déterminées en préclinique (mg/kg) permettent d'estimer la biomasse totale de S. tortuosum nécessaire pour un marché thérapeutique à grande échelle, fournissant une modélisation quantitative de la pression future sur les ressources sauvages ou agricoles.\",\n      \"why_it_matters\": \"Relie directement la recherche pharmacologique fondamentale à son implication concrète en termes de durabilité écologique, évitant un cloisonnement entre science de laboratoire et sciences environnementales.\"\n    },\n    {\n      \"from_axis\": \"AXIS_EPIST_CRIT\",\n      \"to_axis\": \"AXIS_POL_ECON\",\n      \"bridge_type\": \"gouvernance\",\n      \"non_obvious_angle\": \"La manière dont la science construit la 'valeur thérapeutique' (via essais cliniques) devient un capital symbolique qui est ensuite monétisé sur le marché. L'analyse critique des preuves scientifiques révèle ainsi les fondements épistémiques de la valeur économique attribuée à la plante.\",\n      \"why_it_matters\": \"Démontre que l'",
+  "seed_axes": [
+    {
+      "axis_id": "AX1",
+      "label": "Usages ethnobotaniques Khoi-San",
+      "description": "Usages ethnobotaniques Khoi-San",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Usages ethnobotaniques Khoi-San",
+        "kanna Usages ethnobotaniques Khoi-San",
+        "Sceletium review Usages ethnobotaniques Khoi-San"
+      ]
+    },
+    {
+      "axis_id": "AX2",
+      "label": "Botanique, taxonomie et ecologie",
+      "description": "Botanique, taxonomie et ecologie",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Botanique, taxonomie et ecologie",
+        "kanna Botanique, taxonomie et ecologie",
+        "Sceletium review Botanique, taxonomie et ecologie"
+      ]
+    },
+    {
+      "axis_id": "AX3",
+      "label": "Phytochimie des alcaloides",
+      "description": "Phytochimie des alcaloides",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Phytochimie des alcaloides",
+        "kanna Phytochimie des alcaloides",
+        "Sceletium review Phytochimie des alcaloides"
+      ]
+    },
+    {
+      "axis_id": "AX4",
+      "label": "Pharmacologie mecanistique (SERT/PDE4)",
+      "description": "Pharmacologie mecanistique (SERT/PDE4)",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Pharmacologie mecanistique (SERT/PDE4)",
+        "kanna Pharmacologie mecanistique (SERT/PDE4)",
+        "Sceletium review Pharmacologie mecanistique (SERT/PDE4)"
+      ]
+    },
+    {
+      "axis_id": "AX5",
+      "label": "Preuves precliniques et cliniques",
+      "description": "Preuves precliniques et cliniques",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Preuves precliniques et cliniques",
+        "kanna Preuves precliniques et cliniques",
+        "Sceletium review Preuves precliniques et cliniques"
+      ]
+    },
+    {
+      "axis_id": "AX6",
+      "label": "Standardisation, qualite et variabilite",
+      "description": "Standardisation, qualite et variabilite",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Standardisation, qualite et variabilite",
+        "kanna Standardisation, qualite et variabilite",
+        "Sceletium review Standardisation, qualite et variabilite"
+      ]
+    },
+    {
+      "axis_id": "AX7",
+      "label": "Gouvernance juridique et ethique (Nagoya)",
+      "description": "Gouvernance juridique et ethique (Nagoya)",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Gouvernance juridique et ethique (Nagoya)",
+        "kanna Gouvernance juridique et ethique (Nagoya)",
+        "Sceletium review Gouvernance juridique et ethique (Nagoya)"
+      ]
+    },
+    {
+      "axis_id": "AX8",
+      "label": "Synthese critique et agenda de recherche",
+      "description": "Synthese critique et agenda de recherche",
+      "synonyms": [],
+      "signals_to_look_for": [],
+      "suggested_queries": [
+        "Sceletium tortuosum Synthese critique et agenda de recherche",
+        "kanna Synthese critique et agenda de recherche",
+        "Sceletium review Synthese critique et agenda de recherche"
+      ]
+    }
+  ],
+  "axes_count": 8,
+  "loop_idx": 8,
+  "chapter_idx": 8,
+  "subsection_idx": 0,
+  "chapters_list": [
+    {
+      "chapter_id": "chap_1",
+      "title": "Cadre historique et ethnobotanique de Sceletium",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Cadre historique et ethnobotanique de Sceletium",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_2",
+      "title": "Botanique, taxonomie et ecologie",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Botanique, taxonomie et ecologie",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_3",
+      "title": "Phytochimie et profils alcaloidiques",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Phytochimie et profils alcaloidiques",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_4",
+      "title": "Pharmacologie mecanistique (SERT/PDE4)",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Pharmacologie mecanistique (SERT/PDE4)",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_5",
+      "title": "Preuves precliniques et cliniques",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Preuves precliniques et cliniques",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_6",
+      "title": "Standardisation, qualite et reproductibilite",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Standardisation, qualite et reproductibilite",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_7",
+      "title": "Enjeux juridiques, ethiques et partage des avantages",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Enjeux juridiques, ethiques et partage des avantages",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    },
+    {
+      "chapter_id": "chap_8",
+      "title": "Synthese critique et perspectives",
+      "chapter_type": "analysis",
+      "role_in_argument": "Construire une progression argumentative coherente",
+      "goal": "Synthese critique et perspectives",
+      "key_questions": [],
+      "anchor_terms": [
+        "Sceletium tortuosum"
+      ],
+      "depends_on": [],
+      "narrative_transition_to_next": ""
+    }
+  ],
+  "chapters_count": 8,
+  "subsections_list": [],
+  "subsections_count": 0,
+  "kb_map": {
+    "themes": [
+      {
+        "name": "Documentation lacunaire des usages médicinaux Khoikhoi",
+        "rationale": "L'ethnobotanique des Khoikhoi est mal documentée, avec une focalisation historique sur les plantes alimentaires, utilitaires ou les poisons de chasse des San, laissant les usages médicinaux peu connus.",
+        "signals": [
+          "E01 mentionne que l'ethnobotanique des Khoikhoi est 'poorly recorded' et que les plantes médicinales sont restées 'poorly known'."
+        ]
+      },
+      {
+        "name": "Usage traditionnel de Sceletium tortuosum (Kanna) par les Khoi-San",
+        "rationale": "Sceletium tortuosum est utilisé depuis longtemps par les peuples San et Khoikhoi comme masticatoire, médicament et pour des effets psychoactifs, avec des préparations traditionnelles spécifiques comme la fermentation.",
+        "signals": [
+          "E04 décrit l'usage par les KhoiSan des parties aériennes séchées ou fermentées ('Kanna') pour des effets psychoactifs.",
+          "E15 indique un usage probable par les San et Khoi depuis des millénaires comme masticatoire, contre la fatigue, comme médecine et à des fins sociales/spirituelles.",
+          "E17, E18, E19 confirment l'usage traditionnel comme masticatoire et sédatif par les Nama, San et Khoikhoi."
+        ]
+      },
+      {
+        "name": "Recherche ethnobotanique contemporaine et accords de partage des avantages",
+        "rationale": "Des recherches ethnobotaniques récentes ont documenté les usages locaux de Sceletium, menant à la reconnaissance des détenteurs de savoirs autochtones et à des accords de partage des bénéfices.",
+        "signals": [
+          "E02, E03, E09 décrivent des travaux de terrain ethnobotaniques dans les années 1990 en Namaqualand pour documenter les usages de Sceletium.",
+          "E07 mentionne un accord de partage des avantages reconnaissant les San comme détenteurs primaires des savoirs sur Sceletium et partageant les redevances avec des communautés locales."
+        ]
+      },
+      {
+        "name": "Effets physiologiques et potentiel thérapeutique observés",
+        "rationale": "L'usage traditionnel à long terme de Sceletium a conduit à des observations sur ses effets, comme des propriétés neuro-protectrices potentielles, et à un intérêt scientifique pour ses applications modernes.",
+        "signals": [
+          "E02 rapporte l'observation d'une bonne santé et d'une lucidité chez des utilisateurs âgés de Sceletium, suggérant des propriétés neuro-protectrices.",
+          "E18 note l'intérêt croissant pour les applications potentielles de Sceletium dans le bien-être, le stress, l'anxiété et la dépression."
+        ]
+      },
+      {
+        "name": "Ethnobotanique et savoir traditionnel",
+        "rationale": "Le contexte décrit les pratiques de récolte traditionnelles, l'utilisation historique et la transmission des connaissances sur les plantes médicinales comme Sceletium.",
+        "signals": [
+          "Harvested by local people during the dry-season",
+          "plants are often found growing under woody shrubs",
+          "died-back yellowing plants are regarded as having more 'power'",
+          "ethnobotanical research has been published",
+          "ethnopharmacology"
+        ]
+      },
+      {
+        "name": "Taxonomie et systématique végétale",
+        "rationale": "Le contexte présente des arbres phylogénétiques, des discussions sur la classification, et des références à la synonymie et à la détermination botanique.",
+        "signals": [
+          "Maximum-clade credibility tree of 143 taxa in Aizoaceae",
+          "Phylogenetic tree of Aizoaceae and outgroups",
+          "Consensus tree from Bayesian analysis",
+          "Syn. Mesembryanthem crassicaule",
+          "botanically determined material for analyses",
+          "taxonomy"
+        ]
+      },
+      {
+        "name": "Biogéographie et distribution écologique",
+        "rationale": "Le contexte inclut des cartes de distribution géographique et des analyses des origines et de la dispersion des espèces.",
+        "signals": [
+          "Geographic distribution of wild collections of eight species of Sceletium in South Africa",
+          "Map of South Africa showing the geographic distribution",
+          "Out of southern Africa: Origin, biogeography and age",
+          "Distributions for members of the Aizooideae are indicated"
+        ]
+      },
+      {
+        "name": "Chimiotaxonomie et diversité chimique",
+        "rationale": "Le contexte discute de la variation des alcaloïdes entre les espèces et les chémotypes, liant la chimie à la taxonomie.",
+        "signals": [
+          "The chemotypic variation of Sceletium tortuosum alkaloids",
+          "Mesembrine alkaloids: Review of their occurrence",
+          "chemical profiling and quality control",
+          "Chemodiversity, chemotaxonomy and chemoecology"
+        ]
+      },
+      {
+        "name": "Diversité et structure des alcaloïdes du Sceletium",
+        "rationale": "Le contexte montre de nombreuses listes et structures chimiques d'alcaloïdes isolés du genre Sceletium, notamment les types mésembrine, joubertamine et tortuosamine.",
+        "signals": [
+          "Listes exhaustives d'alcaloïdes (E01, E07)",
+          "Structures chimiques illustrées (E03, E04)",
+          "Classification en types (mésembrine-type) (E03)"
+        ]
+      },
+      {
+        "name": "Variation chimiotypique et influence géographique",
+        "rationale": "Plusieurs sources discutent de la variabilité des profils et des concentrations d'alcaloïdes en fonction de la localisation géographique et du chémotype.",
+        "signals": [
+          "Comparaison de concentrations entre régions (Northern Cape vs Western Cape) (E05)",
+          "Identification de marqueurs chimiques pour différents chémotypes (E12)",
+          "Tableaux de variation des rendements et proportions d'alcaloïdes (E18)",
+          "Discussion des facteurs influençant le profil (E19)"
+        ]
+      },
+      {
+        "name": "Histoire et revue de la recherche phytochimique",
+        "rationale": "Le contexte retrace l'historique des études phytochimiques sur le Sceletium, des premières découvertes aux revues récentes.",
+        "signals": [
+          "Mentions des premières études (Meiring 1896, Zwicky 1914) (E08, E09)",
+          "Revues complètes sur les alcaloïdes (E14)",
+          "Publications bibliographiques clés listées (E06, E17)"
+        ]
+      },
+      {
+        "name": "Méthodes analytiques pour l'étude des alcaloïdes",
+        "rationale": "Le contexte fait référence à l'utilisation de techniques analytiques spécifiques pour l'identification, la séparation et la quantification des alcaloïdes.",
+        "signals": [
+          "Utilisation de la RMN 1H et de l'UPLC-MS (E05, E12)",
+          "Méthode de quantification en plasma (UHPLC-QToF-MS) (E15)",
+          "Chromatographie à contre-courant (HSCCC) (E17)"
+        ]
+      },
+      {
+        "name": "Mécanismes d'action antidépresseur et anxiolytique via SERT et PDE4",
+        "rationale": "Le contexte décrit l'extrait de Sceletium tortuosum (Zembrin®) et la mesembrine comme ciblant des voies liées à la sérotonine et à l'inflammation, avec des effets sur l'humeur et la cognition.",
+        "signals": [
+          "L'extrait est un inhibiteur sélectif de la recapture de la sérotonine (SSRI) et un agent libérateur de monoamines (MRA) [E17].",
+          "L'extrait et la mesembrine sont des inhibiteurs de la PDE4 [E15].",
+          "Le mécanisme proposé implique l'atténuation de la réactivité de l'amygdale et le couplage amygdale-hypothalamus [E08].",
+          "Les actions antidépressives et anxiolytiques sont liées à la modulation de l'axe HPA, de l'inflammation et du métabolisme du tryptophane [E06, E28]."
+        ]
+      },
+      {
+        "name": "Potentiel thérapeutique dans les troubles neurodégénératifs et cognitifs",
+        "rationale": "Plusieurs études explorent l'effet de Sceletium tortuosum sur la cognition et son potentiel dans des conditions comme la maladie d'Alzheimer.",
+        "signals": [
+          "L'extrait Zembrin a amélioré la flexibilité cognitive et les fonctions exécutives dans un essai clinique ciblant la PDE4 [E20, E38].",
+          "Des études précliniques montrent des effets neuroprotecteurs et une amélioration de la mémoire chez des modèles animaux [E10, E15].",
+          "Une approche de pharmacologie des réseaux prédit des interactions avec des cibles comme l'AChE et le MAO-B, pertinentes pour les maladies neurodégénératives [E05, E27]."
+        ]
+      },
+      {
+        "name": "Sécurité et tolérance des extraits de Sceletium",
+        "rationale": "Des études précliniques et cliniques rapportent la sécurité et la bonne tolérance de l'extrait Zembrin®.",
+        "signals": [
+          "Extrait Sceletium tortuosum (Zembrin®) s'est avéré sûr et bien toléré dans des études précliniques et cliniques [E01]."
+        ]
+      },
+      {
+        "name": "Effets anxiolytiques et antidépresseurs",
+        "rationale": "Des preuves cliniques et précliniques suggèrent des propriétés anxiolytiques et antidépressives.",
+        "signals": [
+          "Atténuation de la réactivité de l'amygdale aux visages craintifs après une dose unique de 25 mg de Zembrin® chez des adultes jeunes en bonne santé [E01].",
+          "Amélioration de l'humeur, diminution de l'anxiété générale et amélioration de l'insomnie dans des rapports de cas cliniques (50 mg/jour oral) [E04].",
+          "Réduction des taux de tension en circuit ouvert (DVOC) pendant la phase d'anxiété dans un modèle de poulet anxieux-dépressif (75 et 100 mg/kg) [E08]."
+        ]
+      },
+      {
+        "name": "Amélioration cognitive",
+        "rationale": "Des études cliniques rapportent des effets bénéfiques sur la cognition.",
+        "signals": [
+          "Amélioration significative de la flexibilité cognitive et de la fonction exécutive, ainsi que des changements positifs dans l'humeur et le sommeil avec Zembrin® 25 mg/jour pendant 3 semaines [E06]."
+        ]
+      },
+      {
+        "name": "Analytical Chemistry and Quality Control",
+        "rationale": "Evidence shows the use of HPLC, UPLC-PDA, ESI-MS, and MS-MS for detecting and quantifying Sceletium alkaloids, which is fundamental for standardisation and quality assessment [E01][E04][E35].",
+        "signals": [
+          "HPLC chromatograms of standard alkaloids [E01][E25]",
+          "Table of analytical techniques, extraction methods, and detectors used for different Sceletium species [E04][E35]",
+          "Reference to a novel hyperspectral imaging approach for discriminating between S. tortuosum and S. crassicaule [E03]"
+        ]
+      },
+      {
+        "name": "Geographic and Species Variability",
+        "rationale": "The geographic distribution of wild collections and the analysis of multiple Sceletium species indicate natural sources of variability that impact standardisation [E02][E04][E26].",
+        "signals": [
+          "Map showing geographic distribution of wild collections for eight Sceletium species in South Africa [E02][E26]",
+          "Table listing analytical techniques applied to different Sceletium species (e.g., S. crassicaule, S. expansum) [E04][E35]"
+        ]
+      },
+      {
+        "name": "Commercial Product Variability and Safety Concerns",
+        "rationale": "Evidence points to the existence of commercial products (capsules, tinctures) and raises concerns about unregulated, concentrated extracts of unknown origin and composition, directly impacting quality and safety [E07][E10][E17][E27][E30].",
+        "signals": [
+          "Images of commercial Kanna Sceletium capsules and Phyto Force tincture [E07][E10][E27][E30]",
+          "Text expressing concern about online sales of concentrated extracts with uncertain botanical origin, unknown alkaloid content/composition, and stability [E17]"
+        ]
+      },
+      {
+        "name": "Biopiracy and Benefit-Sharing Governance",
+        "rationale": "The context directly addresses charges of biopiracy, the negotiation of benefit-sharing agreements (BSAs), and the governance structures surrounding the commercial use of traditional knowledge (TK) related to plants like Sceletium tortuosum and Hoodia gordonii.",
+        "signals": [
+          "Biopiracy charges linked to patent applications without consent (E14).",
+          "Existence of Benefit-Sharing Agreements (BSAs) between commercial entities and indigenous representative bodies (E12, E14).",
+          "Specific governance models and financial benefit structures (e.g., 5% of net proceeds, annual payments) (E12).",
+          "Flowcharts detailing benefit-sharing and value-adding processes in partnerships (E20, E32)."
+        ]
+      },
+      {
+        "name": "Legal and Institutional Frameworks for Indigenous Knowledge",
+        "rationale": "The context mentions specific national legislation and institutional bodies established to govern indigenous knowledge systems, bioprospecting, and biotrade.",
+        "signals": [
+          "Mention of a national Act establishing the National Indigenous Knowledge Systems Office (NIKSO) (E11).",
+          "Reference to a repository of indigenous knowledge and the involvement of multiple government departments (DSI, DEFF, DTIC) in adjudicating bioprospecting matters (E11).",
+          "Note on pending regulations to enact the legislation (E11)."
+        ]
+      },
+      {
+        "name": "Representation and Equity in Negotiations",
+        "rationale": "The context highlights issues of community representation, support, and involvement (or lack thereof) in the processes governing the commercial use of their traditional knowledge.",
+        "signals": [
+          "Specific mention that Nama communities were not involved in the negotiation process for Sceletium tortuosum, despite a legal representative supporting the SASC (E12).",
+          "The role of NGOs (e.g., Biowatch) in alerting communities to biopiracy charges (E14)."
+        ]
+      },
+      {
+        "name": "Bibliometric Analysis of Research Evolution",
+        "rationale": "The context describes a bibliometric analysis used to determine trends, track patterns, and visualize how Sceletium research has evolved over time (1961-2023).",
+        "signals": [
+          "Tracking patterns, trends, relationships and the development of a discipline over time",
+          "Analysis of 296 articles to determine thematic research areas and citation impact"
+        ]
+      },
+      {
+        "name": "Critical Synthesis of Clinical Evidence",
+        "rationale": "The context includes a table summarizing clinical studies, their designs, findings, and conclusions, indicating a synthesis of clinical evidence.",
+        "signals": [
+          "Table summarizing clinical studies, doses, main findings, and conclusions",
+          "Reference to a clinical trial with unsolicited positive comments on mood and sleep"
+        ]
+      },
+      {
+        "name": "Agenda for Future Research",
+        "rationale": "The context explicitly states a need for future clinical studies and highlights concerns that warrant further investigation.",
+        "signals": [
+          "Future clinical studies should be designed to investigate activity on stress and mood",
+          "Recent development of serious concern regarding online sales of unverified extracts"
+        ]
+      }
+    ],
+    "concepts": [
+      {
+        "name": "Kanna / Kougoed / Channa",
+        "definition_hint": "Noms locaux pour les parties aériennes séchées ou fermentées de Sceletium tortuosum, utilisées traditionnellement comme masticatoire psychoactif.",
+        "notes": "E04, E17, E19 fournissent les différents noms (Kanna, aka, channa, kougoed, Kaauwgoed) et leur origine (Nama, /Xam San, néerlandais)."
+      },
+      {
+        "name": "Fermentation traditionnelle",
+        "definition_hint": "Méthode de préparation traditionnelle du kougoed impliquant le broyage de la plante fraîche et son stockage pour fermentation.",
+        "notes": "E04 décrit la méthode : broyage entre des pierres et stockage dans des sacs en peau/canvas (maintenant plastique) pendant plusieurs jours."
+      },
+      {
+        "name": "Terminologie Khoi-San",
+        "definition_hint": "Le terme 'Khoisan' est une construction européenne ; 'Khoekhoe' et 'San' sont des termes utilisés pour désigner les groupes pastoraux et chasseurs-cueilleurs.",
+        "notes": "E13 explique l'origine du terme 'Khoisan' (composé de Khoe et San) et l'usage historique de 'Hottentot' pour les Khoekhoe."
+      },
+      {
+        "name": "Sceletium tortuosum (Kanna)",
+        "definition_hint": "Une plante médicinale sud-africaine de la famille des Aizoaceae, historiquement utilisée pour ses propriétés psychoactives et son potentiel d'amélioration de l'humeur.",
+        "notes": "Sujet central de nombreuses études. Récoltée traditionnellement en saison sèche. Contient des alcaloïdes comme la mesembrine."
+      },
+      {
+        "name": "Alcaloïdes de type mesembrine",
+        "definition_hint": "Groupe d'alcaloïdes psychoactifs trouvés dans les espèces du genre Sceletium, responsables des effets sur l'humeur.",
+        "notes": "Incluent la mesembrine, la mesembrenone et le mesembrenol. Présence confirmée ou possible variable selon les espèces de Sceletium."
+      },
+      {
+        "name": "Aizoaceae (plantes à glace)",
+        "definition_hint": "Une grande famille de plantes à fleurs, principalement succulentes, originaire des régions arides du sud de l'Afrique, comprenant le genre Sceletium.",
+        "notes": "Famille hyperdiverse. Comprend les sous-familles Aizooideae, Mesembryanthemoideae et Ruschioideae. Fruits souvent hygrochastiques (s'ouvrant à l'humidité)."
+      },
+      {
+        "name": "Chémotype",
+        "definition_hint": "Variante chimique au sein d'une espèce végétale, caractérisée par une composition différente en métabolites secondaires.",
+        "notes": "Évoqué dans le contexte de la variation des alcaloïdes chez Sceletium tortuosum et des formulations commerciales."
+      },
+      {
+        "name": "Alcaloïdes de type mésembrine",
+        "definition_hint": "Groupe d'alcaloïdes considérés comme les constituants actifs primaires de Sceletium tortuosum, partageant un squelette structural commun (ex: mésembrine, mésembrénone, mésembranol).",
+        "notes": "Souvent illustrés par leurs structures chimiques (E03, E04)."
+      },
+      {
+        "name": "Joubertiamine / Joubertamine",
+        "definition_hint": "Alcaloïde isolé de Sceletium, appartenant à un groupe structural distinct avec des dérivés comme la déhydrojoubertamine et la dihydrojoubertamine.",
+        "notes": "Listé parmi les nombreux alcaloïdes (E01, E07) et présenté comme un marqueur de réarrangements sigmatropiques dans une analyse bibliométrique (E26)."
+      },
+      {
+        "name": "Kanna / Kougoed",
+        "definition_hint": "Nom traditionnel pour le matériel séché ou fermenté de Sceletium tortuosum, utilisé pour ses propriétés psychoactives.",
+        "notes": "Mentionné comme le produit traditionnel contenant les alcaloïdes (E11). Des préoccupations existent concernant la qualité des extraits vendus sous ce nom (E13)."
+      },
+      {
+        "name": "Inhibiteur sélectif de la recapture de la sérotonine (SSRI) / Agent libérateur de monoamines (MRA)",
+        "definition_hint": "Mécanisme pharmacologique dual de l'extrait de Sceletium tortuosum, modulant les niveaux de sérotonine.",
+        "notes": "Contrairement à la cocaïne, le rôle de Sceletium tortuosum ne semble pas causer de dépendance ou d'hallucinations [E17]."
+      },
+      {
+        "name": "Inhibiteur de la phosphodiestérase 4 (PDE4)",
+        "definition_hint": "Cible enzymatique de l'extrait de Sceletium tortuosum et de la mesembrine, impliquée dans la signalisation de l'AMPc.",
+        "notes": "L'IC50 de l'extrait pour l'inhibition de la PDE4 est de 8.5 µg/mL ; celui de la mesembrine est <1 µM [E15]."
+      },
+      {
+        "name": "Alcaloïdes de la mesembrine",
+        "definition_hint": "Principaux constituants actifs de Sceletium tortuosum, responsables de ses effets pharmacologiques.",
+        "notes": "Incluent la (-)-mesembrine, la mesembranol, la mesembrenol, Δ7-mesembrenone, la joubertiamine, entre autres [E12, E29]."
+      },
+      {
+        "name": "Électropharmacogramme",
+        "definition_hint": "Signature spectrale de l'activité cérébrale utilisée pour comparer les effets de substances.",
+        "notes": "Utilisé pour comparer les profils de Zembrin® à différentes doses (2.5, 5.0, 10.0 mg/kg) avec d'autres substances de référence [E05, E26]."
+      },
+      {
+        "name": "Modèle préclinique poulet anxieux-dépressif",
+        "definition_hint": "Modèle animal utilisé pour le criblage préclinique de l'efficacité des médicaments.",
+        "notes": "Utilisé pour étudier les propriétés de M. tortuosum, présentant des caractéristiques communes avec les troubles liés au stress en clinique [E08]."
+      },
+      {
+        "name": "Phytoconstituants de Sceletium (mesembrénone, mesembrine, mesembranol)",
+        "definition_hint": "Alcaloïdes actifs identifiés dans Sceletium tortuosum.",
+        "notes": "Identifiés comme candidats prometteurs pour des études in vitro et précliniques en tant qu'inhibiteurs de la PDE4 [E03]."
+      },
+      {
+        "name": "Mesembrine-type Alkaloids",
+        "definition_hint": "Key bioactive chemical constituents of Sceletium species, including mesembrine, mesembranol, mesembrenone, mesembrenol, and others, which are targets for standardisation [E09][E18][E29].",
+        "notes": "Chemical structures are illustrated [E09][E18][E29]. A list of various alkaloids including joubertamine and sceletium alkaloid A4 is provided [E11][E31]."
+      },
+      {
+        "name": "Zembrin®",
+        "definition_hint": "A trademarked, standardised extract of Sceletium tortuosum used in clinical research [E06][E12][E14][E15][E19][E20][E32][E36].",
+        "notes": "Referenced in a clinical trial reporting adverse events [E06][E36] and positive subjective effects [E12], and in a study on anxiety [E14][E20][E32]. Described as a standardised extract [E15]."
+      },
+      {
+        "name": "Biopiracy",
+        "definition_hint": "The use of traditional knowledge (TK) in patent applications or commercial ventures without the prior informed consent of the indigenous communities who hold that knowledge.",
+        "notes": "Explicitly mentioned in the context with charges leveled against specific cases like Hoodia gordonii and rooibos (E14)."
+      },
+      {
+        "name": "Benefit-Sharing Agreement (BSA)",
+        "definition_hint": "A formal agreement that outlines how benefits (monetary and non-monetary) derived from the commercial use of genetic resources and associated traditional knowledge will be shared with the providing communities.",
+        "notes": "Referenced in the governance of Sceletium tortuosum and Hoodia gordonii, detailing specific financial terms and structures like trusts (E12, E14, E20)."
+      },
+      {
+        "name": "Traditional Knowledge (TK)",
+        "definition_hint": "Knowledge, innovations, and practices of indigenous and local communities, often related to the use of biological resources.",
+        "notes": "Central to the biopiracy charges and the rationale for establishing benefit-sharing mechanisms (E11, E14)."
+      },
+      {
+        "name": "Bibliometric Data Analysis",
+        "definition_hint": "A method to determine trends within previous investigations and track the evolution of a research field over time.",
+        "notes": "Used on Web of Science data (1961-2023) for Sceletium research. [E01]"
+      },
+      {
+        "name": "Thematic Research Areas",
+        "definition_hint": "Key subject categories within a field of research, identified through analysis of publication data.",
+        "notes": "Examples include SATM (Mental Health), Anxiolytic agent, Phytochemistry, Antitumor. Average citation values are used to gauge impact. [E18]"
+      },
+      {
+        "name": "Network Pharmacology",
+        "definition_hint": "An approach that explores complex relationships between plant constituents, biological targets, and diseases.",
+        "notes": "Used to explore the therapeutic potential of Sceletium tortuosum in neurodegenerative disorders via constituent-target-disease networks. [E05]"
+      },
+      {
+        "name": "Enrichment Analysis",
+        "definition_hint": "A bioinformatics method to identify biologically relevant pathways or processes over-represented in a set of genes or compounds.",
+        "notes": "Applied to Sceletium constituents' targets, revealing associations with KEGG pathways (e.g., Cocaine addiction) and biological processes (e.g., dopamine regulation). [E09, E19]"
+      }
+    ],
+    "methods": [
+      {
+        "name": "Entretiens ethnobotaniques de terrain",
+        "how_used": "Pour documenter les usages locaux des plantes auprès des communautés et des anciens.",
+        "notes": "E02, E09 décrivent des entretiens avec des anciens dans des hameaux de Namaqualand pour documenter l'usage de Sceletium."
+      },
+      {
+        "name": "Recherche documentaire historique",
+        "how_used": "Pour compiler et synthétiser les informations ethnobotaniques disponibles à partir de publications antérieures.",
+        "notes": "E01, E14, E16 montrent des revues qui compilent les usages médicinaux à partir de références historiques et contemporaines."
+      },
+      {
+        "name": "Analyse bibliométrique",
+        "how_used": "Pour visualiser les collaborations internationales, les tendances de recherche et l'impact des domaines thématiques dans les études sur le Sceletium.",
+        "notes": "Utilise Web of Science et des outils comme VOSviewer pour créer des cartes de réseau et analyser les citations."
+      },
+      {
+        "name": "Phylogénétique moléculaire",
+        "how_used": "Pour reconstruire les relations évolutives au sein de la famille des Aizoaceae en utilisant des marqueurs chloroplastiques (trnL-F, psbA-trnH).",
+        "notes": "Produit des arbres de crédibilité maximale et des consensus bayésiens avec des valeurs de probabilité postérieure."
+      },
+      {
+        "name": "Cartographie de la distribution géographique",
+        "how_used": "Pour visualiser la répartition spatiale des collections d'herbier d'espèces sauvages de Sceletium en Afrique du Sud.",
+        "notes": "S'appuie sur des bases de données comme SANBI-BODATSA."
+      },
+      {
+        "name": "Techniques analytiques chimiques (UPLC, HPTLC, MIR)",
+        "how_used": "Pour le profilage chimique, le contrôle qualité et la détection d'alcaloïdes dans les espèces de Sceletium.",
+        "notes": "Inclut l'extraction liquide, la chromatographie et la spectrométrie de masse. Décrites dans un tableau récapitulatif."
+      },
+      {
+        "name": "Spectroscopie par Résonance Magnétique Nucléaire du Proton (RMN 1H)",
+        "how_used": "Utilisée comme outil métabolomique pour explorer la variation chimiotypique et quantifier relativement les alcaloïdes (par qNMR).",
+        "notes": "Employée pour comparer les teneurs en alcaloïdes entre des échantillons de différentes provinces (E05, E28)."
+      },
+      {
+        "name": "Chromatographie Liquide Ultra Performante couplée à la Spectrométrie de Masse (UPLC-MS / UHPLC-QToF-MS)",
+        "how_used": "Utilisée pour l'analyse métabolomique, l'identification de marqueurs chimiotypiques et la quantification d'alcaloïdes spécifiques dans des matrices biologiques.",
+        "notes": "Génère des chromatogrammes totaux des ions pour distinguer les chémotypes (E12). Méthode validée pour le dosage de la mésembrine et de la mésembrénone dans le plasma de souris (E15)."
+      },
+      {
+        "name": "Chromatographie à Contre-Courant à Haute Vitesse (HSCCC)",
+        "how_used": "Technique de séparation utilisée pour l'isolement des alcaloïdes du Sceletium.",
+        "notes": "Mentionnée dans une référence bibliographique (E17)."
+      },
+      {
+        "name": "Analyse bibliométrique / cartographie VOSviewer",
+        "how_used": "Utilisée pour visualiser les tendances de la recherche, les collaborations internationales et la co-occurrence des mots-clés dans le domaine du Sceletium.",
+        "notes": "Montre l'importance relative de la 'Phytochemistry' comme domaine de recherche et les collaborations entre pays (E02, E16, E26)."
+      },
+      {
+        "name": "Pharmaco-EEG / Électropharmacogramme",
+        "how_used": "Utilisé pour évaluer les effets de Zembrin® sur l'activité électrique cérébrale (puissance spectrale) dans différentes régions du cerveau de rats conscients.",
+        "notes": "Permet une analyse discriminante pour comparer les profils d'activité avec d'autres substances [E14, E19, E30, E32]."
+      },
+      {
+        "name": "Pharmaco-IRMf (pharmaco-fMRI)",
+        "how_used": "Utilisée pour étudier les effets aigus de Zembrin® sur la réactivité de l'amygdale et sa connectivité neuro-circuitaire en réponse à des stimuli émotionnels chez l'humain.",
+        "notes": "Une dose unique de 25 mg a atténué la réactivité de l'amygdale aux visages effrayants [E08]."
+      },
+      {
+        "name": "Approche de pharmacologie des réseaux (network pharmacology)",
+        "how_used": "Utilisée pour prédire les cibles thérapeutiques potentielles des constituants de Sceletium tortuosum pour les troubles neurodégénératifs via des méthodes de docking moléculaire.",
+        "notes": "A identifié des cibles comme l'AChE, le MAO-B et le récepteur NMDA [E05, E27]."
+      },
+      {
+        "name": "Essai clinique randomisé, en double aveugle, contre placebo",
+        "how_used": "Méthode standard pour évaluer l'efficacité et la tolérance de l'extrait Zembrin® chez des adultes en bonne santé ou des patients.",
+        "notes": "A montré une amélioration des fonctions cognitives et une bonne tolérance [E09, E20, E38]."
+      },
+      {
+        "name": "Pharmaco-IRMf (Imagerie par Résonance Magnétique fonctionnelle pharmacologique)",
+        "how_used": "Étudier les effets aigus d'un extrait de Sceletium sur l'activité liée à l'anxiété dans le circuit de l'amygdale.",
+        "notes": "Utilisée dans une étude sur 16 jeunes adultes en bonne santé avec une dose unique de 25 mg de Zembrin® [E01]."
+      },
+      {
+        "name": "Analyse discriminante des électropharmacogrammes",
+        "how_used": "Comparer les signatures spectrales d'extraits de Sceletium à différentes doses avec d'autres substances.",
+        "notes": "Utilisée pour positionner Zembrin® dans un espace 3D par rapport à des médicaments de référence [E05, E20, E26, E28]."
+      },
+      {
+        "name": "Étude clinique en double aveugle, contrôlée par placebo, à croisement",
+        "how_used": "Évaluer les effets d'un extrait de Sceletium (Zembrin®) sur la cognition et l'humeur chez des sujets sains.",
+        "notes": "Conception utilisée par Chiu et al. (2014) avec Zembrin® 25 mg/jour pendant 3 semaines [E06]."
+      },
+      {
+        "name": "Modélisation moléculaire (amarrage in silico)",
+        "how_used": "Prédire le potentiel des phytoconstituants de Sceletium en tant qu'inhibiteurs de la PDE4.",
+        "notes": "Utilisation d'outils bioinformatiques (Autodock vina, PyRx) pour cribler des composés avant des études précliniques [E03, E13]."
+      },
+      {
+        "name": "High-Performance Liquid Chromatography (HPLC)",
+        "how_used": "To generate chromatograms of standard Sceletium alkaloids for identification and quantification [E01][E25].",
+        "notes": "Presented as a key analytical technique in a quality control context [E01][E04][E25][E35]."
+      },
+      {
+        "name": "Bibliometric Analysis",
+        "how_used": "To analyse trends, international collaborations, and thematic research areas within Sceletium research over time using data from Web of Science [E05][E08][E13][E28].",
+        "notes": "Used to visualise the evolution of the research field, which can inform standardisation priorities by highlighting key areas of focus (e.g., mental health, phytochemistry) [E08][E13][E28]."
+      },
+      {
+        "name": "Liquid Extraction (LE)",
+        "how_used": "A sample preparation method (e.g., using methanol, dichloromethane) to obtain extracts from Sceletium plant material for chemical analysis [E04][E35].",
+        "notes": "Listed as an extraction method in a table summarizing analytical techniques [E04][E35]."
+      },
+      {
+        "name": "Case Study Analysis (Governance Models)",
+        "how_used": "Used to present and compare the governance, benefit-sharing, and representation issues across different plant species (Sceletium tortuosum, Hoodia gordonii, rooibos).",
+        "notes": "Evident in the structured tables that detail species-specific information on biopiracy charges, commercial use, and BSAs (E12, E14)."
+      },
+      {
+        "name": "Process Flowchart Mapping",
+        "how_used": "Employed to visually represent the structure of benefit-sharing partnerships, value chains, and institutional relationships in projects involving indigenous knowledge.",
+        "notes": "Used to illustrate the San-CSIR-Phytopharm-Unilever agreement (E20, E32) and an Ethiopian medicinal plants project structure (E13)."
+      },
+      {
+        "name": "Bibliometric Analysis / VOSviewer",
+        "how_used": "To visualize international collaborations, keyword co-occurrence, and the evolution of research themes over time.",
+        "notes": "Used on Web of Science data. Creates network maps of countries/institutions and charts of thematic research areas. [E01, E06, E18]"
+      },
+      {
+        "name": "Systematic Literature Search",
+        "how_used": "To gather relevant scientific reports and reviews for synthesis.",
+        "notes": "Searches performed in PubMed-NCBI, Chemical Abstracts SciFinder, Thomson Reuters Web of Science, and by checking references in prior reviews. [E03]"
+      },
+      {
+        "name": "Network Construction and Analysis",
+        "how_used": "To build and visualize multi-layered networks connecting plant subfractions, chemical constituents, biological targets, and diseases.",
+        "notes": "Generates diagrams like the SCT-sub-fraction-constituents-targets-disease network. [E05]"
+      },
+      {
+        "name": "Enrichment Analysis (GO & KEGG)",
+        "how_used": "To interpret the biological significance of targets identified for Sceletium constituents, particularly in the context of neurodegenerative diseases.",
+        "notes": "Produces dot plots showing enriched biological processes and KEGG pathways. [E09, E19]"
+      },
+      {
+        "name": "Discriminant Analysis of Electropharmacograms",
+        "how_used": "To compare the neurophysiological spectral signature of a Sceletium extract (Zembrin) with other substances.",
+        "notes": "Uses spectral local field power data from rats to position substances in a 3D space based on similarity of spectral changes. [E04]"
+      }
+    ],
+    "datasets": [
+      {
+        "name": "Tableaux d'espèces végétales et de leurs usages traditionnels",
+        "what_it_is": "Compilations tabulaires listant des espèces végétales, leurs noms communs (incluant des noms Khoi/Nama), leurs usages médicinaux traditionnels et les références.",
+        "notes": "E05, E06, E10, E11, E12, E14, E16, E20 sont des extraits de tels tableaux provenant de revues ethnobotaniques. Ils couvrent diverses plantes, pas seulement Sceletium."
+      },
+      {
+        "name": "SANBI-BODATSA Database",
+        "what_it_is": "Base de données contenant des informations sur les collections d'herbier de plantes d'Afrique du Sud.",
+        "notes": "Source des données pour la carte de distribution géographique des espèces sauvages de Sceletium."
+      },
+      {
+        "name": "Web of Science Core Collection",
+        "what_it_is": "Base de données bibliographique utilisée pour la recherche bibliométrique sur le Sceletium.",
+        "notes": "Recherche par termes comme 'Sceletium' ou 'mesembrine' pour la période 1961-2023."
+      },
+      {
+        "name": "Tableau de variation chimiotypique des alcaloïdes de S. tortuosum",
+        "what_it_is": "Tableau présentant le rendement total en alcaloïdes et les pourcentages de quatre alcaloïdes majeurs (mésembrénol, mésembranol, mésembrine, mésembrénone) pour de nombreux spécimens de différentes localités, classés par chémotype.",
+        "notes": "Source: Shikanga et al., 2012 (E18, E32). Illustre la variabilité intra et inter-locale."
+      },
+      {
+        "name": "Données de concentration relative par RMN 1H",
+        "what_it_is": "Jeu de données sous forme de graphiques (scatter plots) comparant les concentrations relatives d'alcaloïdes du Sceletium, de pinitol et d'alkylamines entre des échantillons du Northern Cape et du Western Cape.",
+        "notes": "Source: Zhao et al., 2018 (E05, E28). Montre des différences significatives entre régions."
+      },
+      {
+        "name": "Chromatogrammes UPLC-MS totaux des ions",
+        "what_it_is": "Ensemble de chromatogrammes servant d'empreintes pour trois groupes d'échantillons (Northern Cape, Western Cape chémotype 1 et 2), identifiant des composés marqueurs comme la mésembrine et la Δ7-mésembrénone.",
+        "notes": "Source: Zhao et al., 2018 (E12, E30). Utilisé pour la discrimination des chémotypes."
+      },
+      {
+        "name": "Web of Science (pour l'analyse bibliométrique)",
+        "what_it_is": "Base de données bibliographique utilisée pour analyser les domaines de recherche thématiques et les citations dans le domaine du Sceletium.",
+        "notes": "A permis de générer un graphique des citations moyennes par domaine thématique (ex: SATM (Santé Mentale), Anxiolytique, Phytochimie) [E01, E25]."
+      },
+      {
+        "name": "Tableau des activités liées au SNC des extraits et composés de Sceletium tortuosum",
+        "what_it_is": "Tableau synthétisant les effets (ex: démence d'Alzheimer, analgésique), les modèles, les contrôles et les résultats issus de la littérature.",
+        "notes": "Résume les preuves mécanistiques et cliniques, y compris le ciblage de la PDE4 [E20, E38]."
+      },
+      {
+        "name": "Base de données préclinique d'empreintes EEG pharmaco-spécifiques (Tele-Stereo-EEG)",
+        "what_it_is": "Base de données de références EEG pour classer les effets pharmacologiques.",
+        "notes": "Mentionnée comme ressource pour la classification pharmacologique [E17]."
+      }
+    ],
+    "debates": [],
+    "sources": [
+      {
+        "doc_ref": "2008 - Wyk - A review of Khoi-San and Cape Dutch medical ethnobotany",
+        "year": "2008",
+        "why_relevant": "Revue spécifiquement consacrée à l'ethnobotanique médicale Khoi-San et Cape Dutch, incluant un tableau détaillé d'espèces et d'usages.",
+        "useful_for": [
+          "Thèmes généraux sur la documentation Khoi-San",
+          "Inventaire des usages médicinaux"
+        ]
+      },
+      {
+        "doc_ref": "2018 - Gericke - Kabbos Kwain The Past Present and Possible Future of Kanna",
+        "year": "2018",
+        "why_relevant": "Fournit des détails sur les recherches ethnobotaniques de terrain sur Sceletium, les méthodes de récolte traditionnelles, et aborde les aspects de partage des avantages.",
+        "useful_for": [
+          "Recherche ethnobotanique contemporaine",
+          "Usages spécifiques de Sceletium",
+          "Aspects socio-économiques (partage des avantages)"
+        ]
+      },
+      {
+        "doc_ref": "2008 - Gericke - Sceletium a review update",
+        "year": "2008",
+        "why_relevant": "Revue mise à jour sur Sceletium, discutant de son usage historique probable par les San et Khoi et de l'érosion des savoirs oraux.",
+        "useful_for": [
+          "Contexte historique et culturel de l'usage de Sceletium"
+        ]
+      },
+      {
+        "doc_ref": "2008 - Stafford - Review on plants with CNS-effects used in traditional South African medicine against mental diseases",
+        "year": "2008",
+        "why_relevant": "Revue incluant de nombreuses plantes utilisées en médecine traditionnelle sud-africaine pour les troubles du SNC, avec des tableaux détaillés. Peut contenir des références à des usages Khoi-San parmi d'autres.",
+        "useful_for": [
+          "Contexte comparatif des usages médicinaux des plantes pour le SNC en Afrique du Sud"
+        ]
+      },
+      {
+        "doc_ref": "2019 - Chen - To ferment or not to ferment Sceletium tortuosum - Do our ancestors hold the answer",
+        "year": "2019",
+        "why_relevant": "Décrit l'usage traditionnel de Sceletium par les KhoiSan et la méthode de préparation par fermentation.",
+        "useful_for": [
+          "Détails sur les méthodes de préparation traditionnelles"
+        ]
+      },
+      {
+        "doc_ref": "2024 - Stafford - Skeletons in the closet Using a bibliometric lens to visualise phytochemical and pharmacological act",
+        "year": "2023",
+        "why_relevant": "Contient une analyse bibliométrique complète sur le Sceletium, une carte de distribution géographique, et un tableau détaillant les techniques analytiques utilisées sur les espèces de Sceletium.",
+        "useful_for": [
+          "Tendances de la recherche",
+          "Distribution géographique",
+          "Méthodes analytiques"
+        ]
+      },
+      {
+        "doc_ref": "2014 - Valente - Correlates of hyperdiversity in southern African ice plants Aizoaceae",
+        "year": "2014",
+        "why_relevant": "Présente une phylogénie moléculaire (arbre de crédibilité maximale) de 143 taxons d'Aizoaceae, cruciale pour comprendre les relations taxonomiques du genre Sceletium.",
+        "useful_for": [
+          "Systématique et phylogénie",
+          "Relations taxonomiques"
+        ]
+      },
+      {
+        "doc_ref": "2017 - Klak - Out of southern Africa Origin biogeography and age of the Aizooideae Aizoaceae",
+        "year": "2017",
+        "why_relevant": "Fournit une analyse phylogénétique et biogéographique des Aizooideae, avec cartographie des caractères morphologiques (carènes expansives des fruits).",
+        "useful_for": [
+          "Biogéographie",
+          "Évolution des caractères",
+          "Systématique"
+        ]
+      },
+      {
+        "doc_ref": "2017 - Krstenansky - Mesembrine alkaloids - Review of their occurrence chemistry and pharmacology",
+        "year": "2017",
+        "why_relevant": "Contient un tableau listant la présence/absence de mesembrine dans différentes espèces de Sceletium, pertinent pour la chimiotaxonomie.",
+        "useful_for": [
+          "Chimiotaxonomie",
+          "Distribution des alcaloïdes"
+        ]
+      },
+      {
+        "doc_ref": "2011 - Leonti - The future is written Impact of scripts on the cognition selection knowledge and transmission of med",
+        "year": "2011",
+        "why_relevant": "Aborde le débat théorique sur les biais dans la transmission des connaissances ethnobotaniques et présente des analyses quantitatives des catégories d'usage des plantes.",
+        "useful_for": [
+          "Débats méthodologiques",
+          "Analyse des catégories d'usage"
+        ]
+      },
+      {
+        "doc_ref": "2017 - Patnala - Sceletium Plant Species Alkaloidal Components Chemistry and Ethnopharmacology",
+        "year": "2016/2017",
+        "why_relevant": "Chapitre de livre dédié aux composants alcaloïdiques, à la chimie et à l'ethnopharmacologie du Sceletium. Fournit un historique (E08) et discute de la variation chimiotaxonomique (E10).",
+        "useful_for": [
+          "Chimiotaxonomie",
+          "Ethnopharmacologie liée à la chimie"
+        ]
+      },
+      {
+        "doc_ref": "2018 - Zhao - 1H-NMR and UPLC-MS metabolomics Functional tools for exploring chemotypic variation in Sceletium tor",
+        "year": "2018",
+        "why_relevant": "Étude démontrant l'application de la métabolomique (RMN 1H, UPLC-MS) pour étudier la variation chimiotypique géographique, avec des données quantitatives et des chromatogrammes caractéristiques.",
+        "useful_for": [
+          "Méthodes analytiques (métabolomique)",
+          "Variation chimiotypique/géographique"
+        ]
+      },
+      {
+        "doc_ref": "2012 - Shikanga - The chemotypic variation of Sceletium tortuosum alkaloids and commercial product formulations",
+        "year": "2012",
+        "why_relevant": "Étude fournissant un jeu de données tabulaire détaillé sur la variation des profils d'alcaloïdes dans différentes populations de S. tortuosum et dans des produits commerciaux (E18).",
+        "useful_for": [
+          "Données quantitatives sur la variation",
+          "Contrôle qualité des produits"
+        ]
+      },
+      {
+        "doc_ref": "2020 - Unknown - Journal of Medical Research and Practice",
+        "year": "2020",
+        "why_relevant": "Décrit explicitement Sceletium tortuosum comme un inhibiteur de la PDE4 et un inhibiteur sélectif de la recapture de la sérotonine (SSRI) / agent libérateur de monoamines (MRA), ce qui correspond parfaitement à l'axe pharmacologique mécanistique.",
+        "useful_for": [
+          "Concepts_found (SSRI/MRA, PDE4 inhibitor)",
+          "Themes_found (mécanismes d'action)"
+        ]
+      },
+      {
+        "doc_ref": "2025 - Harvey - Neuro-Inflammatory and Behavioral Changes Are Selectively Reversed by Sceletium tortuosum Zembrin an",
+        "year": "2025",
+        "why_relevant": "Fournit un schéma détaillé (Figure 6) résumant les mécanismes d'action antidépresseurs et anxiolytiques de Zembrin et de la mesembrine, intégrant l'axe HPA, l'inflammation et les voies de la sérotonine.",
+        "useful_for": [
+          "Themes_found (mécanismes d'action)",
+          "Methods_found (interprétation des voies)"
+        ]
+      },
+      {
+        "doc_ref": "2015 - wemyss - Exploring Zembrin Extract Derived from South African Plant Sceletium tortuosum in Targeting cAMP-dri",
+        "year": "2015",
+        "why_relevant": "Se concentre sur le ciblage de la signalisation cAMP/PDE par l'extrait Zembrin dans la maladie d'Alzheimer, ce qui est central pour l'axe PDE4.",
+        "useful_for": [
+          "Themes_found (potentiel dans les troubles neurodégénératifs)",
+          "Concepts_found (PDE4 inhibitor)"
+        ]
+      },
+      {
+        "doc_ref": "2022 - Jun - A network pharmacology-based approach to explore the therapeutic potential of Sceletium tortuosum in",
+        "year": "2022",
+        "why_relevant": "Utilise une approche de pharmacologie des réseaux et du docking moléculaire pour prédire les cibles des constituants de SCT, identifiant des cibles enzymatiques pertinentes (AChE, MAO-B).",
+        "useful_for": [
+          "Methods_found (network pharmacology)",
+          "Themes_found (potentiel dans les troubles neurodégénératifs)"
+        ]
+      },
+      {
+        "doc_ref": "2011 - Harvey - Pharmacological actions of the South African medicinal and functional food plant Sceletium tortuosum",
+        "year": "2011",
+        "why_relevant": "Rapporte des données de sécurité précliniques et cliniques ainsi qu'une étude pharmaco-IRMf montrant des effets sur l'amygdale.",
+        "useful_for": [
+          "Preuves de sécurité",
+          "Mécanisme d'action neurofonctionnel"
+        ]
+      },
+      {
+        "doc_ref": "2021 - Olatunji - Sceletium tortuosum A review on its phytochemistry pharmacokinetics biological and clinical activiti",
+        "year": "2021",
+        "why_relevant": "Contient des tableaux synthétisant les preuves précliniques (in vitro, in vivo) et cliniques (rapports de cas, études contrôlées).",
+        "useful_for": [
+          "Synthèse des preuves",
+          "Détails des études cliniques"
+        ]
+      },
+      {
+        "doc_ref": "2014 - Dimpfel - Electropharmacogram of Sceletium tortuosum extract based on spectral local field power in conscious",
+        "year": "2014",
+        "why_relevant": "Décrit une méthode préclinique (électropharmacogramme chez le rat) pour caractériser l'activité de l'extrait.",
+        "useful_for": [
+          "Méthodologie préclinique",
+          "Profils d'activité comparatifs"
+        ]
+      },
+      {
+        "doc_ref": "2023 - Viljoen - The South African Herbal Pharmacopoeia Monographs of Medicinal and Aromatic Plants",
+        "year": "2023",
+        "why_relevant": "Rapporte une étude préclinique utilisant un modèle poulet anxieux-dépressif pour évaluer Sceletium.",
+        "useful_for": [
+          "Preuves précliniques d'activité anxiolytique"
+        ]
+      },
+      {
+        "doc_ref": "2021 - Amit - In Silico Docking Analysis of Antidepressant Phytoconstituents of Sceletium tortuosum",
+        "year": "2021",
+        "why_relevant": "Illustre une approche computationnelle pour identifier des candidats pour des études précliniques.",
+        "useful_for": [
+          "Transition des preuves in silico vers le préclinique"
+        ]
+      },
+      {
+        "doc_ref": "2010 - Patnala - HPLC Analysis of Mesembrine-Type Alkaloids in Sceletium Plant Material Used as An African Traditional Medicine",
+        "year": "2010",
+        "why_relevant": "Directly demonstrates HPLC analysis for alkaloid standardisation, a core method for quality control [E01][E25].",
+        "useful_for": [
+          "Analytical methods for standardisation",
+          "Chemical profiling of Sceletium"
+        ]
+      },
+      {
+        "doc_ref": "2013 - Shikanga et al. (cited in E03)",
+        "year": "2013",
+        "why_relevant": "Cited for a novel hyperspectral imaging approach to discriminate between S. tortuosum and S. crassicaule, relevant for quality control and species identification [E03].",
+        "useful_for": [
+          "Novel analytical techniques for quality control",
+          "Species authentication"
+        ]
+      },
+      {
+        "doc_ref": "Wynberg, R.. (2023). Biopiracy: Crying wolf or a lever for equity and conservation?. Research Policy.",
+        "year": "2023",
+        "why_relevant": "Directly addresses the core themes of biopiracy, benefit-sharing governance, and equity related to Sceletium tortuosum and other species. Contains detailed comparative tables on governance models.",
+        "useful_for": [
+          "Analyzing specific benefit-sharing agreement structures.",
+          "Understanding charges of biopiracy and community representation issues.",
+          "Exploring the debate around the biopiracy concept."
+        ]
+      },
+      {
+        "doc_ref": "Brendler, T., Brinckmann, J. A., Feiter, U., Gericke, N., Lang, L., Pozharitskaya, O. N., Shikov, A. N., Smith, M., & Wyk, B. V.. (2021). Sceletium for Managing Anxiety, Depression and Cognitive Impairment: A Traditional Herbal Medicine in Modern-Day Regulatory Systems.",
+        "year": "2021",
+        "why_relevant": "Provides information on the South African legal and institutional framework for indigenous knowledge (NIKSO), which is a key component of national-level Nagoya Protocol implementation.",
+        "useful_for": [
+          "Understanding national policy and institutional responses to ABS governance.",
+          "Tracking the status of regulatory development for indigenous knowledge protection."
+        ]
+      },
+      {
+        "doc_ref": "Laird, S. & Wynberg, R.. (2008). ACCESS AND BENEFIT-SHARING IN PRACTICE: Trends In Partnerships Across Sectors. Secretariat of the Convention on Biological Diversity.",
+        "year": "2008",
+        "why_relevant": "Includes a detailed flowchart of the benefit-sharing process for Hoodia gordonii, serving as a concrete example of partnership structures and value chains in ABS agreements.",
+        "useful_for": [
+          "Visualizing the stakeholders and financial flows in a complex ABS agreement.",
+          "Historical analysis of ABS partnership models."
+        ]
+      }
+    ]
+  },
+  "macro_outline": {
+    "chapters": [
+      {
+        "chapter_id": "chap_1",
+        "title": "Cadre historique et ethnobotanique de Sceletium",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Cadre historique et ethnobotanique de Sceletium",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_2",
+        "title": "Botanique, taxonomie et ecologie",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Botanique, taxonomie et ecologie",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_3",
+        "title": "Phytochimie et profils alcaloidiques",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Phytochimie et profils alcaloidiques",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_4",
+        "title": "Pharmacologie mecanistique (SERT/PDE4)",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Pharmacologie mecanistique (SERT/PDE4)",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_5",
+        "title": "Preuves precliniques et cliniques",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Preuves precliniques et cliniques",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_6",
+        "title": "Standardisation, qualite et reproductibilite",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Standardisation, qualite et reproductibilite",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_7",
+        "title": "Enjeux juridiques, ethiques et partage des avantages",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Enjeux juridiques, ethiques et partage des avantages",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      },
+      {
+        "chapter_id": "chap_8",
+        "title": "Synthese critique et perspectives",
+        "chapter_type": "analysis",
+        "role_in_argument": "Construire une progression argumentative coherente",
+        "goal": "Synthese critique et perspectives",
+        "key_questions": [],
+        "anchor_terms": [
+          "Sceletium tortuosum"
+        ],
+        "depends_on": [],
+        "narrative_transition_to_next": ""
+      }
+    ]
+  },
+  "micro_outline": {
+    "chapters": []
+  },
+  "coverage": {
+    "total_subsections": 0,
+    "source_ok_count": 0,
+    "source_ratio": 0.0,
+    "keyword_coverage_ratio": 0.0,
+    "interconnection_ratio": 0.0,
+    "kw_hits": {
+      "sceletium tortuosum": 0,
+      "kanna": 0,
+      "kougoed": 0,
+      "khoi-san": 0,
+      "ethnopharmacologie": 0,
+      "mesembrine": 0,
+      "mesembrenone": 0,
+      "sert": 0,
+      "pde4": 0,
+      "nagoya": 0,
+      "biopiraterie": 0
+    },
+    "gaps": [],
+    "quality_flags": {
+      "sources_ok": false,
+      "keyword_coverage_ok": false,
+      "interconnections_ok": false
+    }
+  },
+  "patch_actions": {},
+  "user_changes": {},
+  "exports": {},
+  "gaps_found": false,
+  "axis": {
+    "axis_id": "AX8",
+    "label": "Synthese critique et agenda de recherche",
+    "description": "Synthese critique et agenda de recherche",
+    "synonyms": [],
+    "signals_to_look_for": [],
+    "suggested_queries": [
+      "Sceletium tortuosum Synthese critique et agenda de recherche",
+      "kanna Synthese critique et agenda de recherche",
+      "Sceletium review Synthese critique et agenda de recherche"
+    ]
+  },
+  "chapter": {
+    "chapter_id": "chap_8",
+    "title": "Synthese critique et perspectives",
+    "chapter_type": "analysis",
+    "role_in_argument": "Construire une progression argumentative coherente",
+    "goal": "Synthese critique et perspectives",
+    "key_questions": [],
+    "anchor_terms": [
+      "Sceletium tortuosum"
+    ],
+    "depends_on": [],
+    "narrative_transition_to_next": ""
+  },
+  "subsection": {},
+  "current_axis_result": "```json\n{\n  \"axis_id\": \"AX8\",\n  \"themes_found\": [\n    {\n      \"name\": \"Bibliometric Analysis of Research Evolution\",\n      \"rationale\": \"The context describes a bibliometric analysis used to determine trends, track patterns, and visualize how Sceletium research has evolved over time (1961-2023).\",\n      \"signals\": [\"Tracking patterns, trends, relationships and the development of a discipline over time\", \"Analysis of 296 articles to determine thematic research areas and citation impact\"]\n    },\n    {\n      \"name\": \"Critical Synthesis of Clinical Evidence\",\n      \"rationale\": \"The context includes a table summarizing clinical studies, their designs, findings, and conclusions, indicating a synthesis of clinical evidence.\",\n      \"signals\": [\"Table summarizing clinical studies, doses, main findings, and conclusions\", \"Reference to a clinical trial with unsolicited positive comments on mood and sleep\"]\n    },\n    {\n      \"name\": \"Agenda for Future Research\",\n      \"rationale\": \"The context explicitly states a need for future clinical studies and highlights concerns that warrant further investigation.\",\n      \"signals\": [\"Future clinical studies should be designed to investigate activity on stress and mood\", \"Recent development of serious concern regarding online sales of unverified extracts\"]\n    }\n  ],\n  \"concepts_found\": [\n    {\n      \"name\": \"Bibliometric Data Analysis\",\n      \"definition_hint\": \"A method to determine trends within previous investigations and track the evolution of a research field over time.\",\n      \"notes\": \"Used on Web of Science data (1961-2023) for Sceletium research. [E01]\"\n    },\n    {\n      \"name\": \"Thematic Research Areas\",\n      \"definition_hint\": \"Key subject categories within a field of research, identified through analysis of publication data.\",\n      \"notes\": \"Examples include SATM (Mental Health), Anxiolytic agent, Phytochemistry, Antitumor. Average citation values are used to gauge impact. [E18]\"\n    },\n    {\n      \"name\": \"Network Pharmacology\",\n      \"definition_hint\": \"An approach that explores complex relationships between plant constituents, biological targets, and diseases.\",\n      \"notes\": \"Used to explore the therapeutic potential of Sceletium tortuosum in neurodegenerative disorders via constituent-target-disease networks. [E05]\"\n    },\n    {\n      \"name\": \"Enrichment Analysis\",\n      \"definition_hint\": \"A bioinformatics method to identify biologically relevant pathways or processes over-represented in a set of genes or compounds.\",\n      \"notes\": \"Applied to Sceletium constituents' targets, revealing associations with KEGG pathways (e.g., Cocaine addiction) and biological processes (e.g., dopamine regulation). [E09, E19]\"\n    }\n  ],\n  \"methods_found\": [\n    {\n      \"name\": \"Bibliometric Analysis / VOSviewer\",\n      \"how_used\": \"To visualize international collaborations, keyword co-occurrence, and the evolution of research themes over time.\",\n      \"notes\": \"Used on Web of Science data. Creates network maps of countries/institutions and charts of thematic research areas. [E01, E06, E18]\"\n    },\n    {\n      \"name\": \"Systematic Literature Search\",\n      \"how_used\": \"To gather relevant scientific reports and reviews for synthesis.\",\n      \"notes\": \"Searches performed in PubMed-NCBI, Chemical Abstracts SciFinder, Thomson Reuters Web of Science, and by checking references in prior reviews. [E03]\"\n    },\n    {\n      \"name\": \"Network Construction and Analysis\",\n      \"how_used\": \"To build and visualize multi-layered networks connecting plant subfractions, chemical constituents, biological targets, and diseases.\",\n      \"notes\": \"Generates diagrams like the SCT-sub-fraction-constituents-targets-disease network. [E05]\"\n    },\n    {\n      \"name\": \"Enrichment Analysis (GO & KEGG)\",\n      \"how_used\": \"To interpret the biological significance of targets identified for Sceletium constituents, particularly in the context of neurodegenerative diseases.\",\n      \"notes\": \"Produces dot plots showing enriched biological processes and KEGG pathways. [E09, E19]\"\n    },\n    {\n      \"name\": \"Discriminant Analysis of Electropharmacograms\",\n      \"how_used\": \"To compare the neurophysiological spectral signature of a Sceletium extract (Zembrin) with other substances.\",\n      \"notes\": \"Uses spectral local field power data from rats to position substances in a 3D space based on similarity of spectral changes. [E04]\"\n    }\n  ],\n  \"datasets_found\": [\n    {\n      \"name\": \"Web of Science Core Collection\",\n      \"what_it_is\": \"A bibliographic database used as the data source for tracking Sceletium publications.\",\n      \"notes\": \"Searched for topic \\\"Sceletium\\\" OR \\\"mesembrine\\\" NOT \\\"Gastropoda\\\" for the period 1961-2023. [E01]\"\n    },\n    {\n      \"name\": \"SANBI-BODATSA Database\",\n      \"what_it_is\": \"A database providing geographic distribution data for South African plants.\",\n      \"notes\": \"Source of data for the map showing wild collection sites of eight Sceletium species. [E14]\"\n    }\n  ],\n  \"debates_found\": [],\n  \"candidate_sources\": [\n    {\n      \"doc_ref\": \"2024 - Stafford - Skeletons in the closet Using a bibliometric lens to visualise phytochemical and pharmacological act\",\n      \"year\": \"2023\",\n      \"why_relevant\": \"It is a bibliometric review that explicitly visualizes the evolution, trends, and thematic areas of Sceletium research, directly aligning with synthesis and research agenda.\",\n      \"useful_for\": [\"Understanding the historical development and current landscape of Sceletium research\", \"Identifying high-impact thematic areas and collaboration networks\", \"Providing a data-driven overview for critical synthesis\"]\n    },\n    {\n      \"doc_ref\": \"2017 - Krstenansky - Mesembrine alkaloids - Review of their occurrence chemistry and pharmacology\",\n      \"year\": \"2017\",\n      \"why_relevant\": \"It is a review that synthesizes knowledge on mesembrine alkaloids, including their occurrence across Sceletium species, using systematic search methods.\",\n      \"useful_for\": [\"Critical synthesis of phytochemical and pharmacological data\", \"Understanding the taxonomic distribution of key alkaloids\"]\n    },\n    {\n      \"doc_ref\": \"2021 - Olatunji - Sceletium tortuosum A review on its phytochemistry pharmacokinetics biological and clinical activiti\",\n      \"year\": \"2021\",\n      \"why_relevant\": \"It is a comprehensive review that includes a synthesized table of clinical studies, their designs, and conclusions.\",\n      \"useful_for\": [\"Critical synthesis of clinical evidence and outcomes\", \"Evaluating the state of clinical research on Sceletium\"]\n    },\n    {\n      \"doc_ref\": \"2018 - Gericke - Kabbos Kwain The Past Present and Possible Future of Kanna\",\n      \"year\": \"2018\",\n      \"why_relevant\": \"It discusses contemporary issues and concerns (e.g., unverified online extracts) that directly inform a critical research agenda.\",\n      \"useful_for\": [\"Identifying gaps and urgent issues in quality control and commercialization\", \"Informing future research directions on safety and standardization\"]\n    },\n    {\n      \"doc_ref\": \"2022 - Jun - A network pharmacology-based approach to explore the therapeutic potential of Sceletium tortuosum in\",\n      \"year\": \"2022\",\n      \"why_relevant\": \"It employs modern network pharmacology and enrichment analysis methods to explore mechanisms, representing a forward-looking research approach.\",\n      \"useful_for\": [\"Demonstrating innovative methodologies for mechanism exploration\", \"Identifying potential therapeutic pathways for future investigation\"]\n    }\n  ]\n}\n```",
+  "micro_chapter": "```json\n{\n    \"chapter_id\": \"chap_8\",\n    \"title\": \"Synthèse critique et perspectives\",\n    \"chapter_type\": \"analysis\",\n    \"role_in_argument\": \"Intégrer les dimensions scientifiques, culturelles et éthiques pour répondre à la question de recherche et dégager des voies d'avenir cohérentes\",\n    \"goal\": \"Évaluer de manière critique la valeur thérapeutique, la légitimité et la durabilité de l'exploitation de Sceletium tortuosum en synthétisant les preuves et en proposant un cadre d'action intégré pour la recherche, la régulation et les pratiques.\",\n    \"anchor_terms\": [\"Sceletium tortuosum\", \"ethnopharmacologie critique\", \"valeur thérapeutique\", \"légitimité\", \"durabilité\", \"gouvernance\"],\n    \"narrative_transition_to_next\": \"Cette synthèse conclusive, en articulant les dimensions épistémiques, éthiques et pratiques, fournit une réponse nuancée à la problématique centrale et ouvre sur des perspectives concrètes pour une exploitation responsable de S. tortuosum, posant les jalons d'une conclusion générale qui en résumera les apports principaux.\",\n    \"sections\": [\n        {\n            \"section_id\": \"sec_8.1\",\n            \"title\": \"Évaluation intégrée de la valeur thérapeutique : entre promesses pharmacologiques et lacunes probantes\",\n            \"objective\": \"Synthétiser et hiérarchiser les preuves scientifiques sur S. tortuosum pour en évaluer de manière critique le potentiel thérapeutique réel, en identifiant les forces, les limites et les tensions internes au corpus de connaissances.\",\n            \"why_now\": \"Après l'examen détaillé des usages traditionnels, de la phytochimie, de la pharmacologie et des essais cliniques, ce chapitre de synthèse doit d'abord consolider l'évaluation scientifique avant d'aborder les dimensions éthiques et pratiques.\",\n            \"interconnections\": [\n                {\n                    \"target_subsection_hint\": \"sub_5.3.2\",\n                    \"bridge_type\": \"evidence_tension\",\n                    \"why_it_matters\": \"La synthèse des preuves cliniques (limitées mais prometteuses) doit être confrontée aux mécanismes pharmacologiques robustes (SSRI/PDE4) établis au chapitre 4, pour évaluer si l'évidence translationnelle soutient le potentiel thérapeutique revendiqué.\"\n                },\n                {\n                    \"target_subsection_hint\": \"sub_2.2.2\",\n                    \"bridge_type\": \"historical\",\n                    \"why_it_matters\": \"L'évaluation de la valeur thérapeutique moderne doit être mise en regard des usages traditionnels documentés (contre la fatigue, l'anxiété) pour discuter de la continuité ou de la rupture entre les indications traditionnelles et les applications scientifiques contemporaines.\"\n                }\n            ],\n            \"subsections\": [\n                {\n                    \"subsection_id\": \"sub_8.1.1\",\n                    \"title\": \"Convergence des preuves : de la tradition aux mécanismes moléculaires\",\n                    \"objective\": \"Démontrer comment les observations ethnopharmacologiques (effets sur l'humeur, la cognition) trouvent un écho et une explication partielle dans les mécanismes pharmacologiques identifiés (inhibition SERT/PDE4), validant ainsi une base rationnelle à l'usage.\",\n                    \"argument_step\": \"Établir la cohérence interne et la plausibilité biologique du profil d'activité de S. tortuosum.\",\n                    \"bridge_from_previous\": \"En s'appuyant sur la revue systématique des usages (Chap. 2) et l'analyse mécanistique (Chap. 4), cette sous-section initie la synthèse en cherchant des points de convergence.\",\n                    \"bridge_to_next\": \"Cette convergence initiale, bien que prometteuse, doit immédiatement être tempérée par une analyse critique des lacunes et des incohérences au sein même des preuves scientifiques.\",\n                    \"interconnections\": [\n                        {\n                            \"target_subsection_hint\": \"sub_4.2.1\",\n                            \"bridge_type\": \"mechanistic\",\n                            \"why_it_matters\": \"Le lien direct entre les effets subjectifs traditionnellement rapportés (amélioration de l'humeur) et le mécanisme SSRI/MRA identifié constitue le pilier principal de la convergence des preuves.\"\n                        }\n                    ],\n                    \"key_terms\": [\"plausibilité biologique\", \"validation rationnelle\", \"convergence des preuves\", \"mécanisme d'action\"],\n                    \"questions\": [\"Dans quelle mesure les indications traditionnelles de S. tortuosum sont-elles corroborées par les mécanismes pharmacologiques modernes ?\", \"La dualité SSRI/PDE4 offre-t-elle une explication suffisante à la gamme des effets traditionnellement attribués à la plante ?\"],\n                    \"expected_evidence_types\": [\"comparison\", \"theory\", \"prior_work\"],\n                    \"kb_queries\": [\"Effets physiologiques et potentiel thérapeutique observés\", \"Mécanismes d'action antidépresseur et anxiolytique via SERT et PDE4\"],\n                    \"acceptance_criteria\": [\"Articulation claire entre au moins trois usages traditionnels documentés et les mécanismes pharmacologiques correspondants.\", \"Discussion de la spécificité des mécanismes (ex: PDE4) par rapport à d'autres plantes psychotropes.\"],\n                    \"min_sources\": 4,\n                    \"candidate_sources\": [\"2020 - Unknown - Journal of Medical Research and Practice\", \"2025 - Harvey - Neuro-Inflammatory and Behavioral Changes Are Selectively Reversed...\", \"2011 - Harvey - Pharmacological actions of the South African medicinal...\", \"2008 - Gericke - Sceletium a review update\"]\n                },\n                {\n                    \"subsection_id\": \"sub_8.1.2\",\n                    \"title\": \"Lacunes probantes et zones d'ombre : une évaluation critique du corpus scientifique\",\n                    \"objective\": \"Identifier et analyser les principales limitations des connaissances actuelles : variabilité chimique non maîtrisée, faiblesses méthodologiques des études précliniques et cliniques, et manque de données sur les interactions et l'usage à long terme.\",\n                    \"argument_step\": \"Nuancer l'enthousiasme généré par les mécanismes en pointant les déficits de preuves qui entravent une évaluation solide de l'efficacité et de la sécurité.\",\n                    \"bridge_from_previous\": \"Suite à l'établissement d'une convergence de principe, on examine maintenant ses limites et les faiblesses du corpus probant.\",\n                    \"bridge_to_next\": \"Ces lacunes scientifiques ne sont pas seulement un problème de recherche ; elles ont des implications directes sur la standardisation des produits, la sécurité des consommateurs et, in fine, sur la légitimité de l'exploitation commerciale.\",\n                    \"interconnections\": [\n                        {\n                            \"target_subsection_hint\": \"sub_5.2.2\",\n                            \"bridge_type\": \"evidence_tension\",\n                            \"why_it_matters\": \"Les limites des modèles animaux (ex: modèle poulet) et le faible nombre d'essais cliniques randomisés de grande ampleur, déjà soulignés, sont ici recontextualisées comme des faiblesses structurelles du corpus probant.\"\n                        },\n                        {\n                            \"target_subsection_hint\": \"sub_3.3.1\",\n                            \"bridge_type\": \"methodological\",\n                            \"why_it_matters\": \"La variabilité chimiotypique géographique, source d'hétérogénéité dans la composition des extraits, est identifiée comme une lacune majeure entravant la reproductibilité des études et l'établissement d'une relation dose-effet fiable.\"\n                        }\n                    ],\n                    \"key_terms\": [\"limitations méthodologiques\", \"variabilité chimique\", \"hétérogénéité des essais\", \"données manquantes\", \"reproductibilité\"],\n                    \"questions\": [\"Quels sont les principaux biais et lacunes qui minent la solidité des preuves d'efficacité de S. tortuosum ?\", \"Comment la variabilité naturelle de la plante impacte-t-elle l'interprétation et la généralisation des résultats de recherche ?\"],\n                    \"expected_evidence_types\": [\"limitation\", \"comparison\", \"result\"],\n                    \"kb_queries\": [\"Variation chimiotypique et influence géographique\", \"Commercial Product Variability and Safety Concerns\", \"Agenda for Future Research\"],\n                    \"acceptance_criteria\": [\"Identification d'au moins trois types de lacunes probantes (ex: clinique, chimique, pharmacologique).\", \"Lien explicite établi entre la variabilité chimique et un défi spécifique pour la recherche translationnelle.\"],\n                    \"min_sources\": 4,\n                    \"candidate_sources\": [\"2012 - Shikanga - The chemotypic variation of Sceletium tortuosum alkaloids...\", \"2021 - Olatunji - Sceletium tortuosum A review on its phytochemistry...\", \"2018 - Zhao - 1H-NMR and UPLC-MS metabolomics...\", \"2024 - Stafford - Skeletons in the closet...\"]\n                }\n            ]\n        },\n        {\n            \"section_id\": \"sec_8.2\",\n            \"title\": \"Légitimité et durabilité : une analyse critique des cadres de gouvernance\",\n            \"objective\": \"Analyser dans quelle mesure les pratiques actuelles d'exploitation de S. tortuosum répondent aux impératifs de légitimité éthique (reconnaissance des savoirs, partage équitable) et de durabilité écologique et socio-économique.\",\n            \"why_now\": \"Après avoir établi un bilan scientifique nuancé, il est impératif d'évaluer les conditions sociales, éthiques et environnementales dans lesquelles cette connaissance est mobilisée et commercialisée.\",\n            \"interconnections\": [\n                {\n                    \"target_subsection_hint\": \"sub_6.2.1\",\n                    \"bridge_type\": \"regulatory\",\n                    \"why_it_matters\": \"L'analyse de la légitimité doit se fonder sur l'examen concret des accords de partage des avantages (comme celui mentionné pour les San) et de leurs limites, étudiés au chapitre sur la gouvernance.\"\n                },\n                {\n                    \"target_subsection_hint\": \"sub_8.1.2\",\n                    \"bridge_type\": \"evidence_tension\",\n                    \"why_it_matters\": \"Les lacunes probantes (ex: produits commerciaux non standardisés) identifiées précédemment deviennent ici un enjeu de gouvernance, car elles posent des problèmes de sécurité publique et de confiance, affectant la légitimité globale de la filière.\"\n                }\n            ],\n            \"subsections\": [\n                {\n                    \"subsection_id\": \"sub_8.2.1\",\n                    \"title\": \"Entre biopiraterie et partenariats modèles : évaluer la reconnaissance des savoirs autochtones\",\n                    \"objective\": \"Évaluer le degré de légitimité éthique de l'exploitation de S. tortuosum en confrontant les accusations historiques de biopiraterie aux mécanismes contemporains de partage des avantages et de reconnaissance des détenteurs de savoirs.\",\n                    \"argument_step\": \"Diagnostiquer les progrès et les persistances des inégalités dans la relation entre science occidentale et savoirs autochtones concernant S. tortuosum.\",\n                    \"bridge_from_previous\": \"La question de la valeur thérapeutique étant posée, on interroge maintenant les conditions éthiques de sa production et de son appropriation.\",\n                    \"bridge_to_next\": \"Si la reconnaissance formelle des savoirs est un premier pas, elle reste insuffisante sans une gouvernance assurant la durabilité de la ressource elle-même et des communautés qui en dépendent.\",\n                    \"interconnections\": [\n                        {\n                            \"target_subsection_hint\": \"sub_6.1.2\",\n                            \"bridge_type\": \"historical\",\n                            \"why_it_matters\": \"L'analyse de la légitimité actuelle doit prendre en compte l'histoire des relations de pouvoir et d'extraction des savoirs (documentation lacunaire, érosion) pour mesurer les progrès réels.\"\n                        }\n                    ],\n                    \"key_terms\": [\"biopiraterie\", \"partage des avantages\", \"consentement préalable et éclairé\", \"détenteurs de savoirs\", \"légitimité éthique\"],\n                    \"questions\": [\"Les mécanismes de gouvernance actuels (ex: accords de partage des avantages) suffisent-ils à réparer les injustices historiques et à garantir une exploitation légitime des savoirs sur S. tortuosum ?\", \"Comment la représentativité des communautés dans ces processus est-elle assurée ?\"],\n                    \"expected_evidence_types\": [\"comparison\", \"prior_work\", \"limitation\"],\n                    \"kb_queries\": [\"Biopiracy and Benefit-Sharing Governance\", \"Recherche ethnobotanique contemporaine et accords de partage des avantages\", \"Representation and Equity in Negotiations\"],\n                    \"acceptance_criteria\": [\"Analyse comparative d'au moins deux cas (ex: S. tortuosum vs. Hoodia) pour discuter des modèles de gouvernance.\", \"Évaluation critique de la représentativité des communautés Khoi-San dans les accords existants.\"],\n                    \"min_sources\": 3,\n                    \"candidate_sources\": [\"Wynberg, R.. (2023). Biopiracy: Crying wolf or a lever for equity and conservation?\", \"2018 - Gericke - Kabbos Kwain The Past Present and Possible Future of Kanna\", \"Brendler, T., et al. (2021). Sceletium for Managing Anxiety...\"]\n                },\n                {\n                    \"subsection_id\": \"sub_8.2.2\",\n                    \"title\": \"Durabilité écologique et socio-économique : défis de la transition vers une exploitation responsable\",\n                    \"objective\": \"Analyser les risques écologiques (surexploitation des populations sauvages) et socio-économiques (marginalisation des cueilleurs, qualité des produits) liés à l'exploitation commerciale, et évaluer les pistes pour une filière durable.\",\n                    \"argument_step\": \"Élargir la critique au-delà de l'éthique de la reconnaissance pour inclure les dimensions matérielles et économiques de la durabilité.\",\n                    \"bridge_from_previous\": \"Après avoir discuté de la légitimité de l'appropriation des savoirs, on examine la soutenabilité de l'exploitation de la ressource biologique et de ses retombées.\",\n                    \"bridge_to_next\": \"Les défis identifiés en matière de légitimité et de durabilité appellent une refonte des pratiques. La synthèse finale doit donc proposer un cadre d'action intégré pour y répondre.\",\n                    \"interconnections\": [\n                        {\n                            \"target_subsection_hint\": \"sub_3.4.1\",\n                            \"bridge_type\": \"regulatory\",\n                            \"why_it_matters\": \"Les problèmes de contrôle qualité et de standardisation des produits commerciaux, abordés sous l'angle phytochimique, sont ici reconsidérés comme des enjeux cruciaux de durabilité économique (confiance du marché) et de sécurité sanitaire.\"\n                        }\n                    ],\n                    \"key_terms\": [\"surexploitation\", \"conservation\", \"agriculture durable\", \"chaîne de valeur équitable\", \"contrôle qualité\", \"sécurité des consommateurs\"],\n                    \"questions\": [\"L'exploitation commerciale actuelle de S. tortuosum menace-t-elle la survie de ses populations sauvages ? Quelles alternatives (ex: culture) sont envisageables ?\", \"Comment construire une chaîne de valeur qui bénéficie équitablement aux communautés sources tout en garantissant un produit standardisé et sûr ?\"],\n                    \"expected_evidence_types\": [\"limitation\", \"prior_work\", \"theory\"],\n                    \"kb_queries\": [\"Commercial Product Variability and Safety Concerns\", \"coverage_plan blind_spots (Impact écologique de la cueillette/culture commerciale)\"],\n                    \"acceptance_criteria\": [\"Identification des principaux risques écologiques liés à la cueillette sauvage, étayée par des données sur la distribution et l'écologie de l'espèce.\", \"Proposition d'au moins deux mécanismes concrets pour améliorer la durabilité socio-économique de la filière.\"],\n                    \"min_sources\": 3,\n                    \"candidate_sources\": [\"2024 - Stafford - Skeletons in the closet... (pour la distribution)\", \"2012 - Shikanga - The chemotypic variation... (pour les produits commerciaux)\", \"Laird, S. & Wynberg, R.. (2008). ACCESS AND BENEFIT-SHARING IN PRACTICE... (pour les modèles de chaîne de valeur)\"]\n                }\n            ]\n        },\n        {\n            \"section_id\": \"sec_8.3\",\n            \"title\": \"Vers un cadre intégré pour une ethnopharmacologie critique de S. tortuosum : recommandations et perspectives\",\n            \"objective\": \"Synthétiser les conclusions des analyses précédentes pour formuler des recommandations concrètes et cohérentes destinées aux chercheurs, aux régulateurs, aux industriels et aux communautés, et esquisser un agenda de recherche future intégrant les dimensions critiques.\",\n            \"why_now\": \"En conclusion du chapitre et en prélude à la conclusion générale de la thèse, il s'agit de transformer le diagnostic critique en propositions constructives et en voies de recherche nouvelles.\",\n            \"interconnections\": [\n                {\n                    \"target_subsection_hint\": \"sub_8.1.2\",\n                    \"bridge_type\": \"methodological\",\n                    \"why_it_matters\": \"Les recommandations pour la recherche future doivent directement répondre aux lacunes probantes identifiées (ex: besoin d'essais cliniques robustes, d'études sur la variabilité chimique).\"\n                },\n                {\n                    \"target_subsection_hint\": \"sub_8.2.1\",\n                    \"bridge_type\": \"regulatory\",\n",
+  "found_sources": {},
+  "needs_refinement": true,
+  "refine_iter": 0,
+  "rubric": {
+    "coverage_axes": 0.35,
+    "logical_flow": 0.2,
+    "evidence_readiness": 0.25,
+    "academic_clarity": 0.1,
+    "feasibility": 0.1
+  },
+  "eval_json": {},
+  "score": 0.0,
+  "pass_gate": false,
+  "eval_issues": [],
+  "fix_instructions": "",
+  "eval_breakdown": {},
+  "max_refine_iters": 2,
+  "domain_keywords": [
+    "Sceletium tortuosum",
+    "kanna",
+    "kougoed",
+    "Khoi-San",
+    "ethnopharmacologie",
+    "mesembrine",
+    "mesembrenone",
+    "SERT",
+    "PDE4",
+    "Nagoya",
+    "biopiraterie"
+  ],
+  "research_methods_hint": "Revue critique interdisciplinaire, cartographie bibliographique RAG, synthese de preuves et analyse de gouvernance",
+  "max_micro_chapters": 8,
+  "interconnection_subtlety_target": "medium",
+  "interconnection_min_links_per_chapter": 2,
+  "max_subsections_for_rag": 8,
+  "skip_subsection_rag_if_kb_sources_ge": 14,
+  "rag_enabled": true
+}

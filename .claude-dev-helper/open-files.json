@@ -1,0 +1,62 @@
+[
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/api/endpoints/workflow.py",
+    "timestamp": 1771831634997,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/core/llm/__init__.py",
+    "timestamp": 1771832052223,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/core/config.py",
+    "timestamp": 1771832097262,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/retrieval/__init__.py",
+    "timestamp": 1771832176799,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/core/__init__.py",
+    "timestamp": 1771832218729,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/core/llm/base/__init__.py",
+    "timestamp": 1771832243503,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/core/llm/context/__init__.py",
+    "timestamp": 1771832244041,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/retrieval/evidence/__init__.py",
+    "timestamp": 1771832272342,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/app/core/config/__init__.py",
+    "timestamp": 1771832686924,
+    "focus": false,
+    "openLocation": 0
+  },
+  {
+    "filePath": "/LAB/@thesis/layflow/backend/ARCHITECTURE.md",
+    "timestamp": 1771832739898,
+    "focus": false,
+    "openLocation": 0
+  }
+]

@@ -1,0 +1,56 @@
+# Secrets / local env files
+.env
+.env.*
+!.env.example
+
+# Python cache/build noise
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local virtual environments
+.venv/
+venv/
+
+# Runtime logs
+*.log
+backend/data/logs/
+
+# Model weights (large binary files)
+model_weights/
+
+# Generated distribution mirror (rebuild on demand)
+/dist/layflow-headless/
+
+# Large extracted corpora (regenerate from sources)
+datalab_extraction/
+
+# Backup files
+*.backup
+*.bak
+*.old
+*~
+
+# IDE / Editor artifacts
+.idea/
+.vscode/
+*.swp
+*.swo
+.claude-dev-helper/
+.plugin-config/
+
+# OS artifacts
+.DS_Store
+Thumbs.db
+
+# Local state / tooling
+.sisyphus/
+.blender-toolkit/
+.coverage
+pyright_output.json
+*.pyc
+
+# Broken env var expansion artifacts
+\${qwenHome}/

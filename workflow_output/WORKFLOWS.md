@@ -2,7 +2,7 @@
 
 ## Overview
 
-The headless workflow runner writes execution artifacts during runtime. `workflow_output/` is the default scratch area for these files.
+The headless workflow runner writes execution artifacts during runtime. `workflow_output/` is the default output area.
 
 This folder is not a source-of-truth code path. Templates remain under `backend/app/engine/templates/`.
 
@@ -16,16 +16,11 @@ workflow_output/
 └── sceletium_refactor_run*/...
 ```
 
-## Intentionally Versioned Reference Files
+## Reference Files And Retention
 
-The repository keeps a minimal canonical sample bundle:
-- `sceletium_thesis_data.json`
-- `sceletium_thesis_full.md`
-- `sceletium_thesis_outline.md`
-
-Plus folder documentation:
-- `README.md`
-- `WORKFLOWS.md`
+- Tracked keep-list and retention policy are defined in:
+  - `workflow_output/README.md`
+- Keep `WORKFLOWS.md` focused on generation usage and template pointers.
 
 ## Regeneration Command
 
@@ -33,14 +28,6 @@ Plus folder documentation:
 micromamba run -n layflow-ml scripts/headless.sh run \
   --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
 ```
-
-## Retention Rule
-
-Generated run folders are treated as historical artifacts and are kept by default.
-If an output needs a curated archive copy:
-1. Copy it to `artifacts/consolidated_archives/<YYYYMMDD>/`.
-2. Add a short manifest describing provenance.
-3. Keep the original in `workflow_output/` unless explicit cleanup is requested.
 
 ---
 

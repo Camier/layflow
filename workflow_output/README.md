@@ -1,38 +1,45 @@
 # Workflow Output Directory Guide
 
-Last updated: 2026-02-20
+Last updated: 2026-02-25
 
 Purpose:
-- Store generated outputs from headless workflow runs.
-- Keep only minimal source-like post-processing utilities in this folder.
+- Store transient run outputs from headless workflow executions.
+- Keep only small, intentional reference outputs in git.
 
-Current state:
-- The only files under version control here are `format_thesis_output.py` and `apply_fixes.py`; there are no checked-in JSON/JSONL/MD dumps yet.
-- Consolidation status: boundary is clean (utilities only, no persisted run dumps).
-- When a run produces larger artifacts, keep them transient in this directory and then follow the retention recipe below to move them into `artifacts/consolidated_archives/<YYYYMMDD>/` along with a manifest (see `artifacts/consolidated_archives/README.md` for the archive expectations).
+## Tracked Keep-List
 
-## What Is Maintained Here
+These files are intentionally versioned:
+- `workflow_output/README.md`
+- `workflow_output/WORKFLOWS.md`
+- `workflow_output/sceletium_thesis_data.json`
+- `workflow_output/sceletium_thesis_full.md`
+- `workflow_output/sceletium_thesis_outline.md`
 
-- `workflow_output/format_thesis_output.py`
-  - Formats or merges workflow JSON outputs into markdown.
-- `workflow_output/apply_fixes.py`
-  - Applies small structural fix-ups to output payloads.
+Everything else in this directory should be treated as generated run state.
 
-## What Is Usually Generated
+## Generated Artifacts
 
-- `*.json`, `*.jsonl`, `*.md` run dumps and debug outputs.
-- Temporary files from local formatting and inspection passes.
+Typical generated files and directories include:
+- `<task_id>/global_variables.json`
+- `thesis_run_*/`
+- `thesis-sceletium-outline-*/`
+- ad-hoc debug dumps (`*.json`, `*.jsonl`, `*.md`)
 
-## Usage Rule
+These artifacts are ignored by default and must not be relied on as source inputs.
+
+## Source Of Truth Rule
 
 - Do not use files in `workflow_output/` as workflow template inputs.
-- Use `backend/app/workflows/templates/` as the only canonical template location.
+- Use `backend/app/engine/templates/` as the only canonical template location.
 
-## Retention Recipe
+## Retention Policy
 
-- Keep only the formatter utilities in this folder long-term.
-- For generated run dumps:
-  - Stage or review them under `workflow_output/` temporarily.
-  - Move/archive validated historical outputs under
-    `artifacts/consolidated_archives/<YYYYMMDD>/` with a manifest.
-  - Remove stale local dumps from `workflow_output/` after archiving.
+Historical outputs are intentionally preserved.
+
+For outputs worth preserving long-term:
+1. Keep the original run directory in `workflow_output/` (do not delete by default).
+2. Optionally add an archive copy under `artifacts/consolidated_archives/<YYYYMMDD>/`.
+3. Add a short manifest when archiving so provenance stays clear.
+
+Cleanup rule:
+- Do not remove historical output folders unless explicitly requested for space management.

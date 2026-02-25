@@ -1,6 +1,6 @@
 # Repo Organization Guide (layflow)
 
-Last updated: 2026-02-19
+Last updated: 2026-02-25
 
 Purpose:
 - Clarify where source-of-truth files live.
@@ -13,9 +13,11 @@ Purpose:
 - `scripts/`
   - Operator entrypoints for status, smoke checks, and service launchers.
 - `docs/`
-  - Active operational and environment documentation.
+  - Active operational and environment documentation (`docs/*.md`).
+  - Generated/snapshot docs live under `docs/generated/` and are non-canonical.
+  - Consolidation plan: `docs/REPO_CONSOLIDATION_PLAN.md`.
 - `workflow_output/`
-  - Generated workflow outputs plus two maintained formatter utilities.
+  - Generated workflow outputs plus a small tracked reference keep-list.
 - `artifacts/`
   - Historical diagnostics, run outputs, and archives (non-canonical).
 - `datalab_extraction/`
@@ -27,36 +29,51 @@ Purpose:
   - Rebuild headless bundle with `scripts/build_headless_bundle.sh`.
 - `model_weights/`
   - Local model checkpoints and weights.
+- `data/`
+  - Transitional/local runtime spillover (historical logs); not a canonical source path.
+  - Historical root log spillover is archived under
+    `artifacts/consolidated_archives/20260225/root_data_logs/`.
 
 ## Canonical Source-of-Truth Locations
 
 - Workflow templates:
   - `backend/app/engine/templates/` (workflow JSON templates)
 - Workflow templates docs:
-  - `backend/app/workflows/README.md`
-  - `backend/app/workflows/WORKFLOWS_VERSIONS.md`
+  - `backend/app/engine/README.md`
+  - `backend/app/engine/WORKFLOWS_VERSIONS.md`
 - Runtime scripts:
   - `scripts/`
 - Active operator docs:
   - `docs/`
 
-## Disambiguation: `workflow` vs `workflows` vs `dist`
+## Canonical vs Generated (Quick Table)
+
+| Area | Canonical? | Rule |
+|------|------------|------|
+| `backend/` | Yes | Edit runtime/app logic and backend-facing data docs here. |
+| `scripts/` | Yes | Edit operator entrypoints and shared shell helpers here. |
+| `docs/` | Yes | Keep operational and structural docs here (`docs/*.md`). |
+| `docs/generated/` | No | Generated/snapshot docs only; do not treat as runtime or policy SSOT. |
+| `workflow_output/` | No (except keep-list) | Treat as generated; only keep tracked reference files listed in `workflow_output/README.md`. |
+| `artifacts/` | No | Archive/debug history only; do not treat as runtime source. |
+| `dist/` | No | Generated bundle mirror; rebuild from canonical source. |
+| `datalab_extraction/` | No (for code edits) | Corpus assets only, not an application module. |
+| `data/` | No | Transitional/local runtime output area; avoid relying on it in docs or code paths. |
+
+## Disambiguation: `engine` vs `dist`
 
 These similarly named paths are not duplicates in ownership:
 
-- `backend/app/workflow/`
+- `backend/app/engine/`
   - Runtime engine code (DAG execution, sandbox, checkpoints, node dispatch).
-  - Edit here when changing execution behavior.
-- `backend/app/workflows/`
   - Workflow assets SSOT (templates, blueprint assets, workflow authoring helpers).
-  - Edit here when changing prompts, template JSON, or blueprint code nodes.
-- `dist/layflow-headless/backend/app/workflow/` and `dist/layflow-headless/backend/app/workflows/`
-  - Generated mirrors from `scripts/build_headless_bundle.sh`.
+  - Edit here for both runtime behavior and template/authoring updates.
+- `dist/layflow-headless/backend/app/engine/`
+  - Generated mirror from `scripts/build_headless_bundle.sh`.
   - Do not edit directly; rebuild bundle after canonical changes.
 
 Quick rule:
-- If you are changing behavior at runtime, edit `backend/app/workflow/`.
-- If you are changing template content/assets, edit `backend/app/workflows/`.
+- If you are changing runtime behavior or templates/assets, edit `backend/app/engine/`.
 - If you are in `dist/`, stop and switch to canonical paths.
 
 ## Non-Canonical / Generated Areas
@@ -66,6 +83,14 @@ Quick rule:
 - `dist/` generated headless bundle
 
 Treat these as reproducible outputs unless explicitly promoted to a canonical path.
+
+## Output Preservation Rule
+
+- Historical outputs are kept by default.
+- Do not delete prior run folders in `workflow_output/` during declutter passes.
+- If you need a stable reference set, copy outputs to
+  `artifacts/consolidated_archives/<YYYYMMDD>/` and add a manifest.
+- Use explicit user approval before any bulk output pruning for disk-space reasons.
 
 ## Consolidation Rules
 

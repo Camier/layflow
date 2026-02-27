@@ -1,0 +1,28 @@
+# RAG Proxy Service Dependencies
+#
+# NOTE: This service is designed to run within the layflow-ml micromamba environment.
+# Most dependencies are already available in the environment.
+# Only install if running outside layflow-ml:
+#
+#   pip install -r requirements.txt
+#
+# Dependencies already in layflow-ml:
+# - pydantic, pydantic-settings
+# - httpx
+# - pymilvus
+# - numpy
+#
+# Additional dependencies (install if not present):
+# - fastapi
+# - uvicorn[standard]
+
+# Core web framework (may need installation)
+fastapi>=0.109.0,<1.0.0
+uvicorn[standard]>=0.27.0,<1.0.0
+
+# These are already in layflow-ml but listed for completeness:
+# pydantic>=2.5.0,<3.0.0
+# pydantic-settings>=2.1.0,<3.0.0
+# httpx>=0.26.0,<1.0.0
+# pymilvus>=2.4.0,<3.0.0
+# numpy>=1.26.0,<2.0.0

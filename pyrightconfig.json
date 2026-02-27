@@ -1,15 +1,17 @@
 {
-  "include": ["backend"],
+  "include": ["app", "services", "tools"],
   "exclude": [
     "datalab_extraction",
     "artifacts",
     "model_weights",
-    "workflow_output"
+    "workflow_output",
+    "dist",
+    "htmlcov"
   ],
   "executionEnvironments": [
     {
       "root": ".",
-      "extraPaths": ["backend"]
+      "extraPaths": ["."]
     }
   ]
 }

@@ -1,0 +1,371 @@
+{
+  "research_area": "Ethnopharmacology / Ethnobotany / Psychoactive plant studies",
+  "provisional_research_question": "How can Sceletium tortuosum be studied through an ethno-psycho-pharmacological lens that bridges traditional knowledge and modern science while addressing ethical issues of biopiracy?",
+  "thesis_type": "interdisciplinary",
+  "scope": {
+    "in_scope": [
+      "Historical and contemporary ethnobotanical uses",
+      "Phytochemistry of Sceletium alkaloids",
+      "Pharmacological mechanisms (SERT, PDE4 inhibition)",
+      "Clinical evidence for therapeutic potential",
+      "Legal and ethical frameworks (Nagoya Protocol, CBD)",
+      "Biopiracy and benefit-sharing issues",
+      "Addiction mechanisms and Kanna potential treatment applications",
+      "Immuno-psychiatry and neuroinflammation pathways"
+    ],
+    "out_of_scope": [
+      "Detailed clinical trial protocols",
+      "Agricultural cultivation techniques",
+      "Pharmaceutical manufacturing processes"
+    ]
+  },
+  "mandatory_components": [
+    "Interdisciplinary critical analysis",
+    "Molecule-to-effect causal chain",
+    "Sustainability and equity considerations",
+    "Addiction treatment potential analysis"
+  ],
+  "structure_preferences": {
+    "format": "standard",
+    "chapters": [
+      {
+        "id": "C0",
+        "title": "Introduction générale",
+        "purpose": "Cadrage, problématique, méthodologie"
+      },
+      {
+        "id": "C1",
+        "title": "Contexte historique et ethnobotanique",
+        "purpose": "Usages traditionnels et évolution"
+      },
+      {
+        "id": "C2",
+        "title": "Botanique, taxonomie et écologie",
+        "purpose": "Classification et habitat"
+      },
+      {
+        "id": "C3",
+        "title": "Phytochimie des alcaloïdes",
+        "purpose": "Identification des constituants"
+      },
+      {
+        "id": "C4",
+        "title": "Pharmacologie fondamentale",
+        "purpose": "Mécanismes d'action"
+      },
+      {
+        "id": "C5",
+        "title": "Sourcing et enjeux de qualité",
+        "purpose": "Production et contrôle"
+      },
+      {
+        "id": "C6",
+        "title": "Effets psychoactifs et thérapeutiques",
+        "purpose": "Applications cliniques"
+      },
+      {
+        "id": "C6b",
+        "title": "Addictions et immuno-psychiatrie",
+        "purpose": "Mécanismes d'addiction et potentiel thérapeutique de Kanna"
+      },
+      {
+        "id": "C7",
+        "title": "Enjeux juridiques et éthiques",
+        "purpose": "Biopiraterie et régulation"
+      },
+      {
+        "id": "C8",
+        "title": "Synthèse et conclusion",
+        "purpose": "Intégration et perspectives"
+      }
+    ]
+  },
+  "quality_gates": {
+    "min_sources_per_subsection": 3,
+    "min_sources_per_chapter": 12,
+    "granularity_target": 3,
+    "evidence_policy": "no-claim-without-evidence"
+  },
+  "thread_lines": [
+    {
+      "id": "TL1",
+      "title": "Interdisciplinarité critique",
+      "description": "Articulation entre savoirs traditionnels et données scientifiques modernes"
+    },
+    {
+      "id": "TL2",
+      "title": "De la molécule à l'effet",
+      "description": "Chaîne de causalité: phytochimie -> pharmacologie -> mécanismes -> effets"
+    },
+    {
+      "id": "TL3",
+      "title": "Enjeux de durabilité et d'équité",
+      "description": "Questions éthiques, juridiques et de biopiraterie"
+    },
+    {
+      "id": "TL4",
+      "title": "Addictions et immuno-psychiatrie",
+      "description": "Mécanismes de dépendance et potentiel de Kanna en traitement"
+    }
+  ],
+  "seed_axes": [
+    {
+      "axis_id": "AX1",
+      "label": "Usages traditionnels Khoi-San",
+      "description": "Pratiques rituelles et médicinales historiques",
+      "synonyms": [
+        "kougoed",
+        "kanna",
+        "Khoikhoi",
+        "San"
+      ],
+      "signals_to_look_for": [
+        "tranquilizing",
+        "mood",
+        "social bonding"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum traditional use Khoi San",
+        "kougoed psychoactive effects history",
+        "Sceletium ethnobotany South Africa"
+      ]
+    },
+    {
+      "axis_id": "AX2",
+      "label": "Phytochimie - Alcaloïdes",
+      "description": "Mesembrine, mesembrénone, déméthoxy-mesembrénone",
+      "synonyms": [
+        "mesembrine",
+        "alkaloids",
+        "Sceletium chemistry"
+      ],
+      "signals_to_look_for": [
+        "SERT inhibition",
+        "PDE4",
+        "serotonin"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum alkaloid profile HPLC",
+        "mesembrine serotonin reuptake inhibitor",
+        "Sceletium phytochemistry analysis"
+      ]
+    },
+    {
+      "axis_id": "AX3",
+      "label": "Pharmacologie - Mécanismes",
+      "description": "Inhibition SERT, PDE4, effets neuropharmacologiques",
+      "synonyms": [
+        "pharmacodynamics",
+        "mechanism of action",
+        "SERT",
+        "PDE4"
+      ],
+      "signals_to_look_for": [
+        "antidepressant",
+        "anxiolytic",
+        "nootropic"
+      ],
+      "suggested_queries": [
+        "Sceletium serotonin transporter inhibition",
+        "mesembrine PDE4 inhibition mechanism",
+        "Sceletium neuropsychopharmacology"
+      ]
+    },
+    {
+      "axis_id": "AX4",
+      "label": "Clinical evidence",
+      "description": "Essais cliniques, études humaines, Zembrin",
+      "synonyms": [
+        "clinical trial",
+        "Zembrin",
+        "human study",
+        "efficacy"
+      ],
+      "signals_to_look_for": [
+        "mood",
+        "anxiety",
+        "depression",
+        "clinical"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum clinical trial depression",
+        "Zembrin human study efficacy",
+        "Sceletium clinical evidence anxiety"
+      ]
+    },
+    {
+      "axis_id": "AX5",
+      "label": "Legal & Ethical",
+      "description": "Nagoya Protocol, biopiracy, benefit sharing",
+      "synonyms": [
+        "biopiracy",
+        "CBD",
+        "Nagoya",
+        "benefit sharing",
+        "IP"
+      ],
+      "signals_to_look_for": [
+        "patent",
+        "access",
+        "traditional knowledge"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum patent biopiracy",
+        "Nagoya Protocol Sceletium South Africa",
+        "traditional knowledge benefit sharing"
+      ]
+    },
+    {
+      "axis_id": "AX6",
+      "label": "Taxonomie & Botanique",
+      "description": "Aizoaceae, Mesembryanthemoideae, taxonomie",
+      "synonyms": [
+        "taxonomy",
+        "Aizoaceae",
+        "morphology",
+        "identification"
+      ],
+      "signals_to_look_for": [
+        "Aizoaceae",
+        "species identification",
+        "distribution"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum taxonomy Aizoaceae",
+        "Sceletium morphology identification",
+        "Sceletium distribution South Africa"
+      ]
+    },
+    {
+      "axis_id": "AX7",
+      "label": "Ecologie & Conservation",
+      "description": "Habitat, distribution, vulnérabilité, CITES",
+      "synonyms": [
+        "conservation",
+        "endangered",
+        "habitat",
+        "sustainability"
+      ],
+      "signals_to_look_for": [
+        "endemic",
+        "vulnerable",
+        "harvesting"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum conservation status",
+        "Sceletium ecology habitat sustainability",
+        "Sceletium wild harvest conservation"
+      ]
+    },
+    {
+      "axis_id": "AX8",
+      "label": "Sourcing & Production",
+      "description": "Culture, synthèse, standardisation, Zembrin",
+      "synonyms": [
+        "cultivation",
+        "synthesis",
+        "production",
+        "standardization"
+      ],
+      "signals_to_look_for": [
+        "cultivar",
+        "agriculture",
+        "quality control"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum cultivation methods",
+        "Sceletium alkaloid synthesis",
+        "Zembrin production quality control"
+      ]
+    },
+    {
+      "axis_id": "AX9",
+      "label": "Addiction Mechanisms",
+      "description": "Neurobiological bases of addiction, dopamine, glutamate, reward pathways",
+      "synonyms": [
+        "addiction",
+        "dopamine",
+        "reward pathway",
+        "substance use disorder",
+        "dependence"
+      ],
+      "signals_to_look_for": [
+        "dopamine",
+        "glutamate",
+        "reward",
+        "craving",
+        "withdrawal",
+        "relapse"
+      ],
+      "suggested_queries": [
+        "addiction neurobiology dopamine reward pathway",
+        "glutamate addiction mechanism treatment",
+        "substance use disorder neuropharmacology",
+        "addiction treatment targets pharmaceutical"
+      ]
+    },
+    {
+      "axis_id": "AX10",
+      "label": "Immuno-Psychiatry",
+      "description": "Neuroinflammation, cytokines, brain-immune axis, psychiatric disorders",
+      "synonyms": [
+        "neuroinflammation",
+        "cytokines",
+        "brain-immune axis",
+        "immuno-psychiatry",
+        "inflammatory hypothesis"
+      ],
+      "signals_to_look_for": [
+        "IL-6",
+        "TNF-alpha",
+        "microglia",
+        "blood-brain barrier",
+        "depression",
+        "anxiety"
+      ],
+      "suggested_queries": [
+        "immuno-psychiatry neuroinflammation depression",
+        "cytokines brain function psychiatric",
+        "microglia neuroinflammation treatment target",
+        "brain immune axis depression anxiety"
+      ]
+    },
+    {
+      "axis_id": "AX11",
+      "label": "Kanna Addiction Treatment Potential",
+      "description": "Sceletium as potential treatment for substance use disorders",
+      "synonyms": [
+        "Sceletium addiction",
+        "kanna substance abuse",
+        "kanna withdrawal",
+        "kanna craving reduction"
+      ],
+      "signals_to_look_for": [
+        "addiction treatment",
+        "craving reduction",
+        "withdrawal relief",
+        "relapse prevention"
+      ],
+      "suggested_queries": [
+        "Sceletium tortuosum addiction treatment potential",
+        "kanna substance abuse treatment",
+        "mesembrine addiction mechanism",
+        "Sceletium dopamine modulation"
+      ]
+    }
+  ],
+  "assumptions": [
+    "Primary language of sources: English with some French",
+    "Focus on peer-reviewed literature",
+    "Sufficient clinical data exists for analysis",
+    "Emerging research on immuno-psychiatry provides sufficient evidence for analysis",
+    "Addiction mechanisms literature is extensive and applicable to plant-based treatments"
+  ],
+  "risks": [
+    "Limited human clinical trial data",
+    "Variable alkaloid content in wild populations",
+    "Complex legal frameworks across jurisdictions",
+    "Emerging field of immuno-psychiatry may have limited long-term data",
+    "Addiction treatment potential of Kanna is largely unexplored"
+  ]
+}

@@ -1,0 +1,984 @@
+{
+  "workflow_id": "thesis_merged_fba17c5e-bf2f-4d40-9964-b56bfc76c74c",
+  "workflow_name": "Thesis Blueprint + Eval Auto-Repair (Merged v1)",
+  "workflow_config": {},
+  "username": "thesis",
+  "nodes": [
+    {
+      "id": "n0",
+      "type": "start",
+      "data": {
+        "name": "Start"
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "n1",
+      "type": "vlm",
+      "data": {
+        "name": "Requirements",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "requirements",
+        "mcpUse": {},
+        "vlmInput": "Elabore le cahier des charges de these pour: {{thesis_topic}}",
+        "prompt": "Tu es un directeur de thèse et un architecte de manuscrits académiques. Ta mission : produire un cahier des charges opérationnel (JSON) pour construire un plan de thèse très détaillé. Tu ne dois PAS inventer de contraintes institutionnelles : si non fourni, utilise des hypothèses génériques et marque-les comme assumed. Tu dois renvoyer UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\nSujet de thèse : {{thesis_topic}}\nDiplôme : {{thesis_degree}}\nFormat : {{thesis_format}}\nLangue : {{thesis_language}}\nDiscipline (indice) : {{discipline_hint}}\nNiveau de granularité attendu : niveau {{granularity_target}}\nLongueur cible : {{target_length_pages}} pages\nStyle de citation : {{citation_style}}\n\nProduis un JSON requirements contenant:\n- research_area\n- provisional_research_question\n- thesis_type (empirical/theoretical/mixed/review-based/unknown)\n- scope: in_scope[], out_of_scope[]\n- mandatory_components[]\n- structure_preferences{}\n- quality_gates{min_sources_per_subsection={{min_sources_per_subsection}}, min_sources_per_chapter={{min_sources_per_chapter}}, granularity_target={{granularity_target}}, evidence_policy:'no-claim-without-evidence'}\n- assumptions[]\n- risks[]\n- output_contract{}\n\nContraintes:\n- JSON strict, pas de texte autour\n- Toutes les clés doivent exister\n- Si incertain: 'unknown' + ajouter une assumption\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau a couvrir explicitement: usages Khoi-San; botanique/taxonomie/ecologie; phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone); pharmacologie mecanistique (SERT/PDE4 et voies associees); evidence preclinique et clinique; sourcing/standardisation/qualite; gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages); synthese critique.\n- Interdiction des chapitres generiques hors-sujet non ancrés sur Sceletium.\n- Chaque chapitre/section/sous-section doit contribuer explicitement a la question de recherche.\n\nCONTRAINTE JSON (OBLIGATOIRE):\n- Sortie JSON stricte uniquement. Pas de Markdown, pas de bloc ```json, pas de texte avant/apres.\n- Objet JSON complet et ferme (accolades/crochets).\n- Si incertain: utiliser 'unknown' dans la valeur, sans casser le schema.\n\nGARDE-FOUS INTERCONNEXIONS (OBLIGATOIRE):\n- Ajouter interconnection_policy {allowed_bridge_types:[\"methodologique\",\"causal\",\"epistemique\",\"historique\",\"gouvernance\"], subtlety_target:\"{{interconnection_subtlety_target}}\", avoid_obvious_transitions:true, max_repeated_bridge_pattern:2}.\n- Ajouter coverage_plan {core_axes_min:8, optional_axes_max:4, blind_spots_to_monitor[]}.\n- Les ponts doivent etre argumentatifs et necessaires, jamais cosmetiques.\n",
+        "modelConfig": {
+          "model_id": "thesis_deepseek_reasoner",
+          "model_name": "deepseek-reasoner",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.2,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 300,
+        "y": 0
+      }
+    },
+    {
+      "id": "n2",
+      "type": "vlm",
+      "data": {
+        "name": "Seed Axes",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "seed_axes_json",
+        "mcpUse": {},
+        "vlmInput": "Genere les axes initiaux depuis requirements: {{requirements}}",
+        "prompt": "Tu es un analyste bibliographique. Tu dois proposer des axes (thèmes) et des requêtes de recherche pour cartographier une base de 129 PDF scientifiques. Tu renvoies UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\nRequirements JSON: {{requirements}}\n\nGénère un JSON avec:\n- seed_axes: 10 à 20 axes {axis_id,label,description,synonyms[],signals_to_look_for[],suggested_queries[3..6]}\n- mapping_strategy{pass_1_goal, pass_2_goal, stop_condition}\n\nContraintes:\n- axes non redondants\n- requêtes variées (FR/EN si utile)\n- JSON strict\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau a couvrir explicitement: usages Khoi-San; botanique/taxonomie/ecologie; phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone); pharmacologie mecanistique (SERT/PDE4 et voies associees); evidence preclinique et clinique; sourcing/standardisation/qualite; gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages); synthese critique.\n- Interdiction des chapitres generiques hors-sujet non ancrés sur Sceletium.\n- Chaque chapitre/section/sous-section doit contribuer explicitement a la question de recherche.\n\nCONTRAINTE JSON (OBLIGATOIRE):\n- Sortie JSON stricte uniquement. Pas de Markdown, pas de bloc ```json, pas de texte avant/apres.\n- Objet JSON complet et ferme (accolades/crochets).\n- Si incertain: utiliser 'unknown' dans la valeur, sans casser le schema.\n\nCONTRAINTE AXES+RELATIONS (OBLIGATOIRE):\n- Ajouter axis_relations:[{from_axis,to_axis,bridge_type,non_obvious_angle,why_it_matters}].\n- Ajouter blind_spots:[{topic,why_missing,risk_if_ignored,query_hint}].\n- Eviter les relations triviales de type \"A puis B\" sans mecanisme explicatif.\n",
+        "modelConfig": {
+          "model_id": "thesis_deepseek_reasoner",
+          "model_name": "deepseek-reasoner",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.2,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    },
+    {
+      "id": "n3",
+      "type": "code",
+      "data": {
+        "name": "Parse Seeds",
+        "code": "# Code Node: Parse Seed Axes (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    data = parse_obj(inputs.get('seed_axes_json', {}), {})\n    axes = []\n    if isinstance(data, dict):\n        axes = data.get('seed_axes') or data.get('axes') or []\n\n    if not isinstance(axes, list):\n        axes = []\n\n    if not axes:\n        # Fallback for robustness when model returns malformed JSON\n        fallback_labels = [\n            'Usages ethnobotaniques Khoi-San',\n            'Botanique, taxonomie et ecologie',\n            'Phytochimie des alcaloides',\n            'Pharmacologie mecanistique (SERT/PDE4)',\n            'Preuves precliniques et cliniques',\n            'Standardisation, qualite et variabilite',\n            'Gouvernance juridique et ethique (Nagoya)',\n            'Synthese critique et agenda de recherche'\n        ]\n        axes = []\n        for i, label in enumerate(fallback_labels, start=1):\n            axes.append({\n                'axis_id': f'AX{i}',\n                'label': label,\n                'description': label,\n                'synonyms': [],\n                'signals_to_look_for': [],\n                'suggested_queries': [\n                    f\"Sceletium tortuosum {label}\",\n                    f\"kanna {label}\",\n                    f\"Sceletium review {label}\"\n                ]\n            })\n\n    print('####Global variable updated####')\n    print(f\"seed_axes = {json.dumps(axes, ensure_ascii=False)}\")\n    print(f\"axes_count = {len(axes)}\")\n    print('loop_idx = 0')\n"
+      },
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    },
+    {
+      "id": "n4_init",
+      "type": "code",
+      "data": {
+        "name": "Init Loop 1",
+        "code": "# Code Node: Init Loop Index (Layra Protocol)\ndef main(inputs):\n    print(\"####Global variable updated####\")\n    print(\"loop_idx = 0\")\n    print(\"needs_refinement = True\")\n    print(\"refine_iter = 0\")\n    print(\"chapter_idx = 0\")\n    print(\"subsection_idx = 0\")"
+      },
+      "position": {
+        "x": 1200,
+        "y": 0
+      }
+    },
+    {
+      "id": "n4_loop",
+      "type": "loop",
+      "data": {
+        "name": "KB Loop",
+        "loopType": "condition",
+        "condition": "rag_enabled == True and loop_idx < axes_count"
+      },
+      "position": {
+        "x": 1500,
+        "y": 0
+      }
+    },
+    {
+      "id": "n4_get",
+      "type": "code",
+      "data": {
+        "name": "Get Axis",
+        "code": "# Code Node: Get Axis By Index (Layra Protocol)\ndef main(inputs):\n    import json\n    from ast import literal_eval as parse_val\n    # Variables in Layra are often strings that need eval\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try: return parse_val(v)\n            except: return v\n        return v\n\n    idx = get_val(\"loop_idx\", 0)\n    axes = get_val(\"seed_axes\", [])\n    \n    print(\"####Global variable updated####\")\n    if idx < len(axes):\n        axis = axes[idx]\n        # Must expose 'axis' for prompt {{axis}}\n        val = json.dumps(axis)\n        print(f\"axis = {val}\")\n    else:\n        print(\"axis = ''\")"
+      },
+      "position": {
+        "x": 1500,
+        "y": 300
+      }
+    },
+    {
+      "id": "n4_rag",
+      "type": "vlm",
+      "data": {
+        "name": "Extract",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "current_axis_result",
+        "mcpUse": {},
+        "vlmInput": "Extract from KB for axis: {{axis}}",
+        "prompt": "Tu es un extracteur bibliographique. Tu dois utiliser UNIQUEMENT le contexte récupéré depuis la Knowledge Base. Tu renvoies UNIQUEMENT du JSON valide. Si l’information n’est pas dans le contexte : 'unknown'.\n\nINPUT VARIABLES:\nAxe: {{axis}}\n\nÀ partir du CONTEXTE KB fourni (RAG), renvoie:\n{\n  axis_id,\n  themes_found:[{name,rationale,signals[]}],\n  concepts_found:[{name,definition_hint,notes}],\n  methods_found:[{name,how_used,notes}],\n  datasets_found:[{name,what_it_is,notes}],\n  debates_found:[{topic,positions[],notes}],\n  candidate_sources:[{doc_ref,year,why_relevant,useful_for[],}]\n}\n\nContraintes:\n- si pas d’identifiant exact: doc_ref='unknown'\n- ne fabrique pas de références\n- JSON strict",
+        "modelConfig": {
+          "model_id": "thesis_zai_glm_5_coding",
+          "model_name": "zai-glm-5-coding",
+          "model_url": "https://api.z.ai/api/paas/v4",
+          "api_key": "",
+          "base_used": [
+            {
+              "name": "Thesis Corpus",
+              "baseId": "colpali_kanna_128"
+            }
+          ],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.5,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 1800,
+        "y": 300
+      }
+    },
+    {
+      "id": "n4_acc",
+      "type": "code",
+      "data": {
+        "name": "Accumulate",
+        "code": "# Code Node: Accumulate KB Map (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if \"{\" in s and \"}\" in s:\n                c = s[s.find(\"{\"):s.rfind(\"}\") + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    kb_map = parse_obj(inputs.get('kb_map'), {\n        'themes': [], 'concepts': [], 'methods': [], 'datasets': [], 'debates': [], 'sources': []\n    })\n    current = parse_obj(inputs.get('current_axis_result'), {})\n\n    if not isinstance(kb_map, dict):\n        kb_map = {'themes': [], 'concepts': [], 'methods': [], 'datasets': [], 'debates': [], 'sources': []}\n\n    for k in ['themes', 'concepts', 'methods', 'datasets', 'debates', 'sources']:\n        if not isinstance(kb_map.get(k), list):\n            kb_map[k] = []\n\n    if isinstance(current, dict):\n        key_pairs = [\n            ('themes_found', 'themes'),\n            ('concepts_found', 'concepts'),\n            ('methods_found', 'methods'),\n            ('datasets_found', 'datasets'),\n            ('debates_found', 'debates'),\n            ('candidate_sources', 'sources'),\n        ]\n        for src_key, dst_key in key_pairs:\n            vals = current.get(src_key, [])\n            if isinstance(vals, list):\n                kb_map[dst_key].extend([x for x in vals if isinstance(x, dict)])\n\n    print('####Global variable updated####')\n    print(f\"kb_map = {json.dumps(kb_map, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 2100,
+        "y": 300
+      }
+    },
+    {
+      "id": "n4_inc",
+      "type": "code",
+      "data": {
+        "name": "Inc Loop 1",
+        "code": "# Code Node: Inc Loop Index (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try: return parse_val(v)\n            except: return v\n        return v\n\n    idx = get_val(\"loop_idx\", 0)\n    print(\"####Global variable updated####\")\n    print(f\"loop_idx = {idx + 1}\")"
+      },
+      "position": {
+        "x": 2400,
+        "y": 300
+      }
+    },
+    {
+      "id": "n5",
+      "type": "code",
+      "data": {
+        "name": "Normalize KB",
+        "code": "# Code Node: Normalize KB Map (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if \"{\" in s and \"}\" in s:\n                c = s[s.find(\"{\"):s.rfind(\"}\") + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    kb_map = parse_obj(inputs.get('kb_map'), {})\n    if not isinstance(kb_map, dict):\n        kb_map = {}\n\n    def dedup(lst, key_name):\n        seen = set()\n        out = []\n        for item in lst or []:\n            if not isinstance(item, dict):\n                continue\n            v = str(item.get(key_name, '')).strip().lower()\n            if not v or v in seen:\n                continue\n            seen.add(v)\n            out.append(item)\n        return out\n\n    kb_map['themes'] = dedup(kb_map.get('themes', []), 'name')\n    kb_map['concepts'] = dedup(kb_map.get('concepts', []), 'name')\n    kb_map['methods'] = dedup(kb_map.get('methods', []), 'name')\n    kb_map['datasets'] = dedup(kb_map.get('datasets', []), 'name')\n    kb_map['debates'] = dedup(kb_map.get('debates', []), 'name')\n    kb_map['sources'] = dedup(kb_map.get('sources', []), 'doc_ref')\n\n    print('####Global variable updated####')\n    print(f\"kb_map = {json.dumps(kb_map, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 1800,
+        "y": 0
+      }
+    },
+    {
+      "id": "n6",
+      "type": "vlm",
+      "data": {
+        "name": "Macro Gen",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "macro_outline",
+        "mcpUse": {},
+        "vlmInput": "Genere le plan macro depuis la cartographie: {{kb_map}}",
+        "prompt": "Tu es directeur de these et architecte argumentatif.\nBut: produire un plan macro de these en francais, coherent, couvrant bien le perimetre Sceletium, avec des liens inter-chapitres utiles mais non mecaniques.\nSortie: JSON STRICT uniquement.\n\nINPUTS:\n- requirements: {{requirements}}\n- kb_map: {{kb_map}}\n- format: {{thesis_format}}\n- langue: {{thesis_language}}\n\nOUTPUT JSON:\n{\n  \"thesis_title\": \"...\",\n  \"argument_map\": {\n    \"central_claim_or_goal\": \"...\",\n    \"chapter_logic\": [\n      {\"chapter_id\":\"chap_1\",\"why_here\":\"...\",\"feeds_into_next\":\"chap_2\"}\n    ]\n  },\n  \"chapters\": [\n    {\n      \"chapter_id\": \"chap_1\",\n      \"title\": \"...\",\n      \"chapter_type\": \"introduction|literature_review|theoretical_framework|methodology|results|analysis|discussion|conclusion|paper|appendix|unknown\",\n      \"role_in_argument\": \"...\",\n      \"goal\": \"...\",\n      \"key_questions\": [\"...\"],\n      \"anchor_terms\": [\"...\"],\n      \"depends_on\": [\"chap_X\"],\n      \"narrative_transition_to_next\": \"...\",\n      \"bridge_to_next\": {\n        \"bridge_type\": \"mechanistic|historical|methodological|regulatory|evidence_tension|translation|unknown\",\n        \"rationale\": \"...\",\n        \"subtlety_note\": \"...\"\n      },\n      \"expected_length_pages\": 0\n    }\n  ],\n  \"length_budget_check\": {\n    \"target_length_pages\": {{target_length_pages}},\n    \"sum_expected_length_pages\": 0,\n    \"note\": \"...\"\n  }\n}\n\nContraintes:\n- Cibler {{max_micro_chapters}} chapitres (plus ou moins 1 avec justification explicite).\n- Couvrir explicitement: usages Khoi-San; botanique/ecologie; phytochimie (mesembrine, mesembrenone, demethoxy-mesembrenone); pharmacologie (SERT/PDE4); preuves precliniques/cliniques; standardisation/qualite; gouvernance juridique/ethique (Nagoya, partage des avantages); synthese critique.\n- Chaque chapitre doit avoir une fonction argumentative distincte.\n- Eviter les ponts triviaux; preferer des transitions qui expliquent le pourquoi du passage.\n- JSON strict, pas de texte hors JSON.\n- Cibles d'interconnexion: subtilite {{interconnection_subtlety_target}}; au moins {{interconnection_min_links_per_chapter}} liens argumentatifs utiles par chapitre.",
+        "modelConfig": {
+          "model_id": "thesis_minimax_m2_5",
+          "model_name": "zai-glm-5-coding",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.2,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 2100,
+        "y": 0
+      }
+    },
+    {
+      "id": "n7",
+      "type": "code",
+      "data": {
+        "name": "Parse Chapters",
+        "code": "# Code Node: Parse Macro Chapters (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    macro = parse_obj(inputs.get('macro_outline', {}), {})\n    if not isinstance(macro, dict):\n        macro = {}\n\n    chapters = macro.get('chapters', []) or []\n    if not isinstance(chapters, list):\n        chapters = []\n\n    if not chapters:\n        fallback = [\n            ('chap_1', 'Cadre historique et ethnobotanique de Sceletium'),\n            ('chap_2', 'Botanique, taxonomie et ecologie'),\n            ('chap_3', 'Phytochimie et profils alcaloidiques'),\n            ('chap_4', 'Pharmacologie mecanistique (SERT/PDE4)'),\n            ('chap_5', 'Preuves precliniques et cliniques'),\n            ('chap_6', 'Standardisation, qualite et reproductibilite'),\n            ('chap_7', 'Enjeux juridiques, ethiques et partage des avantages'),\n            ('chap_8', 'Synthese critique et perspectives'),\n        ]\n        chapters = []\n        for cid, title in fallback:\n            chapters.append({\n                'chapter_id': cid,\n                'title': title,\n                'chapter_type': 'analysis',\n                'role_in_argument': 'Construire une progression argumentative coherente',\n                'goal': title,\n                'key_questions': [],\n                'anchor_terms': ['Sceletium tortuosum'],\n                'depends_on': [],\n                'narrative_transition_to_next': ''\n            })\n\n    macro['chapters'] = chapters\n\n    print('####Global variable updated####')\n    print(f\"macro_outline = {json.dumps(macro, ensure_ascii=False)}\")\n    print(f\"chapters_list = {json.dumps(chapters, ensure_ascii=False)}\")\n    print(f\"chapters_count = {len(chapters)}\")\n"
+      },
+      "position": {
+        "x": 2400,
+        "y": 0
+      }
+    },
+    {
+      "id": "n8_loop",
+      "type": "loop",
+      "data": {
+        "name": "Micro Loop",
+        "loopType": "condition",
+        "condition": "chapter_idx < chapters_count"
+      },
+      "position": {
+        "x": 2700,
+        "y": 0
+      }
+    },
+    {
+      "id": "n8_get",
+      "type": "code",
+      "data": {
+        "name": "Get Chap",
+        "code": "# Code Node: Get Chapter By Index (Layra Protocol)\ndef main(inputs):\n    import json\n    from ast import literal_eval as parse_val\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try: return parse_val(v)\n            except: return v\n        return v\n\n    idx = get_val(\"chapter_idx\", 0)\n    lst = get_val(\"chapters_list\", [])\n    \n    print(\"####Global variable updated####\")\n    if idx < len(lst):\n        print(f\"chapter = {json.dumps(lst[idx])}\")\n    else:\n        print(\"chapter = ''\")"
+      },
+      "position": {
+        "x": 2700,
+        "y": 300
+      }
+    },
+    {
+      "id": "n8_gen",
+      "type": "vlm",
+      "data": {
+        "name": "Micro Gen",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "micro_chapter",
+        "mcpUse": {},
+        "vlmInput": "Genere le plan micro pour le chapitre: {{chapter}}",
+        "prompt": "Tu es directeur de these et redacteur de plan analytique.\nTu detailles UN chapitre en sections/sous-sections (niveau 3) avec progression argumentative claire et style academique francais fluide.\nSortie: JSON STRICT uniquement.\n\nINPUTS:\n- requirements: {{requirements}}\n- kb_map: {{kb_map}}\n- chapter: {{chapter}}\n\nOUTPUT JSON:\n{\n  \"chapter_id\":\"...\",\n  \"title\":\"...\",\n  \"chapter_type\":\"...\",\n  \"role_in_argument\":\"...\",\n  \"goal\":\"...\",\n  \"anchor_terms\":[\"...\"],\n  \"narrative_transition_to_next\":\"...\",\n  \"sections\":[\n    {\n      \"section_id\":\"sec_X.Y\",\n      \"title\":\"...\",\n      \"objective\":\"...\",\n      \"why_now\":\"...\",\n      \"interconnections\":[\n        {\"target_subsection_hint\":\"sub_X.Y.Z\",\"bridge_type\":\"mechanistic|historical|methodological|regulatory|evidence_tension|translation|unknown\",\"why_it_matters\":\"...\"}\n      ],\n      \"subsections\":[\n        {\n          \"subsection_id\":\"sub_X.Y.Z\",\n          \"title\":\"...\",\n          \"objective\":\"...\",\n          \"argument_step\":\"...\",\n          \"bridge_from_previous\":\"...\",\n          \"bridge_to_next\":\"...\",\n          \"interconnections\":[\n            {\"target_subsection_hint\":\"sub_X.Y.Z\",\"bridge_type\":\"mechanistic|historical|methodological|regulatory|evidence_tension|translation|unknown\",\"why_it_matters\":\"...\"}\n          ],\n          \"key_terms\":[\"...\"],\n          \"questions\":[\"...\"],\n          \"expected_evidence_types\":[\"definition|theory|prior_work|method|result|limitation|comparison|unknown\"],\n          \"kb_queries\":[\"...\"],\n          \"acceptance_criteria\":[\"...\"],\n          \"min_sources\": {{min_sources_per_subsection}},\n          \"candidate_sources\": []\n        }\n      ]\n    }\n  ]\n}\n\nContraintes:\n- Minimum 2 sections et 2 sous-sections par section.\n- Chaque section doit contribuer explicitement a la question centrale du chapitre.\n- Liens inter-sections subtils: faire progresser l'argument sans repetition ni juxtaposition artificielle.\n- Pour chaque section: au moins 1 entree interconnections.\n- Pour chaque sous-section: au moins 1 entree interconnections OU un bridge_to_next informatif (pas \"N/A\").\n- Terminologie stable; titres courts et precis.\n- JSON strict, aucun texte hors JSON.\n- Integrer des ponts discrets entre sections/sous-sections selon cible {{interconnection_subtlety_target}} (eviter les transitions mecaniques); viser au moins {{interconnection_min_links_per_chapter}} liens pertinents au niveau du chapitre.\n",
+        "modelConfig": {
+          "model_id": "thesis_kimi_k2_5",
+          "model_name": "kimi-coding",
+          "model_url": "https://api.z.ai/api/paas/v4",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.3,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 3000,
+        "y": 300
+      }
+    },
+    {
+      "id": "n8_app",
+      "type": "code",
+      "data": {
+        "name": "Append",
+        "code": "# Code Node: Append/Merge Micro (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get('micro_outline', {}), {})\n    new_ch = parse_obj(inputs.get('micro_chapter', {}), {})\n\n    if not isinstance(micro, dict):\n        micro = {}\n    micro.setdefault('chapters', [])\n    if not isinstance(micro.get('chapters'), list):\n        micro['chapters'] = []\n\n    if isinstance(new_ch, dict) and isinstance(new_ch.get('chapter'), dict):\n        new_ch = new_ch['chapter']\n\n    if isinstance(new_ch, dict) and new_ch:\n        cid = new_ch.get('chapter_id')\n        if not cid:\n            cid = f\"chap_{len(micro['chapters']) + 1}\"\n            new_ch['chapter_id'] = cid\n        replaced = False\n        if cid:\n            for i, ch in enumerate(micro['chapters']):\n                if isinstance(ch, dict) and ch.get('chapter_id') == cid:\n                    merged = dict(ch)\n                    for k, v in new_ch.items():\n                        if k == 'sections' and isinstance(v, list) and v:\n                            merged[k] = v\n                        elif v is None:\n                            continue\n                        elif isinstance(v, str) and not v.strip():\n                            continue\n                        elif isinstance(v, list) and not v:\n                            continue\n                        else:\n                            merged[k] = v\n                    merged.setdefault('sections', ch.get('sections', []))\n                    micro['chapters'][i] = merged\n                    replaced = True\n                    break\n        if not replaced:\n            new_ch.setdefault('sections', [])\n            micro['chapters'].append(new_ch)\n\n    print('####Global variable updated####')\n    print(f\"micro_outline = {json.dumps(micro, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 3300,
+        "y": 300
+      }
+    },
+    {
+      "id": "n8_inc",
+      "type": "code",
+      "data": {
+        "name": "Inc Loop 2",
+        "code": "# Code Node: Inc Chapter Index (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try: return parse_val(v)\n            except: return v\n        return v\n\n    idx = get_val(\"chapter_idx\", 0)\n    print(\"####Global variable updated####\")\n    print(f\"chapter_idx = {idx + 1}\")"
+      },
+      "position": {
+        "x": 3600,
+        "y": 300
+      }
+    },
+    {
+      "id": "n9",
+      "type": "code",
+      "data": {
+        "name": "Flatten Subs",
+        "code": "# Code Node: Flatten Subsections (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if \"{\" in s and \"}\" in s:\n                c = s[s.find(\"{\"):s.rfind(\"}\") + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get('micro_outline'), {})\n    max_subs = parse_obj(inputs.get('max_subsections_for_rag'), 8)\n    try:\n        max_subs = int(max_subs)\n    except Exception:\n        max_subs = 8\n\n    subs = []\n    if isinstance(micro, dict):\n        for ch in micro.get('chapters', []) or []:\n            if not isinstance(ch, dict):\n                continue\n            for sec in ch.get('sections', []) or []:\n                if not isinstance(sec, dict):\n                    continue\n                for s in sec.get('subsections', []) or []:\n                    if isinstance(s, dict):\n                        item = dict(s)\n                        item['_ch_title'] = ch.get('title')\n                        item['_chapter_id'] = ch.get('chapter_id')\n                        item['_section_id'] = sec.get('section_id')\n                        subs.append(item)\n\n    # prioritize subsections with fewer attached sources first\n    def source_count(x):\n        c = x.get('candidate_sources', [])\n        return len(c) if isinstance(c, list) else 0\n    subs.sort(key=source_count)\n\n    if max_subs > 0:\n        subs = subs[:max_subs]\n\n    print('####Global variable updated####')\n    print(f\"subsections_list = {json.dumps(subs, ensure_ascii=False)}\")\n    print(f\"subsections_count = {len(subs)}\")\n    print('subsection_idx = 0')\n"
+      },
+      "position": {
+        "x": 3000,
+        "y": 0
+      }
+    },
+    {
+      "id": "n10_loop",
+      "type": "loop",
+      "data": {
+        "name": "Source Loop",
+        "loopType": "condition",
+        "condition": "rag_enabled == True and subsection_idx < subsections_count and (skip_subsection_rag_if_kb_sources_ge <= 0 or len(kb_map.get(\"sources\", [])) < skip_subsection_rag_if_kb_sources_ge)"
+      },
+      "position": {
+        "x": 3300,
+        "y": 0
+      }
+    },
+    {
+      "id": "n10_get",
+      "type": "code",
+      "data": {
+        "name": "Get Sub",
+        "code": "# Code Node: Get Subsection (Layra Protocol)\ndef main(inputs):\n    import json\n    from ast import literal_eval as parse_val\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try: return parse_val(v)\n            except: return v\n        return v\n\n    idx = get_val(\"subsection_idx\", 0)\n    lst = get_val(\"subsections_list\", [])\n    \n    print(\"####Global variable updated####\")\n    if idx < len(lst):\n        print(f\"subsection = {json.dumps(lst[idx])}\")\n    else:\n        print(\"subsection = ''\")"
+      },
+      "position": {
+        "x": 3300,
+        "y": 300
+      }
+    },
+    {
+      "id": "n10_rag",
+      "type": "vlm",
+      "data": {
+        "name": "Find Sources",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "found_sources",
+        "mcpUse": {},
+        "vlmInput": "Retrieve sources for subsection: {{subsection}}",
+        "prompt": "Tu es un assistant de recherche. Tu utilises UNIQUEMENT le contexte recupere depuis la KB. Tu renvoies UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\nSous-section: {{subsection}}\n\nUtilise kb_queries pour recuperer du contexte. A partir du CONTEXTE, renvoie:\n{ subsection_id, candidate_sources:[{doc_ref,year,why_relevant,best_for[],confidence:0.0}] }\n\nContraintes:\n- Prioriser les sources directement exploitables pour l'argument_step et les questions de la sous-section.\n- Viser {{min_sources_per_subsection}} sources quand possible; sinon retourner le maximum trouve sans invention.\n- Si aucune source claire: candidate_sources=[].\n- Ne fabrique pas de references.\n- JSON strict.",
+        "modelConfig": {
+          "model_id": "thesis_zai_glm_5_coding",
+          "model_name": "zai-glm-5-coding",
+          "model_url": "https://api.z.ai/api/paas/v4",
+          "api_key": "",
+          "base_used": [
+            {
+              "name": "Thesis Corpus",
+              "baseId": "colpali_kanna_128"
+            }
+          ],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.5,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 3600,
+        "y": 300
+      }
+    },
+    {
+      "id": "n10_mer",
+      "type": "code",
+      "data": {
+        "name": "Merge",
+        "code": "# Code Node: Merge Sources (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get('micro_outline', {}), {})\n    found = parse_obj(inputs.get('found_sources', {}), {})\n\n    if not isinstance(micro, dict):\n        micro = {}\n\n    sid = found.get('subsection_id') if isinstance(found, dict) else None\n    srcs = found.get('candidate_sources', []) if isinstance(found, dict) else []\n    if not isinstance(srcs, list):\n        srcs = []\n\n    def dedup_sources(items):\n        seen = set()\n        out = []\n        for item in items:\n            if not isinstance(item, dict):\n                continue\n            doc_ref = str(item.get('doc_ref', '')).strip().lower()\n            year = str(item.get('year', '')).strip()\n            key = (doc_ref, year)\n            if key in seen:\n                continue\n            seen.add(key)\n            out.append(item)\n        return out\n\n    if sid:\n        for ch in micro.get('chapters', []) or []:\n            for sec in ch.get('sections', []) or []:\n                for sub in sec.get('subsections', []) or []:\n                    if isinstance(sub, dict) and sub.get('subsection_id') == sid:\n                        existing = sub.get('candidate_sources', [])\n                        if not isinstance(existing, list):\n                            existing = []\n                        merged = dedup_sources(existing + srcs)\n                        sub['candidate_sources'] = merged\n\n    print('####Global variable updated####')\n    print(f\"micro_outline = {json.dumps(micro, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 3900,
+        "y": 300
+      }
+    },
+    {
+      "id": "n10_inc",
+      "type": "code",
+      "data": {
+        "name": "Inc Loop 3",
+        "code": "# Code Node: Inc Subsection (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try: return parse_val(v)\n            except: return v\n        return v\n\n    idx = get_val(\"subsection_idx\", 0)\n    print(\"####Global variable updated####\")\n    print(f\"subsection_idx = {idx + 1}\")"
+      },
+      "position": {
+        "x": 4200,
+        "y": 300
+      }
+    },
+    {
+      "id": "n11",
+      "type": "code",
+      "data": {
+        "name": "Coverage",
+        "code": "# Code Node: Coverage + Interconnection Scoring (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get('micro_outline'), {})\n    reqs = parse_obj(inputs.get('requirements'), {})\n    domain_keywords = parse_obj(inputs.get('domain_keywords'), [])\n\n    quality_gates = reqs.get('quality_gates', {}) if isinstance(reqs, dict) else {}\n    min_src = int(quality_gates.get('min_sources_per_subsection', 3) or 3)\n\n    if not isinstance(domain_keywords, list):\n        domain_keywords = []\n    keywords = [str(k).lower().strip() for k in domain_keywords if str(k).strip()]\n    kw_hits = {k: 0 for k in keywords}\n\n    gaps = []\n    total = 0\n    source_ok = 0\n    linked_units = 0\n\n    chapters = micro.get('chapters', []) if isinstance(micro, dict) else []\n    if not isinstance(chapters, list):\n        chapters = []\n\n    def meaningful_text(v):\n        if not isinstance(v, str):\n            return False\n        s = v.strip().lower()\n        return bool(s and s not in {'n/a', 'na', 'none', 'unknown', 'a definir', 'a définir'})\n\n    for ch in chapters:\n        if not isinstance(ch, dict):\n            continue\n        for sec in ch.get('sections', []) or []:\n            if not isinstance(sec, dict):\n                continue\n\n            sec_links = sec.get('interconnections', []) or []\n            if isinstance(sec_links, list) and len(sec_links) > 0:\n                linked_units += 1\n\n            for sub in sec.get('subsections', []) or []:\n                if not isinstance(sub, dict):\n                    continue\n                total += 1\n\n                srcs = sub.get('candidate_sources', []) or []\n                if isinstance(srcs, list) and len(srcs) >= min_src:\n                    source_ok += 1\n                else:\n                    gaps.append({\n                        'type': 'sources<min',\n                        'subsection_id': sub.get('subsection_id', 'unknown'),\n                        'have': len(srcs) if isinstance(srcs, list) else 0,\n                        'need': min_src,\n                    })\n\n                sub_links = sub.get('interconnections', []) or []\n                if (isinstance(sub_links, list) and len(sub_links) > 0) or meaningful_text(sub.get('bridge_to_next')):\n                    linked_units += 1\n\n                hay = ' '.join([\n                    str(sub.get('title', '')),\n                    str(sub.get('objective', '')),\n                    str(sub.get('argument_step', '')),\n                    str(sub.get('bridge_from_previous', '')),\n                    str(sub.get('bridge_to_next', '')),\n                    ' '.join([str(x) for x in (sub.get('key_terms') or [])]),\n                    ' '.join([str(x) for x in (sub.get('questions') or [])]),\n                ]).lower()\n                for k in keywords:\n                    if k and k in hay:\n                        kw_hits[k] = 1\n\n    source_ratio = (source_ok / total) if total else 0.0\n    keyword_cov = (sum(kw_hits.values()) / len(kw_hits)) if kw_hits else 0.0\n    # denominator uses sections + subsections for a stable ratio in [0,1]\n    total_sections = sum(len(ch.get('sections', []) or []) for ch in chapters if isinstance(ch, dict))\n    denom = total_sections + total\n    interconnection_ratio = (linked_units / denom) if denom else 0.0\n\n    coverage = {\n        'total_subsections': total,\n        'source_ok_count': source_ok,\n        'source_ratio': round(source_ratio, 4),\n        'keyword_coverage_ratio': round(keyword_cov, 4),\n        'interconnection_ratio': round(interconnection_ratio, 4),\n        'kw_hits': kw_hits,\n        'gaps': gaps,\n        'quality_flags': {\n            'sources_ok': source_ratio >= 0.7,\n            'keyword_coverage_ok': keyword_cov >= 0.6,\n            'interconnections_ok': interconnection_ratio >= 0.45,\n        },\n    }\n\n    print('####Global variable updated####')\n    print(f\"coverage = {json.dumps(coverage, ensure_ascii=False)}\")\n    print(f\"gaps_found = {len(gaps) > 0}\")\n"
+      },
+      "position": {
+        "x": 3600,
+        "y": 0
+      }
+    },
+    {
+      "id": "n12_gate",
+      "type": "condition",
+      "data": {
+        "name": "Refine Gate",
+        "conditions": {
+          "0": "gaps_found == True",
+          "1": "gaps_found == False"
+        }
+      },
+      "position": {
+        "x": 3900,
+        "y": 0
+      }
+    },
+    {
+      "id": "n13_coh",
+      "type": "vlm",
+      "data": {
+        "name": "Coherence",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "patch_actions",
+        "mcpUse": {},
+        "vlmInput": "Analyse la coherence du plan: {{micro_outline}}",
+        "prompt": "Tu es relecteur de these.\nMission: corriger uniquement ce qui bloque la coherence, la couverture et la fluidite argumentative du micro_outline.\nSortie: JSON STRICT uniquement.\n\nINPUTS:\n- requirements: {{requirements}}\n- macro_outline: {{macro_outline}}\n- micro_outline: {{micro_outline}}\n- coverage: {{coverage}}\n\nOUTPUT JSON:\n{\n  \"issues\": [\n    {\n      \"severity\": \"high|medium|low\",\n      \"type\": \"missing_component|logical_jump|duplication|scope_drift|missing_transition|evidence_gap|title_quality|terminology_drift\",\n      \"location\": \"chapter|section|subsection\",\n      \"target_id\": \"chap_X|sec_X.Y|sub_X.Y.Z|unknown\",\n      \"description\": \"...\",\n      \"recommended_fix\": \"...\"\n    }\n  ],\n  \"patch_actions\": [\n    {\n      \"action\": \"rename|remove\",\n      \"target_id\": \"...\",\n      \"details\": {\n        \"new_title\": \"...\"\n      }\n    }\n  ]\n}\n\nContraintes:\n- Prioriser peu d'actions mais a fort impact.\n- Eviter les corrections cosmetiques.\n- Rester strictement dans le schema ci-dessus.",
+        "modelConfig": {
+          "model_id": "thesis_deepseek_reasoner",
+          "model_name": "deepseek-reasoner",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.3,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 4200,
+        "y": 0
+      }
+    },
+    {
+      "id": "n14_pat",
+      "type": "code",
+      "data": {
+        "name": "Patch",
+        "code": "# Code Node: Apply Patch Actions (Layra Protocol)\n# Inputs: micro_outline, patch_actions\n# Output: micro_outline\n\ndef main(inputs):\n    import copy\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get('micro_outline', {}), {})\n    payload = parse_obj(inputs.get('patch_actions', {}), {})\n    actions = payload.get('patch_actions', []) if isinstance(payload, dict) else []\n\n    if not isinstance(micro, dict):\n        micro = {}\n\n    micro.setdefault('_patch_log', [])\n\n    def walk_items():\n        for ch in micro.get('chapters', []) or []:\n            if isinstance(ch, dict):\n                yield ('chapter', ch)\n                for sec in ch.get('sections', []) or []:\n                    if isinstance(sec, dict):\n                        yield ('section', sec)\n                        for sub in sec.get('subsections', []) or []:\n                            if isinstance(sub, dict):\n                                yield ('subsection', sub)\n\n    def remove_by_id(target_id):\n        chapters = micro.get('chapters', []) or []\n        micro['chapters'] = [c for c in chapters if not (isinstance(c, dict) and c.get('chapter_id') == target_id)]\n        for ch in micro.get('chapters', []) or []:\n            secs = ch.get('sections', []) or []\n            ch['sections'] = [s for s in secs if not (isinstance(s, dict) and s.get('section_id') == target_id)]\n            for sec in ch.get('sections', []) or []:\n                subs = sec.get('subsections', []) or []\n                sec['subsections'] = [s for s in subs if not (isinstance(s, dict) and s.get('subsection_id') == target_id)]\n\n    if isinstance(actions, list):\n        for a in actions:\n            if not isinstance(a, dict):\n                continue\n            action = str(a.get('action', '')).strip().lower()\n            target_id = str(a.get('target_id', '')).strip()\n            details = a.get('details', {}) if isinstance(a.get('details'), dict) else {}\n\n            if action == 'rename' and target_id:\n                new_title = str(details.get('new_title', '')).strip()\n                if new_title:\n                    for _, item in walk_items():\n                        ident = item.get('chapter_id') or item.get('section_id') or item.get('subsection_id')\n                        if ident == target_id:\n                            item['title'] = new_title\n                            micro['_patch_log'].append({'action': 'rename', 'target_id': target_id, 'new_title': new_title})\n                            break\n            elif action == 'remove' and target_id:\n                before = json.dumps(micro, ensure_ascii=False)\n                remove_by_id(target_id)\n                after = json.dumps(micro, ensure_ascii=False)\n                if before != after:\n                    micro['_patch_log'].append({'action': 'remove', 'target_id': target_id})\n\n    print('####Global variable updated####')\n    print(f\"patch_actions = {json.dumps(payload if isinstance(payload, dict) else {'patch_actions': []}, ensure_ascii=False)}\")\n    print(f\"micro_outline = {json.dumps(micro, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 4500,
+        "y": 0
+      }
+    },
+    {
+      "id": "n15_rev",
+      "type": "vlm",
+      "data": {
+        "name": "Human Review",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": true,
+        "chatflowOutputVariable": "user_changes",
+        "mcpUse": {},
+        "vlmInput": "Applique une revue editoriale automatique JSON pour finaliser le plan.",
+        "prompt": "Tu es un assistant de direction de thèse. Présente le plan et demande des modifications sous forme JSON.\n\nINPUT VARIABLES:\nPlan: {{micro_outline}}\nCoverage: {{coverage}}\n\nRenvoie des changements (basé sur l'input utilisateur):\n{changes:[{action,target_id,details{...}}], global_preferences:{tone,emphasis[],must_include_topics[],must_exclude_topics[]}}\n\nSi aucun changement: changes=[]\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau a couvrir explicitement: usages Khoi-San; botanique/taxonomie/ecologie; phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone); pharmacologie mecanistique (SERT/PDE4 et voies associees); evidence preclinique et clinique; sourcing/standardisation/qualite; gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages); synthese critique.\n- Interdiction des chapitres generiques hors-sujet non ancrés sur Sceletium.\n- Chaque chapitre/section/sous-section doit contribuer explicitement a la question de recherche.\n\nCONTRAINTE JSON (OBLIGATOIRE):\n- Sortie JSON stricte uniquement. Pas de Markdown, pas de bloc ```json, pas de texte avant/apres.\n- Objet JSON complet et ferme (accolades/crochets).\n- Si incertain: utiliser 'unknown' dans la valeur, sans casser le schema.\n",
+        "modelConfig": {
+          "model_id": "thesis_minimax_m2_5",
+          "model_name": "zai-glm-5-coding",
+          "model_url": "https://api.z.ai/api/paas/v4",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.2,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 6300,
+        "y": 0
+      }
+    },
+    {
+      "id": "n16_app",
+      "type": "code",
+      "data": {
+        "name": "Apply User",
+        "code": "# Code Node: Apply User Changes (Layra Protocol)\n# Inputs: micro_outline, user_changes\n# Output: micro_outline, exports\n\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get(\"micro_outline\"), {})\n    user = parse_obj(inputs.get(\"user_changes\"), {})\n\n    if not isinstance(micro, dict):\n        micro = {}\n    micro.setdefault(\"_user_log\", [])\n\n    changes = user.get(\"changes\", []) if isinstance(user, dict) else []\n    if isinstance(changes, list):\n        for item in changes:\n            micro[\"_user_log\"].append(item)\n\n    chapters = micro.get(\"chapters\", []) if isinstance(micro, dict) else []\n    if not isinstance(chapters, list):\n        chapters = []\n\n    section_count = 0\n    subsection_count = 0\n    for ch in chapters:\n        if not isinstance(ch, dict):\n            continue\n        sections = ch.get(\"sections\", []) or []\n        if not isinstance(sections, list):\n            continue\n        section_count += len([s for s in sections if isinstance(s, dict)])\n        for sec in sections:\n            if not isinstance(sec, dict):\n                continue\n            subs = sec.get(\"subsections\", []) or []\n            if isinstance(subs, list):\n                subsection_count += len([s for s in subs if isinstance(s, dict)])\n\n    exports = {\n        \"chapter_count\": len([c for c in chapters if isinstance(c, dict)]),\n        \"section_count\": section_count,\n        \"subsection_count\": subsection_count,\n    }\n\n    print(\"####Global variable updated####\")\n    print(f\"micro_outline = {json.dumps(micro, ensure_ascii=False)}\")\n    print(f\"exports = {json.dumps(exports, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 6600,
+        "y": 0
+      }
+    },
+    {
+      "id": "n17_exp",
+      "type": "code",
+      "data": {
+        "name": "Export",
+        "code": "# Code Node: Export TOC + Bridge Map (Layra Protocol)\ndef main(inputs):\n    import json, re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    micro = parse_obj(inputs.get(\"micro_outline\"), {})\n    chapters = micro.get(\"chapters\", []) if isinstance(micro, dict) else []\n    if not isinstance(chapters, list):\n        chapters = []\n\n    md = \"# Thesis Blueprint\\n\\n\"\n    bridges = []\n\n    for ch in chapters:\n        if not isinstance(ch, dict):\n            continue\n        md += f\"## {ch.get('title','')}\\n\"\n        for sec in ch.get(\"sections\", []) or []:\n            if not isinstance(sec, dict):\n                continue\n            md += f\"### {sec.get('title','')}\\n\"\n            for lk in (sec.get(\"interconnections\", []) or [])[:2]:\n                if isinstance(lk, dict):\n                    bridges.append(f\"- [section] {sec.get('section_id','?')} -> {lk.get('target_subsection_hint','?')} ({lk.get('bridge_type','?')})\")\n            for sub in sec.get(\"subsections\", []) or []:\n                if not isinstance(sub, dict):\n                    continue\n                md += f\"#### {sub.get('title','')}\\n- {sub.get('objective','')}\\n\"\n                for lk in (sub.get(\"interconnections\", []) or [])[:2]:\n                    if isinstance(lk, dict):\n                        bridges.append(f\"- [subsection] {sub.get('subsection_id','?')} -> {lk.get('target_subsection_hint','?')} ({lk.get('bridge_type','?')})\")\n\n    exports = {\n        \"toc_md\": md,\n        \"bridge_map_md\": \"\\n\".join(bridges),\n        \"blueprint_json\": json.dumps(micro, ensure_ascii=False),\n    }\n\n    print(\"####Global variable updated####\")\n    print(f\"exports = {json.dumps(exports, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 6900,
+        "y": 0
+      }
+    },
+    {
+      "id": "n18_end",
+      "type": "code",
+      "data": {
+        "name": "Display",
+        "code": "# Code Node: Finalize (Layra Protocol)\\ndef main(inputs):\\n    print(\"####Global variable updated####\")\\n    print(\"workflow_done = true\")"
+      },
+      "position": {
+        "x": 7200,
+        "y": 0
+      }
+    },
+    {
+      "id": "n19_judge",
+      "type": "vlm",
+      "data": {
+        "name": "Rubric Judge",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "eval_json",
+        "mcpUse": {},
+        "vlmInput": "Evaluate blueprint quality",
+        "prompt": "Tu es un évaluateur académique. Évalue un plan de thèse (micro_outline) avec une grille pondérée.\nTu ne dois pas inventer de sources. Tu juges la qualité structurelle, la couverture, et la 'readiness' pour RAG.\nRenvoie UNIQUEMENT du JSON valide.\n\nINPUTS:\n- requirements: {{requirements}}\n- rubric: {{rubric}}\n- micro_outline: {{micro_outline}}\n\nOutput JSON:\n{\n  \"score\": 0.0,\n  \"pass_gate\": false,\n  \"breakdown\": {\n    \"coverage_axes\": 0.0,\n    \"logical_flow\": 0.0,\n    \"evidence_readiness\": 0.0,\n    \"academic_clarity\": 0.0,\n    \"feasibility\": 0.0\n  },\n  \"top_issues\": [{\"severity\":\"high\",\"type\":\"...\",\"location\":\"...\",\"description\":\"...\",\"fix\":\"...\"}],\n  \"recommended_next_actions\": [\"...\"]\n}\n\nCRITERES ETENDUS (OBLIGATOIRE):\n- Ajouter breakdown.interconnection_subtlety (0..1) et breakdown.cross_chapter_cohesion (0..1).\n- Penaliser les ponts cosmetiques et la redondance; recompenser les liens discrets mais explicatifs.\n",
+        "modelConfig": {
+          "model_id": "thesis_deepseek_reasoner",
+          "model_name": "deepseek-reasoner",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.2,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 4800,
+        "y": 0
+      }
+    },
+    {
+      "id": "n19_parse",
+      "type": "code",
+      "data": {
+        "name": "Parse Eval",
+        "code": "# Code Node: Parse Eval JSON (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    from ast import literal_eval\n\n    def parse_obj(v, default):\n        if v is None:\n            return default\n        if isinstance(v, (dict, list, int, float, bool)):\n            return v\n        if isinstance(v, str):\n            s = v.strip()\n            if not s:\n                return default\n            try:\n                return json.loads(s)\n            except Exception:\n                pass\n            m = re.search(r\"```(?:json)?\\s*([\\s\\S]*?)```\", s)\n            if m:\n                try:\n                    return json.loads(m.group(1).strip())\n                except Exception:\n                    pass\n            if '{' in s and '}' in s:\n                c = s[s.find('{'):s.rfind('}') + 1]\n                try:\n                    return json.loads(c)\n                except Exception:\n                    pass\n            try:\n                return literal_eval(s)\n            except Exception:\n                return default\n        return default\n\n    payload = parse_obj(inputs.get('eval_json', {}), {})\n    score = 0.0\n    pass_gate = False\n    issues = []\n    fix_instructions = ''\n    breakdown = {}\n\n    if isinstance(payload, dict):\n        try:\n            score = float(payload.get('score', 0.0) or 0.0)\n        except Exception:\n            score = 0.0\n        pass_gate = bool(payload.get('pass_gate', False))\n\n        # Support both legacy and current schemas (prefer rubric-native keys)\n        issues = payload.get('top_issues')\n        if not isinstance(issues, list):\n            issues = payload.get('issues', [])\n        if not isinstance(issues, list):\n            issues = []\n\n        fix_instructions = payload.get('fix_instructions', '')\n        if not isinstance(fix_instructions, str) or not fix_instructions.strip():\n            actions = payload.get('recommended_next_actions', [])\n            if isinstance(actions, list) and actions:\n                fix_instructions = '; '.join(str(a) for a in actions[:5])\n            else:\n                fix_instructions = ''\n\n        bd = payload.get('breakdown', {})\n        breakdown = bd if isinstance(bd, dict) else {}\n\n    print('####Global variable updated####')\n    print(f\"score = {json.dumps(score)}\")\n    print(f\"pass_gate = {json.dumps(pass_gate)}\")\n    print(f\"eval_issues = {json.dumps(issues, ensure_ascii=False)}\")\n    print(f\"fix_instructions = {json.dumps(fix_instructions, ensure_ascii=False)}\")\n    print(f\"eval_breakdown = {json.dumps(breakdown, ensure_ascii=False)}\")\n"
+      },
+      "position": {
+        "x": 5100,
+        "y": 0
+      }
+    },
+    {
+      "id": "n19_gate_pass",
+      "type": "condition",
+      "data": {
+        "name": "Eval Pass?",
+        "conditions": {
+          "0": "pass_gate == True",
+          "1": "pass_gate == False"
+        }
+      },
+      "position": {
+        "x": 5400,
+        "y": 0
+      }
+    },
+    {
+      "id": "n19_gate_iter",
+      "type": "condition",
+      "data": {
+        "name": "Refine Iter Gate",
+        "conditions": {
+          "0": "refine_iter < max_refine_iters",
+          "1": "refine_iter >= max_refine_iters"
+        }
+      },
+      "position": {
+        "x": 5400,
+        "y": 250
+      }
+    },
+    {
+      "id": "n19_inc",
+      "type": "code",
+      "data": {
+        "name": "Inc Refine",
+        "code": "# Code Node: Inc Refine Iter (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try:\n                return parse_val(v)\n            except Exception:\n                return v\n        return v\n\n    current = get_val('refine_iter', 0)\n    try:\n        current = int(current)\n    except Exception:\n        current = 0\n\n    print('####Global variable updated####')\n    print(f\"refine_iter = {current + 1}\")\n    print('needs_refinement = True')\n"
+      },
+      "position": {
+        "x": 5700,
+        "y": 250
+      }
+    },
+    {
+      "id": "n19_repair",
+      "type": "vlm",
+      "data": {
+        "name": "Auto Repair",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "micro_outline",
+        "mcpUse": {},
+        "vlmInput": "Repare micro_outline selon eval: {{eval_issues}}",
+        "prompt": "Tu es directeur de these et editeur structurel.\nTu dois ameliorer micro_outline en appliquant eval_issues et fix_instructions, sans casser la logique existante.\nSortie: JSON STRICT uniquement (micro_outline complet).\n\nINPUTS:\n- requirements: {{requirements}}\n- coverage: {{coverage}}\n- eval_issues: {{eval_issues}}\n- fix_instructions: {{fix_instructions}}\n- micro_outline: {{micro_outline}}\n\nContraintes:\n- Conserver les chapitres valides et leurs IDs.\n- Corriger en priorite: trous de couverture, sauts logiques, transitions faibles, redondances.\n- Si un chapitre n'a pas de sections/sous-sections suffisantes, completer au minimum (>=2 sections; >=2 sous-sections par section).\n- Ne pas inventer de references; candidate_sources peut rester [].\n- Maintenir la terminologie Sceletium de maniere coherente et non repetitive.\n- JSON strict, pas de texte hors JSON.\n\nSchema cible:\n{\n  \"chapters\":[\n    {\n      \"chapter_id\":\"...\",\n      \"title\":\"...\",\n      \"sections\":[\n        {\n          \"section_id\":\"...\",\n          \"title\":\"...\",\n          \"objective\":\"...\",\n          \"subsections\":[\n            {\n              \"subsection_id\":\"...\",\n              \"title\":\"...\",\n              \"objective\":\"...\",\n              \"key_terms\":[],\n              \"questions\":[],\n              \"expected_evidence_types\":[],\n              \"kb_queries\":[],\n              \"acceptance_criteria\":[],\n              \"min_sources\": {{min_sources_per_subsection}},\n              \"candidate_sources\": []\n            }\n          ]\n        }\n      ]\n    }\n  ]\n}",
+        "modelConfig": {
+          "model_id": "thesis_kimi_k2_5",
+          "model_name": "kimi-coding",
+          "model_url": "https://api.z.ai/api/paas/v4",
+          "api_key": "",
+          "base_used": [],
+          "system_prompt": "You are an expert academic researcher.",
+          "temperature": 0.3,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
+        }
+      },
+      "position": {
+        "x": 6000,
+        "y": 250
+      }
+    },
+    {
+      "id": "n19_reset",
+      "type": "code",
+      "data": {
+        "name": "Reset Sources",
+        "code": "# Code Node: Reset Source Loop (Layra Protocol)\ndef main(inputs):\n    print(\"####Global variable updated####\")\n    print(\"subsection_idx = 0\")\n    print(\"gaps_found = False\")\n"
+      },
+      "position": {
+        "x": 6300,
+        "y": 250
+      }
+    },
+    {
+      "id": "n19_loop",
+      "type": "loop",
+      "data": {
+        "name": "Eval+Repair Loop",
+        "loopType": "condition",
+        "condition": "pass_gate == False and refine_iter < max_refine_iters"
+      }
+    },
+    {
+      "id": "n19_return",
+      "type": "code",
+      "data": {
+        "name": "Repair Loop Return",
+        "code": "# Code Node: Repair Loop Return (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try:\n                return parse_val(v)\n            except Exception:\n                return v\n        return v\n\n    pass_gate = bool(get_val('pass_gate', False))\n    refine_iter = get_val('refine_iter', 0)\n    max_refine_iters = get_val('max_refine_iters', 2)\n\n    # Fallback safety: guarantee monotonic progress toward loop exit\n    if not pass_gate:\n        try:\n            refine_iter = int(refine_iter)\n        except Exception:\n            refine_iter = 0\n        try:\n            max_refine_iters = int(max_refine_iters)\n        except Exception:\n            max_refine_iters = 2\n        next_iter = refine_iter + 1\n        if next_iter > max_refine_iters:\n            next_iter = max_refine_iters\n        print('####Global variable updated####')\n        print(f\"refine_iter = {next_iter}\")\n"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "n0",
+      "target": "n1"
+    },
+    {
+      "source": "n1",
+      "target": "n2"
+    },
+    {
+      "source": "n2",
+      "target": "n3"
+    },
+    {
+      "source": "n3",
+      "target": "n4_init"
+    },
+    {
+      "source": "n4_init",
+      "target": "n4_loop"
+    },
+    {
+      "source": "n4_loop",
+      "sourceHandle": "loop_body",
+      "target": "n4_get"
+    },
+    {
+      "source": "n4_get",
+      "target": "n4_rag"
+    },
+    {
+      "source": "n4_rag",
+      "target": "n4_acc"
+    },
+    {
+      "source": "n4_acc",
+      "target": "n4_inc"
+    },
+    {
+      "source": "n4_inc",
+      "sourceHandle": "loop_next",
+      "target": "n4_loop"
+    },
+    {
+      "source": "n4_loop",
+      "target": "n5"
+    },
+    {
+      "source": "n5",
+      "target": "n6"
+    },
+    {
+      "source": "n6",
+      "target": "n7"
+    },
+    {
+      "source": "n7",
+      "target": "n8_loop"
+    },
+    {
+      "source": "n8_loop",
+      "sourceHandle": "loop_body",
+      "target": "n8_get"
+    },
+    {
+      "source": "n8_get",
+      "target": "n8_gen"
+    },
+    {
+      "source": "n8_gen",
+      "target": "n8_app"
+    },
+    {
+      "source": "n8_app",
+      "target": "n8_inc"
+    },
+    {
+      "source": "n8_inc",
+      "sourceHandle": "loop_next",
+      "target": "n8_loop"
+    },
+    {
+      "source": "n8_loop",
+      "target": "n9"
+    },
+    {
+      "source": "n9",
+      "target": "n10_loop"
+    },
+    {
+      "source": "n10_loop",
+      "sourceHandle": "loop_body",
+      "target": "n10_get"
+    },
+    {
+      "source": "n10_get",
+      "target": "n10_rag"
+    },
+    {
+      "source": "n10_rag",
+      "target": "n10_mer"
+    },
+    {
+      "source": "n10_mer",
+      "target": "n10_inc"
+    },
+    {
+      "source": "n10_inc",
+      "sourceHandle": "loop_next",
+      "target": "n10_loop"
+    },
+    {
+      "source": "n10_loop",
+      "target": "n11"
+    },
+    {
+      "source": "n11",
+      "target": "n12_gate"
+    },
+    {
+      "source": "n12_gate",
+      "sourceHandle": "condition-0",
+      "target": "n13_coh"
+    },
+    {
+      "source": "n12_gate",
+      "sourceHandle": "condition-1",
+      "target": "n15_rev"
+    },
+    {
+      "source": "n13_coh",
+      "target": "n14_pat"
+    },
+    {
+      "source": "n15_rev",
+      "target": "n16_app"
+    },
+    {
+      "source": "n16_app",
+      "target": "n17_exp"
+    },
+    {
+      "source": "n17_exp",
+      "target": "n18_end"
+    },
+    {
+      "source": "n14_pat",
+      "target": "n15_rev"
+    },
+    {
+      "source": "n19_judge",
+      "target": "n19_parse"
+    },
+    {
+      "source": "n19_parse",
+      "target": "n19_gate_pass"
+    },
+    {
+      "source": "n19_gate_pass",
+      "sourceHandle": "condition-0",
+      "target": "n19_return"
+    },
+    {
+      "source": "n19_gate_pass",
+      "sourceHandle": "condition-1",
+      "target": "n19_gate_iter"
+    },
+    {
+      "source": "n19_gate_iter",
+      "sourceHandle": "condition-0",
+      "target": "n19_inc"
+    },
+    {
+      "source": "n19_gate_iter",
+      "sourceHandle": "condition-1",
+      "target": "n19_return"
+    },
+    {
+      "source": "n19_inc",
+      "target": "n19_repair"
+    },
+    {
+      "source": "n19_repair",
+      "target": "n19_reset"
+    },
+    {
+      "source": "n19_reset",
+      "target": "n19_return"
+    },
+    {
+      "source": "n19_loop",
+      "sourceHandle": "loop_body",
+      "target": "n9"
+    },
+    {
+      "source": "n19_loop",
+      "target": "n15_rev"
+    },
+    {
+      "source": "n19_return",
+      "sourceHandle": "loop_next",
+      "target": "n19_loop"
+    }
+  ],
+  "start_node": "n0",
+  "global_variables": {
+    "thesis_topic": "",
+    "thesis_language": "fr",
+    "thesis_degree": "PhD",
+    "thesis_format": "standard",
+    "discipline_hint": "Ethnopharmacologie",
+    "granularity_target": 3,
+    "target_length_pages": 250,
+    "citation_style": "APA",
+    "min_sources_per_subsection": 3,
+    "min_sources_per_chapter": 12,
+    "max_redundancy_ratio": 0.7,
+    "requirements": {},
+    "seed_axes_json": {},
+    "seed_axes": [],
+    "axes_count": 0,
+    "loop_idx": 0,
+    "chapter_idx": 0,
+    "subsection_idx": 0,
+    "chapters_list": [],
+    "chapters_count": 0,
+    "subsections_list": [],
+    "subsections_count": 0,
+    "kb_map": {},
+    "macro_outline": {},
+    "micro_outline": {},
+    "coverage": {},
+    "patch_actions": {},
+    "user_changes": {},
+    "exports": {},
+    "gaps_found": false,
+    "axis": {},
+    "chapter": {},
+    "subsection": {},
+    "current_axis_result": {},
+    "micro_chapter": {},
+    "found_sources": {},
+    "needs_refinement": true,
+    "refine_iter": 0,
+    "rubric": {
+      "coverage_axes": 0.35,
+      "logical_flow": 0.2,
+      "evidence_readiness": 0.25,
+      "academic_clarity": 0.1,
+      "feasibility": 0.1
+    },
+    "eval_json": {},
+    "score": 0.0,
+    "pass_gate": false,
+    "eval_issues": [],
+    "fix_instructions": "",
+    "eval_breakdown": {},
+    "max_refine_iters": 2,
+    "domain_keywords": [
+      "Sceletium tortuosum",
+      "kanna",
+      "kougoed",
+      "Khoi-San",
+      "ethnopharmacologie",
+      "mesembrine",
+      "mesembrenone",
+      "SERT",
+      "PDE4",
+      "Nagoya",
+      "biopiraterie"
+    ],
+    "research_methods_hint": "Revue critique interdisciplinaire, cartographie bibliographique RAG, synthese de preuves et analyse de gouvernance",
+    "max_micro_chapters": 8,
+    "interconnection_subtlety_target": "medium",
+    "interconnection_min_links_per_chapter": 2,
+    "max_subsections_for_rag": 8,
+    "skip_subsection_rag_if_kb_sources_ge": 14
+  },
+  "created_at": "2026-02-09T12:00:00",
+  "last_modify_at": "2026-02-09T12:00:00"
+}

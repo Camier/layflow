@@ -1,6 +1,6 @@
 # Workflow Templates Guide
 
-Last updated: 2026-02-25
+Last updated: 2026-02-26
 
 Purpose:
 - Define canonical on-disk workflow JSON templates.
@@ -10,7 +10,7 @@ Purpose:
 - `workflow_v5_CONFIGURED_FIXED_SANITIZED.json`
 - `workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
 - `workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json`
-
+- `thesis_outline_generation_v1.json`
 ## Supporting Files
 
 - `test_minimal.json` (validation fixture)
@@ -34,5 +34,5 @@ Purpose:
 
 ```bash
 scripts/headless.sh validate \
-  --workflow backend/app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
+  --workflow app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
 ```

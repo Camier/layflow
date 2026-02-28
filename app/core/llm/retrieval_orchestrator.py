@@ -7,6 +7,8 @@ for RAG-based chat operations.
 from __future__ import annotations
 
 import asyncio
+import hashlib
+import json
 import time
 from dataclasses import dataclass, field
 from typing import Any, Dict, List, Optional, cast
@@ -82,6 +84,27 @@ def select_retrieval_candidates(
     return cut_score, effective_threshold, threshold_relaxed
 
 
+def _count_distinct_assets(hits: List[Dict[str, Any]]) -> tuple[int, int]:
+    """Count distinct files/pages while tolerating malformed page numbers."""
+    distinct_files: set[str] = set()
+    distinct_pages: set[tuple[str, int]] = set()
+    for hit in hits:
+        file_id = hit.get("file_id")
+        if file_id is None:
+            continue
+        file_id_str = str(file_id)
+        distinct_files.add(file_id_str)
+        page_number = hit.get("page_number")
+        if page_number is None:
+            continue
+        try:
+            page_i = int(page_number)
+        except Exception:
+            continue
+        distinct_pages.add((file_id_str, page_i))
+    return len(distinct_files), len(distinct_pages)
+
+
 async def perform_retrieval(
     user_message: str,
     bases: List[Dict[str, Any]],
@@ -111,6 +134,7 @@ async def perform_retrieval(
         return result
 
     result_score: List[Dict[str, Any]] = []
+    cut_score: List[Dict[str, Any]] = []
 
     try:
         embedding_provider = get_embedding_provider()
@@ -144,6 +168,75 @@ async def perform_retrieval(
         ):
             retrieval_mode = "hybrid"
 
+        # Scope cache entries by retrieval context to prevent cross-base/mode leakage.
+        base_scope = sorted(
+            {
+                str(base.get("baseId") or "").strip()
+                for base in bases
+                if str(base.get("baseId") or "").strip()
+            }
+        )
+        cache_scope = json.dumps(
+            {
+                "bases": base_scope,
+                "mode": retrieval_mode,
+                "score_threshold": float(score_threshold),
+                "default_score_threshold": float(
+                    getattr(settings, "rag_default_score_threshold", 0.0)
+                ),
+                "top_k": int(top_k),
+                "max_query_vecs": int(getattr(settings, "rag_max_query_vecs", 0)),
+                "embedding_provider": str(
+                    getattr(settings, "rag_embedding_provider", "")
+                ),
+                "vector_search_provider": str(
+                    getattr(settings, "rag_vector_search_provider", "")
+                ),
+                "embedding_model": str(getattr(settings, "embedding_model", "")),
+                "model_server_url": str(getattr(settings, "model_server_url", "")),
+                "base_id_map_fingerprint": str(
+                    hashlib.sha256(
+                        (getattr(settings, "rag_base_id_map_json", "") or "").encode(
+                            "utf-8"
+                        )
+                    ).hexdigest()
+                ),
+                "rerank_enabled": bool(
+                    getattr(settings, "rag_rerank_enabled", False)
+                ),
+                "rerank_type": str(
+                    getattr(settings, "rag_rerank_type", "identity")
+                    or "identity"
+                ),
+                "rerank_initial_top_k": int(
+                    getattr(settings, "rag_rerank_initial_top_k", 150)
+                ),
+                "rerank_final_top_k": int(
+                    getattr(settings, "rag_rerank_final_top_k", 20)
+                ),
+                "rerank_cross_encoder_model": str(
+                    getattr(
+                        settings,
+                        "rag_rerank_cross_encoder_model",
+                        "",
+                    )
+                ),
+                "colpali_candidate_patches": int(
+                    getattr(settings, "external_milvus_colpali_candidate_patches", 0)
+                ),
+                "colpali_max_pages": int(
+                    getattr(settings, "external_milvus_colpali_max_pages", 0)
+                ),
+                "colpali_max_patches_per_page": int(
+                    getattr(
+                        settings, "external_milvus_colpali_max_patches_per_page", 0
+                    )
+                ),
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+
         # Generate sparse embeddings if needed
         sparse_vecs = []
         sparse_query = None
@@ -174,10 +267,18 @@ async def perform_retrieval(
             pass
 
         _cached_hits = await maybe_cache_get(
-            user_message, _rag_redis, embedding_provider
+            user_message,
+            _rag_redis,
+            embedding_provider,
+            cache_scope=cache_scope,
         )
         if _cached_hits is not None:
             result_score = _cached_hits
+            cut_score = list(_cached_hits[:top_k])
+            result.cut_score = cut_score
+            result.distinct_files, result.distinct_pages = _count_distinct_assets(
+                cut_score
+            )
             logger.debug("chat_service: RAG cache hit, skipping vector search")
 
         # Perform vector search
@@ -250,20 +351,8 @@ async def perform_retrieval(
                     float(effective_threshold),
                 )
 
-            result.distinct_files = len(
-                {
-                    str(s.get("file_id"))
-                    for s in cut_score
-                    if s.get("file_id") is not None
-                }
-            )
-            result.distinct_pages = len(
-                {
-                    (str(file_id), int(page_num))
-                    for s in cut_score
-                    if (file_id := s.get("file_id")) is not None
-                    and (page_num := s.get("page_number")) is not None
-                }
+            result.distinct_files, result.distinct_pages = _count_distinct_assets(
+                cut_score
             )
 
             # Dense fallback for hybrid modes
@@ -323,32 +412,29 @@ async def perform_retrieval(
                                 float(score_threshold),
                                 float(effective_threshold),
                             )
-                        result.distinct_files = len(
-                            {
-                                str(file_id)
-                                for s in cut_score
-                                if (file_id := s.get("file_id")) is not None
-                            }
-                        )
-                        result.distinct_pages = len(
-                            {
-                                (str(file_id), int(page_num))
-                                for s in cut_score
-                                if (file_id := s.get("file_id")) is not None
-                                and (page_num := s.get("page_number")) is not None
-                            }
+                        result.distinct_files, result.distinct_pages = (
+                            _count_distinct_assets(cut_score)
                         )
 
             # Rerank and cache
             if cut_score:
-                cut_score = await maybe_rerank(
-                    user_message, cut_score, top_k=top_k
-                )
+                if _cached_hits is None:
+                    cut_score = await maybe_rerank(
+                        user_message, cut_score, top_k=top_k
+                    )
                 result.cut_score = cut_score
 
-                if _cached_hits is None:
+                if _cached_hits is None and not result.threshold_relaxed:
                     await maybe_cache_set(
-                        user_message, cut_score, _rag_redis, embedding_provider
+                        user_message,
+                        cut_score,
+                        _rag_redis,
+                        embedding_provider,
+                        cache_scope=cache_scope,
+                    )
+                elif _cached_hits is None and result.threshold_relaxed:
+                    logger.debug(
+                        "chat_service: skipping cache write because score threshold was relaxed"
                     )
 
     except Exception as e:

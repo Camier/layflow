@@ -18,6 +18,7 @@ Usage::
 from __future__ import annotations
 
 import hashlib
+import json
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -93,6 +94,35 @@ class ContextualRetrievalGenerator:
         self._max_doc_chars = max_doc_chars
         self._context_max_tokens = context_max_tokens
 
+    def _cache_key(
+        self,
+        chunk: str,
+        full_document: str,
+        doc_metadata: dict[str, Any] | None,
+    ) -> tuple[str, str]:
+        """Return (v2_key, legacy_key) for contextual retrieval cache.
+
+        v2 isolates entries per document context to avoid cross-document
+        collisions when chunks share identical text.
+        """
+        meta = doc_metadata or {}
+        doc_excerpt = full_document[: self._max_doc_chars]
+        doc_fingerprint = hashlib.sha256(doc_excerpt.encode("utf-8")).hexdigest()
+        scope_payload = json.dumps(
+            {
+                "title": str(meta.get("title", "")),
+                "source": str(meta.get("source", "")),
+                "section": str(meta.get("section", "")),
+                "doc_fingerprint": doc_fingerprint,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+        )
+        digest = hashlib.sha256(
+            f"{scope_payload}\n{chunk}".encode("utf-8")
+        ).hexdigest()
+        return f"ctx:v2:{digest}", f"ctx:{hashlib.md5(chunk.encode()).hexdigest()}"
+
     async def generate_context(
         self,
         chunk: str,
@@ -110,7 +140,7 @@ class ContextualRetrievalGenerator:
             A short context string (< 100 tokens) describing the chunk's
             position within the document.
         """
-        cache_key = f"ctx:{hashlib.md5(chunk.encode()).hexdigest()}"
+        cache_key, legacy_cache_key = self._cache_key(chunk, full_document, doc_metadata)
 
         # Check cache first
         if self._cache is not None:
@@ -118,6 +148,10 @@ class ContextualRetrievalGenerator:
                 cached = await self._cache.get(cache_key)
                 if cached:
                     return cached
+                # Backward-compatible read path for existing entries.
+                legacy_cached = await self._cache.get(legacy_cache_key)
+                if legacy_cached:
+                    return legacy_cached
             except Exception as exc:
                 logger.debug(f"contextual_retrieval: cache get failed: {exc}")
 
@@ -206,6 +240,9 @@ class ContextualRetrievalGenerator:
         time when the LLM supports concurrent requests.
         """
         import asyncio
+
+        if concurrency < 1:
+            raise ValueError("concurrency must be >= 1")
 
         semaphore = asyncio.Semaphore(concurrency)
         meta = doc_metadata or {}

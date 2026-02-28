@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -338,7 +339,11 @@ def _discover_workflows(root: Path, include_backups: bool) -> list[Path]:
         if name.endswith(".json"):
             try:
                 payload = json.loads(path.read_text(encoding="utf-8"))
-            except Exception:
+            except Exception as exc:
+                print(
+                    f"WARN: skipping invalid workflow JSON {path}: {exc}",
+                    file=sys.stderr,
+                )
                 continue
             if isinstance(payload.get("nodes"), list) and isinstance(payload.get("edges"), list):
                 selected.append(path)
@@ -369,12 +374,26 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
+def _resolve_repo_root() -> Path:
+    return Path(__file__).resolve().parents[1]
+
+
+def _normalize_workflow_path(path_text: str, repo_root: Path) -> Path:
+    normalized = path_text
+    if not (repo_root / "backend").is_dir() and normalized.startswith("backend/"):
+        normalized = normalized[len("backend/"):]
+    path = Path(normalized)
+    if path.is_absolute():
+        return path
+    return repo_root / path
+
+
 def main() -> int:
     args = parse_args()
-    repo_root = Path.cwd()
+    repo_root = _resolve_repo_root()
 
     if args.workflow:
-        workflows = [Path(p) for p in args.workflow]
+        workflows = [_normalize_workflow_path(p, repo_root) for p in args.workflow]
     else:
         workflows = _discover_workflows(repo_root, include_backups=args.include_backups)
 

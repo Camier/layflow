@@ -272,6 +272,30 @@ async def perform_retrieval(
             embedding_provider,
             cache_scope=cache_scope,
         )
+        if _cached_hits is not None and is_workflow:
+            requested_bases = {
+                str(base.get("baseId") or "")
+                for base in bases
+                if str(base.get("baseId") or "")
+            }
+            existing_bases: set[str] = set()
+            for base_id in requested_bases:
+                try:
+                    if await vector_search_provider.base_exists(base_id):
+                        existing_bases.add(base_id)
+                except Exception as e:
+                    logger.debug(f"Base {base_id} existence check failed during cache validation: {e}")
+            validated_hits: list[dict[str, Any]] = []
+            for hit in _cached_hits:
+                hit_base_id = str(hit.get("base_id") or "")
+                if hit_base_id and hit_base_id in existing_bases:
+                    validated_hits.append(hit)
+            if len(validated_hits) != len(_cached_hits):
+                logger.debug(
+                    "chat_service: dropped %d stale workflow cache hit(s)",
+                    len(_cached_hits) - len(validated_hits),
+                )
+            _cached_hits = validated_hits if validated_hits else None
         if _cached_hits is not None:
             result_score = _cached_hits
             cut_score = list(_cached_hits[:top_k])

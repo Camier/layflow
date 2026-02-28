@@ -33,18 +33,18 @@ if [[ -d "${repo_root}/backend/app" ]]; then
   python_root="${repo_root}/backend"
 fi
 
-# Normalize workflow paths for repo-root layout (app/...) while preserving
-# compatibility with legacy prefixed repo layout.
-if [[ ! -d "${repo_root}/backend" ]]; then
-  if [[ "${workflow_path}" == backend/* ]]; then
-    workflow_path="${workflow_path#backend/}"
+_normalize_workflow_path() {
+  local path="${1:-}"
+  if [[ ! -d "${repo_root}/backend" && "${path}" == backend/* ]]; then
+    path="${path#backend/}"
   fi
-  for idx in "${!fallback_workflow_paths[@]}"; do
-    if [[ "${fallback_workflow_paths[$idx]}" == backend/* ]]; then
-      fallback_workflow_paths[$idx]="${fallback_workflow_paths[$idx]#backend/}"
-    fi
-  done
-fi
+  printf '%s\n' "${path}"
+}
+
+workflow_path="$(_normalize_workflow_path "${workflow_path}")"
+for idx in "${!fallback_workflow_paths[@]}"; do
+  fallback_workflow_paths[$idx]="$(_normalize_workflow_path "${fallback_workflow_paths[$idx]}")"
+done
 
 usage() {
   cat <<EOF
@@ -61,11 +61,21 @@ EOF
 while [[ $# -gt 0 ]]; do
   case "${1}" in
     --workflow)
+      if [[ $# -lt 2 || "${2:-}" == -* ]]; then
+        echo "ERROR: --workflow requires a path value." >&2
+        usage >&2
+        exit 2
+      fi
       workflow_path="${2:-}"
       workflow_explicit="true"
       shift 2
       ;;
     --eval-dataset-id)
+      if [[ $# -lt 2 || "${2:-}" == -* ]]; then
+        echo "ERROR: --eval-dataset-id requires a dataset id value." >&2
+        usage >&2
+        exit 2
+      fi
       eval_dataset_id="${2:-}"
       shift 2
       ;;
@@ -130,7 +140,9 @@ if [[ ! -f ".env" ]]; then
   exit 1
 fi
 
-if [[ ! -f "${workflow_path}" ]]; then
+workflow_path="$(_normalize_workflow_path "${workflow_path}")"
+
+if [[ "${workflow_explicit}" == "true" && ! -f "${workflow_path}" ]]; then
   echo "ERROR: workflow file not found: ${workflow_path}" >&2
   exit 1
 fi
@@ -150,11 +162,15 @@ _step "Docs drift gate"
 
 if [[ "${workflow_explicit}" != "true" ]]; then
   selected_workflow="$(_auto_select_valid_workflow "${workflow_path}" || true)"
-  if [[ -n "${selected_workflow}" && "${selected_workflow}" != "${workflow_path}" ]]; then
+  if [[ -z "${selected_workflow}" ]]; then
+    echo "ERROR: no valid workflow template found for release smoke gate." >&2
+    exit 1
+  fi
+  if [[ "${selected_workflow}" != "${workflow_path}" ]]; then
     echo "WARN: default workflow failed validate-only: ${workflow_path}"
     echo "WARN: auto-switching release smoke workflow to: ${selected_workflow}"
-    workflow_path="${selected_workflow}"
   fi
+  workflow_path="${selected_workflow}"
 fi
 
 _step "Workflow validate-only gate"

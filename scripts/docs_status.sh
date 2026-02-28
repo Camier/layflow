@@ -162,7 +162,7 @@ check_regex "ENV_003" "kanna2.*mandatory" "legacy env policy found; canonical is
 check_fixed "SVC_001" "MODEL_SERVER_URL=http://localhost:8005" "localhost endpoint drift; use 127.0.0.1:8005."
 check_regex "DOC_001" 'Legacy JSON exports are retained under `archive/`' "stale workflow legacy path text."
 check_fixed "DOC_002" "export REDIS_URL=localhost:6379" "legacy Redis export command in active docs."
-check_fixed "DOC_003" "python3 tools/run_workflow_headless.py" "removed wrapper path in docs; prefer scripts/headless.sh or tools/run_workflow_headless.py."
+check_fixed "DOC_003" "python3 backend/tools/run_workflow_headless.py" "legacy backend-prefixed headless command in docs; use scripts/headless.sh or tools/run_workflow_headless.py."
 check_fixed "DOC_004" "workflow_output/sceletium_plan_structure.json" "stale workflow structure path; canonical is under app/workflow_assets/templates/."
 check_fixed "DOC_005" "Auto-started by test" "RAG proxy smoke behavior drift; proxy check is optional/skip-capable."
 check_fixed "DOC_006" "pytest with coverage" "release smoke wording drift; gate currently uses python -m pytest -q."

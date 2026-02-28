@@ -16,17 +16,25 @@ logger = logging.getLogger(__name__)
 def _discover_env_file() -> str | None:
     """Find a usable .env file path for local/dev runs.
 
-    This repo keeps `.env` at the repository root (sibling of `backend/`).
-    We intentionally resolve only that layout so runtime behavior stays explicit.
+    This repo keeps `.env` at repository root.
+    Support both flattened (`app/`) and legacy (`backend/app`) layouts.
     """
     here = Path(__file__).resolve()
 
-    # Prefer a repo root that actually contains `backend/`.
+    # Prefer roots that look like a layflow repo.
     for parent in here.parents:
         env_path = parent / ".env"
         if not env_path.exists():
             continue
-        if (parent / "backend").is_dir():
+        if (parent / "app").is_dir():
+            return str(env_path)
+        if (parent / "backend" / "app").is_dir():
+            return str(env_path)
+
+    # Last fallback: nearest parent with .env.
+    for parent in here.parents:
+        env_path = parent / ".env"
+        if env_path.exists():
             return str(env_path)
 
     return None
@@ -35,17 +43,19 @@ def _discover_env_file() -> str | None:
 def _discover_external_data_root() -> str:
     """Best-effort default for Settings.external_data_root.
 
-    In this workspace, the canonical data layout lives under `backend/data/`.
+    In this workspace, canonical data layout lives under `data/`
+    (with legacy fallback `backend/data/`).
     We return an absolute path when available to avoid CWD-dependent behavior.
     """
     here = Path(__file__).resolve()
 
-    # backend/app/core/config/ -> parents[3] == backend/
-    backend_dir = here.parents[3] if len(here.parents) >= 4 else None
-    if backend_dir:
-        candidate = backend_dir / "data"
-        if candidate.exists() and candidate.is_dir():
-            return str(candidate)
+    for parent in here.parents:
+        root_candidate = parent / "data"
+        if root_candidate.exists() and root_candidate.is_dir():
+            return str(root_candidate)
+        legacy_candidate = parent / "backend" / "data"
+        if legacy_candidate.exists() and legacy_candidate.is_dir():
+            return str(legacy_candidate)
 
     return ""
 
@@ -53,15 +63,16 @@ def _discover_external_data_root() -> str:
 def _discover_default_log_file() -> str:
     """Best-effort default for Settings.log_file.
 
-    Prefer an absolute backend-local path so logging does not depend on process CWD:
-    `<repo>/backend/data/logs/app.log`.
+    Prefer an absolute repo-local path so logging does not depend on process CWD:
+    `<repo>/data/logs/app.log` (legacy fallback `<repo>/backend/data/logs/app.log`).
     """
     here = Path(__file__).resolve()
 
-    # backend/app/core/config/ -> parents[3] == backend/
-    backend_dir = here.parents[3] if len(here.parents) >= 4 else None
-    if backend_dir:
-        return str(backend_dir / "data" / "logs" / "app.log")
+    for parent in here.parents:
+        if (parent / "app").is_dir():
+            return str(parent / "data" / "logs" / "app.log")
+        if (parent / "backend" / "app").is_dir():
+            return str(parent / "backend" / "data" / "logs" / "app.log")
 
     # Conservative fallback when repository layout cannot be inferred.
     return "data/logs/app.log"

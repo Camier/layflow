@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 import pytest
 
 from app.engine.graph import TreeNode
@@ -30,6 +32,26 @@ def _make_engine(
     )
 
 
+def _canonical_template_path() -> Path:
+    repo_root = Path(__file__).resolve().parents[1]
+    candidates = [
+        repo_root
+        / "app"
+        / "workflow_assets"
+        / "templates"
+        / "workflow_v5_CONFIGURED_FIXED_SANITIZED.json",
+        repo_root
+        / "app"
+        / "engine"
+        / "templates"
+        / "workflow_v5_CONFIGURED_FIXED_SANITIZED.json",
+    ]
+    for candidate in candidates:
+        if candidate.is_file():
+            return candidate
+    return candidates[0]
+
+
 @pytest.fixture(autouse=True)
 def clear_tree_node_singletons():
     yield
@@ -51,7 +73,7 @@ def test_safe_eval_coerces_literal_types_from_global_variables() -> None:
 def test_safe_eval_rejects_unsafe_expressions() -> None:
     engine = _make_engine(global_variables={})
 
-    with pytest.raises(ValueError, match="不安全的表达式"):
+    with pytest.raises(ValueError, match="Unsafe expression rejected"):
         engine.safe_eval(
             "__import__('os')",
             node_name="condition-node",
@@ -75,7 +97,7 @@ def test_get_graph_returns_failure_tuple_for_invalid_references() -> None:
 def test_safe_eval_wraps_runtime_expression_errors() -> None:
     engine = _make_engine(global_variables={"x": "0"})
 
-    with pytest.raises(ValueError, match="表达式执行错误"):
+    with pytest.raises(ValueError, match="Expression evaluation failed"):
         engine.safe_eval(
             "1 / x > 0",
             node_name="condition-node",
@@ -106,7 +128,7 @@ async def test_execute_node_code_raises_when_scanner_blocks_code() -> None:
         {"name": "Unsafe Code", "code": "import os\nos.system('whoami')"},
     )
 
-    with pytest.raises(ValueError, match="代码安全扫描未通过"):
+    with pytest.raises(ValueError, match="Security scan failed"):
         await engine.execute_node(node)
 
 
@@ -219,15 +241,7 @@ def test_condition_node_minimal() -> None:
 def test_template_loads() -> None:
     """Canonical template loads as valid JSON with nodes/edges."""
     import json
-    from pathlib import Path
-
-    template_path = (
-        Path(__file__).resolve().parents[1]
-        / "app"
-        / "engine"
-        / "templates"
-        / "workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-    )
+    template_path = _canonical_template_path()
 
     with open(template_path) as f:
         workflow = json.load(f)
@@ -238,16 +252,9 @@ def test_template_loads() -> None:
 def test_template_graph_valid() -> None:
     """Canonical template creates valid DAG."""
     import json
-    from pathlib import Path
     from app.engine.graph import WorkflowGraph
 
-    template_path = (
-        Path(__file__).resolve().parents[1]
-        / "app"
-        / "engine"
-        / "templates"
-        / "workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-    )
+    template_path = _canonical_template_path()
 
     with open(template_path) as f:
         workflow = json.load(f)

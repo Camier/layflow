@@ -322,8 +322,8 @@ def _render_workflow(path: Path) -> str:
 
 def _discover_workflows(root: Path, include_backups: bool) -> list[Path]:
     candidate_dirs = [
-        root / "backend" / "app" / "engine" / "templates",
-        root / "backend" / "app" / "workflows" / "templates",
+        root / "app" / "workflow_assets" / "templates",
+        root / "backend" / "app" / "workflow_assets" / "templates",
     ]
     template_dir = next((path for path in candidate_dirs if path.is_dir()), None)
     if template_dir is None:

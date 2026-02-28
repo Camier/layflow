@@ -23,26 +23,10 @@ fi
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_root}"
 
-_is_in_mamba_env() {
-  # True if this *process* is running inside the named conda/mamba env.
-  # This intentionally does NOT check whether micromamba could run the env;
-  # the repo policy is "start in the ML env first", so strict mode enforces
-  # that the caller is already inside the env (or invoked via `micromamba run`).
-  local expected_env="$1"
-
-  if [[ "${CONDA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ "${MAMBA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ -n "${CONDA_PREFIX:-}" ]]; then
-    if [[ "$(basename "${CONDA_PREFIX}")" == "${expected_env}" ]]; then
-      return 0
-    fi
-  fi
-  return 1
-}
+# shellcheck source=scripts/lib/env.sh
+source "${repo_root}/scripts/lib/env.sh"
+# shellcheck source=scripts/lib/workflows.sh
+source "${repo_root}/scripts/lib/workflows.sh"
 
 _fail() {
   echo "FAIL: $*" >&2
@@ -82,7 +66,7 @@ if _have micromamba; then
 else
   echo "micromamba: <missing>"
 fi
-echo "mamba_env_effective: ${LAYFLOW_MAMBA_ENV:-layflow-ml}"
+echo "mamba_env_effective: $(lf_default_mamba_env)"
 
 # Repo policy enforcement: strict mode requires that the caller is already inside the
 # configured micromamba env to avoid accidental dependency drift (system python / user-site).
@@ -91,12 +75,12 @@ echo "mamba_env_effective: ${LAYFLOW_MAMBA_ENV:-layflow-ml}"
 # - Start with: scripts/shell_ml.sh
 # - Or run: micromamba run -n layflow-ml ./scripts/project_status.sh --strict
 if [[ "${strict}" == "true" ]]; then
-  expected_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
+  expected_env="$(lf_default_mamba_env)"
   if ! _have micromamba; then
     echo "ERROR: --strict requires micromamba to enforce the ML env policy." >&2
     exit 1
   fi
-  if ! _is_in_mamba_env "${expected_env}"; then
+  if ! lf_is_in_mamba_env "${expected_env}"; then
     echo "ERROR: Not running inside micromamba env '${expected_env}'." >&2
     echo "Start here (recommended):" >&2
     echo "  scripts/shell_ml.sh" >&2
@@ -105,8 +89,8 @@ if [[ "${strict}" == "true" ]]; then
     exit 1
   fi
 else
-  expected_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
-  if _have micromamba && ! _is_in_mamba_env "${expected_env}"; then
+  expected_env="$(lf_default_mamba_env)"
+  if _have micromamba && ! lf_is_in_mamba_env "${expected_env}"; then
     echo "NOTE: You are not currently running inside micromamba env '${expected_env}'." >&2
     echo "      Repo policy is to start in the ML env first: scripts/shell_ml.sh" >&2
   fi
@@ -138,7 +122,7 @@ if [[ -z "${model_server_url}" ]]; then
   # Fall back to backend Settings default when env vars are not exported.
   # This avoids false "<unset>" reports when the app is still configured.
   model_server_url="$(
-    PYTHONPATH="${repo_root}/backend" python3 - <<'PY' 2>/dev/null || true
+    PYTHONPATH="${repo_root}" python3 - <<'PY' 2>/dev/null || true
 from app.core.config import settings
 print((getattr(settings, "model_server_url", "") or "").strip())
 PY
@@ -216,7 +200,7 @@ PY
     _fail "cannot probe model server"
   fi
 else
-  echo "MODEL_SERVER_URL not set and backend default not available; skipping probe"
+  echo "MODEL_SERVER_URL not set and app settings default not available; skipping probe"
   _fail "MODEL_SERVER_URL is unresolved (needed for embeddings)"
 fi
 echo
@@ -228,8 +212,8 @@ echo "milvus_uri_effective: ${milvus_uri}"
 py_exec=""
 # Repo policy: prefer the dedicated micromamba env (`layflow-ml`) for any real checks.
 if _have micromamba && _have rg; then
-  mamba_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
-  if micromamba env list 2>/dev/null | awk '{print $1}' | rg -q "^${mamba_env}$"; then
+  mamba_env="$(lf_default_mamba_env)"
+  if lf_have_mamba_env "${mamba_env}"; then
     py_exec="env PYTHONNOUSERSITE=1 micromamba run -n ${mamba_env} python"
   fi
 elif [[ -x "${repo_root}/.venv/bin/python" ]]; then
@@ -248,8 +232,8 @@ if [[ -n "${py_exec}" ]]; then
   fi
 else
   echo "No suitable Python env detected for pymilvus checks."
-  echo "Next commands (preferred; requires micromamba env '${LAYFLOW_MAMBA_ENV:-layflow-ml}'):"
-  echo "  PYTHONNOUSERSITE=1 micromamba run -n ${LAYFLOW_MAMBA_ENV:-layflow-ml} python scripts/inspect_milvus_collections.py --uri ${milvus_uri}"
+  echo "Next commands (preferred; requires micromamba env '$(lf_default_mamba_env)'):"
+  echo "  PYTHONNOUSERSITE=1 micromamba run -n $(lf_default_mamba_env) python scripts/inspect_milvus_collections.py --uri ${milvus_uri}"
   echo "  scripts/headless.sh inspect --no-neo4j"
   if [[ "${strict}" == "true" ]]; then
     exit 1
@@ -257,10 +241,43 @@ else
 fi
 echo
 
+echo "== Source hygiene guardrails (canonical paths) =="
+source_hygiene_paths=(
+  "${repo_root}/app"
+  "${repo_root}/docs"
+  "${repo_root}/scripts"
+  "${repo_root}/model_server"
+)
+if [[ -d "${repo_root}/backend/app" ]]; then
+  source_hygiene_paths+=("${repo_root}/backend/app")
+fi
+suspicious_files="$(
+  find \
+    "${source_hygiene_paths[@]}" \
+    -type f \
+    \( \
+      -name '*.bak' -o \
+      -name '*.bak[0-9]*' -o \
+      -name '*.tmp' -o \
+      -name '*.orig' -o \
+      -name '*.corrupted' -o \
+      -name '*~' \
+    \) \
+    2>/dev/null | sed "s#^${repo_root}/##" | sort || true
+)"
+if [[ -n "${suspicious_files}" ]]; then
+  echo "suspicious_files:"
+  printf '  %s\n' "${suspicious_files}"
+  _fail "suspicious backup/temp files detected in canonical source paths"
+else
+  echo "suspicious_files: none"
+fi
+echo
+
 echo "== Recommended next checks =="
-mamba_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
+mamba_env="$(lf_default_mamba_env)"
 echo "1) Validate templates (offline):"
-echo "   scripts/headless.sh validate --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
+echo "   scripts/headless.sh validate --workflow ${LF_CANONICAL_WORKFLOW_PATH}"
 echo "2) DataLab -> Milvus ingest/validate:"
 echo "   NOTE: ingest pipeline helper is not included in this workspace; run your external ingestion runner."
 echo

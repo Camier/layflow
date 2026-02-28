@@ -22,23 +22,27 @@ if ! command -v rg >/dev/null 2>&1; then
   exit 2
 fi
 
-targets=(
+required_targets=(
+  AGENTS.md
+  OWNERSHIP.md
   .env.example
   docs/README.md
+  docs/REPO_MAP.md
   docs/REPO_ORGANIZATION.md
   docs/TOOLING_DOCS_MAP.md
+  docs/INFRASTRUCTURE.md
+  docs/RAG_TESTING.md
+  docs/WORKFLOWS.md
+  docs/README_WORKFLOW_EXTRACTION_LAYRA.md
+  docs/generated/README.md
+  docs/generated/PERFORMANCE_LEVERS.md
+  docs/generated/WORKFLOW_PROMPTS_COMPLETE.md
+  docs/generated/WORKFLOW_PROMPTS_COMPLETE_AUTOREPAIR.md
   docs/ENV_DIAG.md
   docs/HEADLESS_BUNDLE_NODOCKER.md
   artifacts/README.md
   artifacts/consolidated_archives/README.md
   artifacts/consolidated_archives/20260219/README.md
-  artifacts/consolidated_archives/20260219/backend_workflows_legacy_json.manifest.txt
-  artifacts/consolidated_archives/20260219/backend_workflows_pointer_tree.manifest.txt
-  artifacts/consolidated_archives/20260219/backend_workflow_backup_files.manifest.txt
-  artifacts/consolidated_archives/20260219/workflow_output_generated.manifest.txt
-  artifacts/consolidated_archives/20260219/ingest_validation_runs_legacy.manifest.txt
-  artifacts/consolidated_archives/20260219/smoke_ledgers_legacy.manifest.txt
-  artifacts/consolidated_archives/20260219/workflow_template_snapshots_legacy_20260213.manifest.txt
   artifacts/workflow_template_archives/README.md
   artifacts/workflow_template_archives/20260219/README.md
   workflow_output/README.md
@@ -47,46 +51,55 @@ targets=(
   scripts/project_status.sh
   scripts/headless.sh
   scripts/workflow_ctl.sh
+  scripts/lib/env.sh
+  scripts/lib/workflows.sh
   scripts/shell_ml.sh
   scripts/release_smoke.sh
   scripts/smoke_headless_pause_v5.sh
   scripts/run_rag_proxy.sh
   scripts/run_model_server.sh
   scripts/run_litellm_proxy.sh
+  scripts/render_workflow_ascii.py
   scripts/inspect_milvus_collections.py
   scripts/build_headless_bundle.sh
   model_server/app.py
-  backend/scripts/run_workflow_headless.py
-  backend/scripts/inspect_data_sources.py
-  backend/README.md
-  backend/app/README.md
-  backend/app/api/README.md
-  backend/app/api/endpoints/README.md
-  backend/app/core/README.md
-  backend/app/db/README.md
-  backend/app/models/README.md
-  backend/app/schemas/README.md
-  backend/app/framework/README.md
-  backend/app/eval/README.md
-  backend/app/engine/README.md
-  backend/app/engine/components/README.md
-  backend/app/engine/WORKFLOWS_VERSIONS.md
-  backend/app/engine/VLM_RAG_WIRING.md
-  backend/app/engine/templates/README.md
-  backend/app/engine/thesis_blueprint_minutieux/README.md
-  backend/app/engine/thesis_blueprint_v3/README.md
-  backend/app/engine/utils/README.md
-  backend/rag_proxy/README.md
-  backend/scripts/README.md
-  backend/tests/README.md
-  backend/data/README.md
+  tools/run_workflow_headless.py
+  tools/inspect_data_sources.py
+  README.md
+  ARCHITECTURE.md
+  app/README.md
+  app/AGENTS.md
+  app/api/README.md
+  app/api/endpoints/README.md
+  app/core/README.md
+  app/core/llm/README.md
+  app/db/README.md
+  app/models/README.md
+  app/schemas/README.md
+  app/framework/README.md
+  app/eval/README.md
+  app/eval/RESULTS.md
+  app/eval/experiments.md
+  app/retrieval/README.md
+  app/engine/README.md
+  app/engine/components/README.md
+  app/engine/WORKFLOWS_VERSIONS.md
+  app/engine/VLM_RAG_WIRING.md
+  app/workflow_assets/AGENTS.md
+  app/workflow_assets/templates/README.md
+  app/engine/utils/README.md
+  services/rag_proxy/README.md
+  tools/AGENTS.md
+  tools/README.md
+  tests/README.md
+  data/README.md
 )
 
 findings=0
 existing_targets=()
 missing_targets=()
 
-for target in "${targets[@]}"; do
+for target in "${required_targets[@]}"; do
   if [[ -e "${target}" ]]; then
     existing_targets+=("${target}")
   else
@@ -140,7 +153,7 @@ else
   echo "OK   TARGET_001"
 fi
 
-echo "docs_status: scanning ${#existing_targets[@]} existing target(s) (${#targets[@]} configured)"
+echo "docs_status: scanning ${#existing_targets[@]} existing target(s) (${#required_targets[@]} required)"
 echo "mode: $([[ ${strict} -eq 1 ]] && echo strict || echo report-only)"
 
 check_fixed "ENV_001" "LAYFLOW_MAMBA_ENV=ml" "legacy mamba env alias found; canonical is layflow-ml."
@@ -149,8 +162,15 @@ check_regex "ENV_003" "kanna2.*mandatory" "legacy env policy found; canonical is
 check_fixed "SVC_001" "MODEL_SERVER_URL=http://localhost:8005" "localhost endpoint drift; use 127.0.0.1:8005."
 check_regex "DOC_001" 'Legacy JSON exports are retained under `archive/`' "stale workflow legacy path text."
 check_fixed "DOC_002" "export REDIS_URL=localhost:6379" "legacy Redis export command in active docs."
-check_fixed "DOC_003" "python3 backend/scripts/run_workflow_headless.py" "headless runner command should be micromamba-scoped in docs."
-check_fixed "DOC_004" "workflow_output/sceletium_plan_structure.json" "stale workflow structure path; canonical is under backend/app/engine/templates/."
+check_fixed "DOC_003" "python3 tools/run_workflow_headless.py" "removed wrapper path in docs; prefer scripts/headless.sh or tools/run_workflow_headless.py."
+check_fixed "DOC_004" "workflow_output/sceletium_plan_structure.json" "stale workflow structure path; canonical is under app/workflow_assets/templates/."
+check_fixed "DOC_005" "Auto-started by test" "RAG proxy smoke behavior drift; proxy check is optional/skip-capable."
+check_fixed "DOC_006" "pytest with coverage" "release smoke wording drift; gate currently uses python -m pytest -q."
+check_fixed "PATH_001" "backend/app/" "stale backend path reference; structure is now flattened to app/."
+check_fixed "PATH_002" "backend/tools/" "stale backend/tools path; canonical path is tools/."
+check_fixed "PATH_003" "backend/rag_proxy/" "stale rag_proxy path; canonical path is services/rag_proxy/."
+check_fixed "PATH_004" "backend/tests/" "stale tests path; canonical path is tests/."
+check_regex "SEC_001" 'Authorization:\s*Bearer\s+sk-[A-Za-z0-9._-]{20,}' "possible committed bearer token in active docs/scripts."
 
 echo "----"
 if [[ ${findings} -eq 0 ]]; then

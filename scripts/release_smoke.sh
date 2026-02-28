@@ -4,32 +4,47 @@ set -euo pipefail
 # release_smoke.sh
 #
 # One-command release preflight for this workspace.
-# - Non-destructive: validates config/import/tests/templates/docs gates.
+# - Non-destructive: validates docs drift, workflow template validation, tests, and import/config gates.
 # - Optional runtime startup probe can be enabled with --with-runtime.
 #
 # Usage:
 #   scripts/release_smoke.sh
-#   scripts/release_smoke.sh --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
+#   scripts/release_smoke.sh --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
 #   scripts/release_smoke.sh --eval-dataset-id <dataset_id>
 #   scripts/release_smoke.sh --with-runtime
 
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_root}"
 
-mamba_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
-canonical_workflow_path="backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-legacy_workflow_path="backend/app/workflows/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-fallback_workflow_paths=(
-  "backend/app/engine/templates/workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json"
-  "backend/app/engine/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json"
-)
-workflow_path="${canonical_workflow_path}"
-if [[ ! -f "${workflow_path}" && -f "${legacy_workflow_path}" ]]; then
-  workflow_path="${legacy_workflow_path}"
-fi
+# shellcheck source=scripts/lib/env.sh
+source "${repo_root}/scripts/lib/env.sh"
+# shellcheck source=scripts/lib/workflows.sh
+source "${repo_root}/scripts/lib/workflows.sh"
+
+mamba_env="$(lf_default_mamba_env)"
+workflow_path="${LF_CANONICAL_WORKFLOW_PATH}"
+fallback_workflow_paths=("${LF_FALLBACK_WORKFLOW_PATHS[@]}")
 workflow_explicit="false"
 with_runtime="false"
 eval_dataset_id="${EVAL_DATASET_ID:-}"
+
+python_root="${repo_root}"
+if [[ -d "${repo_root}/backend/app" ]]; then
+  python_root="${repo_root}/backend"
+fi
+
+# Normalize workflow paths for repo-root layout (app/...) while preserving
+# compatibility with legacy prefixed repo layout.
+if [[ ! -d "${repo_root}/backend" ]]; then
+  if [[ "${workflow_path}" == backend/* ]]; then
+    workflow_path="${workflow_path#backend/}"
+  fi
+  for idx in "${!fallback_workflow_paths[@]}"; do
+    if [[ "${fallback_workflow_paths[$idx]}" == backend/* ]]; then
+      fallback_workflow_paths[$idx]="${fallback_workflow_paths[$idx]#backend/}"
+    fi
+  done
+fi
 
 usage() {
   cat <<EOF
@@ -70,32 +85,13 @@ while [[ $# -gt 0 ]]; do
   esac
 done
 
-_is_in_mamba_env() {
-  local expected_env="$1"
-  if [[ "${CONDA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ "${MAMBA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ -n "${CONDA_PREFIX:-}" ]] && [[ "$(basename "${CONDA_PREFIX}")" == "${expected_env}" ]]; then
-    return 0
-  fi
-  return 1
-}
-
-_have_mamba_env() {
-  command -v micromamba >/dev/null 2>&1 || return 1
-  micromamba env list 2>/dev/null | awk '{print $1}' | rg -q "^${mamba_env}$"
-}
-
 _run_in_env() {
-  if _is_in_mamba_env "${mamba_env}"; then
+  if lf_is_in_mamba_env "${mamba_env}"; then
     PYTHONNOUSERSITE=1 "$@"
     return $?
   fi
 
-  if _have_mamba_env; then
+  if lf_have_mamba_env "${mamba_env}"; then
     PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" "$@"
     return $?
   fi
@@ -165,10 +161,10 @@ _step "Workflow validate-only gate"
 _run_in_env scripts/headless.sh validate --workflow "${workflow_path}"
 
 _step "Pytest gate"
-_run_in_env bash -lc "cd '${repo_root}/backend' && PYTHONPATH=. python -m pytest -q"
+_run_in_env bash -lc "cd '${python_root}' && PYTHONPATH=. python -m pytest -q"
 
 _step "API config/import gate"
-_run_in_env bash -lc "cd '${repo_root}/backend' && PYTHONPATH=. python -c \"from app.core.config import settings, validate_settings; validate_settings(); assert (settings.allowed_origins or '').strip(), 'ALLOWED_ORIGINS is empty'; import app.api.endpoints.chat as _chat; import app.main as _main; print('api_config_import_ok')\""
+_run_in_env bash -lc "cd '${python_root}' && PYTHONPATH=. python -c \"from app.core.config import settings, validate_settings; validate_settings(); assert (settings.allowed_origins or '').strip(), 'ALLOWED_ORIGINS is empty'; import app.api.endpoints.chat as _chat; import app.main as _main; print('api_config_import_ok')\""
 
 _step "Eval gate CLI health"
 _run_in_env python scripts/eval_gate.py --help >/dev/null
@@ -184,7 +180,19 @@ fi
 
 if [[ "${with_runtime}" == "true" ]]; then
   _step "Runtime startup probe (requires live dependencies)"
-  _run_in_env bash -lc "cd '${repo_root}/backend' && PYTHONPATH=. timeout 12s uvicorn app.main:app --host 127.0.0.1 --port 8090"
+  set +e
+  _run_in_env bash -lc "cd '${python_root}' && PYTHONPATH=. timeout 12s uvicorn app.main:app --host 127.0.0.1 --port 8090"
+  runtime_rc=$?
+  set -e
+  if [[ "${runtime_rc}" != "0" && "${runtime_rc}" != "124" ]]; then
+    echo "ERROR: runtime startup probe failed with exit code ${runtime_rc}" >&2
+    exit "${runtime_rc}"
+  fi
+  if [[ "${runtime_rc}" == "124" ]]; then
+    echo "runtime_probe_ok (startup reached timeout window)"
+  else
+    echo "runtime_probe_ok"
+  fi
 fi
 
 echo

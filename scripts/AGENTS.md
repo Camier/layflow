@@ -6,6 +6,7 @@ Handy entrypoints for running services and inspecting state in this workspace.
 ```
 scripts/
 ├── README.md
+├── lib/                      # Shared shell helpers (env/redis/workflow defaults)
 ├── project_status.sh
 ├── docs_status.sh
 ├── release_smoke.sh
@@ -30,12 +31,13 @@ scripts/
 |------|--------|-------|
 | General status snapshot | `scripts/project_status.sh` | Quick local diagnostics.
 | Docs/tooling snapshot | `scripts/docs_status.sh` | Environment sanity checks.
-| Start RAG proxy | `scripts/run_rag_proxy.sh` | Convenience wrapper around `backend/rag_proxy`.
+| Start RAG proxy | `scripts/run_rag_proxy.sh` | Convenience wrapper around `services/rag_proxy`.
 | Start model server | `scripts/run_model_server.sh` | Embedding/model server runner.
 | Start LiteLLM proxy | `scripts/run_litellm_proxy.sh` | OpenAI-compatible proxy.
 | Headless workflow run | `scripts/headless.sh` | Batch/headless driver.
 | Open an ML-friendly shell | `scripts/shell_ml.sh` | Launch `zsh` inside the `layflow-ml` micromamba env.
 | Retrieval eval checks | `scripts/eval_gate.py` | Readiness/eval gate helper.
+| Eval artifact bookkeeping | `app/eval/RESULTS.md`, `app/eval/experiments.md` | Keep versioned audit trail for approved runs.
 | Download ColQwen weights | `scripts/download_colqwen2_5.py` | Model asset helper.
 | Refresh HF MCP docs block | `scripts/refresh_docs_bundle_hf_mcp.py` | Updates auto-generated section in docs bundle.
 | Render workflow graph | `scripts/render_workflow_ascii.py` | ASCII visualization for workflow JSON with canonical template discovery.
@@ -56,4 +58,5 @@ scripts/
 - `scripts/build_headless_bundle.sh` packages the headless runner and docs for offline sharing.
   It also regenerates `dist/layflow-headless/README.md` and `dist/layflow-headless/AGENTS.md`.
 - `scripts/smoke_headless_pause_v5.sh` runs a minimal headless smoke and pauses for inspection.
+- `scripts/lib/workflows.sh` is the SSOT for canonical workflow template path defaults used by wrappers.
 - Prefer these scripts over ad-hoc commands when debugging multi-service wiring.

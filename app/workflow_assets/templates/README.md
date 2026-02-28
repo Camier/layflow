@@ -46,6 +46,38 @@ Use `global_variables` instead of hardcoded values:
 
 This avoids runtime model mismatch when deployment/model aliases change.
 
+## Perf Profile (`workflow_THESIS_OUTLINE_ADDICTIONS_v1.json`)
+
+`perf_profile` now supports: `FAST`, `BALANCED`, `QUALITY`, `EXHAUSTIVE`.
+
+Default is now:
+
+- `perf_profile="EXHAUSTIVE"`
+
+`EXHAUSTIVE` is designed for maximum RAG coverage/coherence checks:
+
+- `active_rag_max_query_vecs=128`
+- `active_rag_default_top_k=100`
+- `max_coverage_iter=5`
+- `max_sequencing_iter=5`
+- `max_subsections_for_rag=0` (no subsection cap)
+
+Use this profile when you want the workflow to inspect as much corpus context as possible before final thesis plan synthesis.
+
+## Sequencing Distribution Gate (`workflow_THESIS_OUTLINE_ADDICTIONS_v1.json`)
+
+The sequencing stage now enforces a dedicated distribution coherence signal:
+
+- `distribution_imbalance` is part of `sequencing_blocking_issue_types`
+- Included in profile presets (`FAST`, `BALANCED`, `QUALITY`, `EXHAUSTIVE`)
+- Included in score-node defaults (`n28_seq_score`, `n38_seq_score_loop`)
+
+Prompts now explicitly ask reviewers to detect and report:
+
+- chapter/section/subsection density imbalance
+- overloaded vs underdeveloped parts
+- minimal corrective actions (`move_subsection`, `merge_subsections`) to restore harmony
+
 ## Validation
 
 ```bash

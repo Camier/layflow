@@ -92,7 +92,7 @@
       "type": "code",
       "data": {
         "name": "Parse Seeds",
-        "code": "# Code Node: Parse Seed Axes (Layra Protocol)\\\\ndef main(inputs):\\\\n    import json\\\\n    import re\\\\n    raw_data = inputs.get(\\\\\\\"seed_axes_json\\\\\\\", \\\\\\\"{}\\\\\\\")\\\\n    \\\\n    def extract_json(text):\\\\n        \\\\\\\"\\\\\\\"\\\\\\\"Extract JSON from text with various fallbacks.\\\\\\\"\\\\\\\"\\\\\\\"\\\\n        if not isinstance(text, str):\\\\n            return text if isinstance(text, dict) else {}\\\\n        \\\\n        # Try 1: Direct parse\\\\n        try:\\\\n            parsed = json.loads(text.strip())\\\\n            if isinstance(parsed, dict):\\\\n                return parsed\\\\n        except:\\\\n            pass\\\\n        \\\\n        # Try 2: Markdown code block\\\\n        patterns = [\\\\n            r'```json\\\\\\\\s*([\\\\\\\\s\\\\\\\\S]*?)```',\\\\n            r'```\\\\\\\\s*([\\\\\\\\s\\\\\\\\S]*?)```',\\\\n            r'\\\\\\\\{[\\\\\\\\s\\\\\\\\S]*\\\\\\\"seed_axes\\\\\\\"[\\\\\\\\s\\\\\\\\S]*\\\\\\\\}'\\\\n        ]\\\\n        for pattern in patterns:\\\\n            match = re.search(pattern, text)\\\\n            if match:\\\\n                try:\\\\n                    candidate = match.group(1) if match.lastindex else match.group(0)\\\\n                    parsed = json.loads(candidate.strip())\\\\n                    if isinstance(parsed, dict):\\\\n                        return parsed\\\\n                except:\\\\n                    continue\\\\n        \\\\n        # Try 3: Find first { to last }\\\\n        start = text.find('{')\\\\n        end = text.rfind('}')\\\\n        if start != -1 and end > start:\\\\n            try:\\\\n                parsed = json.loads(text[start:end+1])\\\\n                if isinstance(parsed, dict):\\\\n                    return parsed\\\\n            except:\\\\n                pass\\\\n        \\\\n        return {}\\\\n    \\\\n    data = extract_json(raw_data)\\\\n    \\\\n    # Find axes in various possible keys\\\\n    axes = data.get(\\\\\\\"seed_axes\\\\\\\", [])\\\\n    if not axes:\\\\n        axes = data.get(\\\\\\\"axes\\\\\\\", [])\\\\n    if not axes and \\\\\\\"mapping_strategy\\\\\\\" in data:\\\\n        # If we have mapping_strategy but no axes, data structure might be nested\\\\n        for key, val in data.items():\\\\n            if isinstance(val, list) and len(val) > 0:\\\\n                axes = val\\\\n                break\\\\n        \\\\n    print(\\\\\\\"####Global variable updated####\\\\\\\")\\\\n    print(f\\\\\\\"seed_axes = {json.dumps(axes)}\\\\\\\")\\\\n    print(f\\\\\\\"axes_count = {len(axes)}\\\\\\\")\\\\n    print(f\\\\\\\"loop_idx = 0\\\\\\\")"
+        "code": "# Code Node: Parse Seed Axes (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n\n    raw_data = inputs.get(\"seed_axes_json\", \"{}\")\n\n    def extract_json(text):\n        \\\"\\\"\\\"Extract JSON from text with fallbacks.\\\"\\\"\\\"\n        if not isinstance(text, str):\n            return text if isinstance(text, dict) else {}\n\n        try:\n            parsed = json.loads(text.strip())\n            if isinstance(parsed, dict):\n                return parsed\n        except Exception:\n            pass\n\n        patterns = [\n            r'```json\\\\s*([\\\\s\\\\S]*?)```',\n            r'```\\\\s*([\\\\s\\\\S]*?)```',\n            r'\\\\{[\\\\s\\\\S]*\"seed_axes\"[\\\\s\\\\S]*\\\\}'\n        ]\n        for pattern in patterns:\n            match = re.search(pattern, text)\n            if match:\n                try:\n                    candidate = match.group(1) if match.lastindex else match.group(0)\n                    parsed = json.loads(candidate.strip())\n                    if isinstance(parsed, dict):\n                        return parsed\n                except Exception:\n                    continue\n\n        start = text.find('{')\n        end = text.rfind('}')\n        if start != -1 and end > start:\n            try:\n                parsed = json.loads(text[start:end + 1])\n                if isinstance(parsed, dict):\n                    return parsed\n            except Exception:\n                pass\n\n        return {}\n\n    data = extract_json(raw_data)\n\n    axes = data.get(\"seed_axes\", [])\n    if not axes:\n        axes = data.get(\"axes\", [])\n    if not axes and \"mapping_strategy\" in data:\n        for _, val in data.items():\n            if isinstance(val, list) and len(val) > 0:\n                axes = val\n                break\n\n    if not isinstance(axes, list):\n        axes = []\n\n    print(\"####Global variable updated####\")\n    print(f\"seed_axes = {json.dumps(axes)}\")\n    print(f\"axes_count = {len(axes)}\")\n    print(\"loop_idx = 0\")"
       },
       "position": {
         "x": 900,
@@ -455,9 +455,12 @@
       "type": "code",
       "data": {
         "name": "Inc Refine Iter",
-        "code": "# Code Node: Inc Refine Iter (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \\\"\\\":\n            try:\n                return parse_val(v)\n            except Exception:\n                return v\n        return v\n\n    it = get_val(\\\"refine_iter\\\", 0)\n    print(\\\"####Global variable updated####\\\")\n    print(f\\\"refine_iter = {it + 1}\\\")\n    print(\\\"needs_refinement = True\\\")\n"
+        "code": "# Code Node: Inc Refine Iter (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n\n    def get_val(key, default):\n        value = inputs.get(key, default)\n        if isinstance(value, str) and value != \"\":\n            try:\n                return parse_val(value)\n            except Exception:\n                return value\n        return value\n\n    it_raw = get_val(\"refine_iter\", 0)\n    max_iters_raw = get_val(\"max_refine_iters\", 3)\n\n    try:\n        it = int(it_raw)\n    except Exception:\n        it = 0\n\n    try:\n        max_iters = max(1, int(max_iters_raw))\n    except Exception:\n        max_iters = 3\n\n    it = min(it + 1, max_iters)\n    needs_refinement = it < max_iters\n\n    print(\"####Global variable updated####\")\n    print(f\"refine_iter = {it}\")\n    print(f\"needs_refinement = {needs_refinement}\")"
       },
-      "position": { "x": 3750, "y": 0 }
+      "position": {
+        "x": 3750,
+        "y": 0
+      }
     },
     {
       "id": "n12_gate",
@@ -600,7 +603,13 @@
           "set_chatflow_ai_response": true,
           "model_id": "thesis_zai_glm_5_coding",
           "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": ""
+          "api_key": "",
+          "base_used": [],
+          "temperature": 0.5,
+          "max_length": 4096,
+          "top_P": 1,
+          "top_K": 10,
+          "score_threshold": 10
         }
       },
       "position": {

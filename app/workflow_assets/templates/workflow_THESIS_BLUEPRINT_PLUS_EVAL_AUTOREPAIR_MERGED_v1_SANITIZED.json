@@ -697,7 +697,7 @@
       "type": "code",
       "data": {
         "name": "Repair Loop Return",
-        "code": "# Code Node: Repair Loop Return (Layra Protocol)\ndef main(inputs):\n    from ast import literal_eval as parse_val\n\n    def get_val(key, default):\n        v = inputs.get(key, default)\n        if isinstance(v, str) and v != \"\":\n            try:\n                return parse_val(v)\n            except Exception:\n                return v\n        return v\n\n    pass_gate = bool(get_val('pass_gate', False))\n    refine_iter = get_val('refine_iter', 0)\n    max_refine_iters = get_val('max_refine_iters', 2)\n\n    # Fallback safety: guarantee monotonic progress toward loop exit\n    if not pass_gate:\n        try:\n            refine_iter = int(refine_iter)\n        except Exception:\n            refine_iter = 0\n        try:\n            max_refine_iters = int(max_refine_iters)\n        except Exception:\n            max_refine_iters = 2\n        next_iter = refine_iter + 1\n        if next_iter > max_refine_iters:\n            next_iter = max_refine_iters\n        print('####Global variable updated####')\n        print(f\"refine_iter = {next_iter}\")\n"
+        "code": "# Code Node: Repair Loop Return (Layra Protocol)\ndef main(inputs):\n    # Convergence node for loop_next back-edge.\n    # refine_iter must only be mutated in n19_inc.\n    return\n"
       }
     }
   ],
@@ -848,7 +848,7 @@
     },
     {
       "source": "n14_pat",
-      "target": "n15_rev"
+      "target": "n19_loop"
     },
     {
       "source": "n19_judge",
@@ -893,7 +893,7 @@
     {
       "source": "n19_loop",
       "sourceHandle": "loop_body",
-      "target": "n9"
+      "target": "n19_judge"
     },
     {
       "source": "n19_loop",

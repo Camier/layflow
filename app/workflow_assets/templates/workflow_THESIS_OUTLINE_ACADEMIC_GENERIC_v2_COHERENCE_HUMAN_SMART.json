@@ -1336,7 +1336,8 @@
       "dependency_gap",
       "logical_jump",
       "missing_transition"
-    ]
+    ],
+    "max_refine_iters": 2
   },
   "created_at": "2026-01-24T17:11:32.006000",
   "last_modify_at": "2026-01-24T17:11:32.006000"

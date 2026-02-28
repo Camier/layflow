@@ -4,7 +4,9 @@
     {
       "id": "node_start",
       "type": "start",
-      "data": {"name": "Start"}
+      "data": {
+        "name": "Start"
+      }
     },
     {
       "id": "node_code",
@@ -17,12 +19,22 @@
     {
       "id": "node_end",
       "type": "end",
-      "data": {"name": "End"}
+      "data": {
+        "name": "End"
+      }
     }
   ],
   "edges": [
-    {"id": "e1", "source": "node_start", "target": "node_code"},
-    {"id": "e2", "source": "node_code", "target": "node_end"}
+    {
+      "id": "e1",
+      "source": "node_start",
+      "target": "node_code"
+    },
+    {
+      "id": "e2",
+      "source": "node_code",
+      "target": "node_end"
+    }
   ],
   "global_variables": {
     "test_input": "initial_value"

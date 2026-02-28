@@ -285,7 +285,7 @@
       "id": "e7",
       "source": "validation_check",
       "target": "final_validation",
-      "condition": 0
+      "sourceHandle": "condition-0"
     },
     {
       "id": "e8",

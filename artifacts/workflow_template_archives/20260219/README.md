@@ -16,4 +16,4 @@ Note:
 ## Usage Rule
 
 - Do not use files here as workflow SSOT.
-- Use `backend/app/workflows/templates/` for canonical runnable templates.
+- Use `app/workflow_assets/templates/` for canonical runnable templates.

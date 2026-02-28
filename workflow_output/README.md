@@ -30,7 +30,7 @@ These artifacts are ignored by default and must not be relied on as source input
 ## Source Of Truth Rule
 
 - Do not use files in `workflow_output/` as workflow template inputs.
-- Use `backend/app/engine/templates/` as the only canonical template location.
+- Use `app/workflow_assets/templates/` as the canonical template location.
 
 ## Retention Policy
 

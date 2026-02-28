@@ -27,8 +27,8 @@ The Layflow workflow system is a DAG-based execution engine with:
 | **D. Sandbox** | `app/engine/sandbox.py` | code, inputs, pip | stdout, stderr, variable updates | CodeScanner, Docker/host | N/A (integration) |
 | **E. Security Scanner** | `app/engine/code_scanner.py` | code string | `{safe: bool, issues: []}` | ast module | `test_workflow_engine_contract.py` |
 | **F. LLM Integration** | `app/core/llm/chat_service.py` + `app/engine/llm_service.py` | prompts, model_config | Streaming chunks, variable updates | Vector DB, Evidence Ledger | `test_chat_service_contract.py` |
-| **G. RAG Pipeline** | `app/engine/rag_adapter.py` + `app/rag/*` + `app/db/*` | queries, top_k | context, evidence blocks | Milvus (`colpali_kanna_128`), MongoDB, Redis | N/A |
-| **H. Templates SSOT** | `app/engine/templates/*.json` | N/A (static files) | Workflow JSON schemas | Graph validation | `test_workflow_templates_validate.py` |
+| **G. RAG Pipeline** | `app/engine/rag_adapter.py` + `app/retrieval/*` + `app/db/*` | queries, top_k | context, evidence blocks | Milvus (`colpali_kanna_128`), MongoDB, Redis | N/A |
+| **H. Templates SSOT** | `app/workflow_assets/templates/*.json` | N/A (static files) | Workflow JSON schemas | Graph validation | `test_workflow_templates_validate.py` |
 
 ---
 
@@ -293,7 +293,7 @@ yield '{"type": "token", "total_token": N, ...}'
 
 **Files**:
 - `app/engine/rag_adapter.py` — Workflow RAG integration
-- `app/rag/evidence_ledger.py` — Citation-grade evidence
+- `app/retrieval/evidence_ledger.py` — Citation-grade evidence
 - `app/db/milvus.py` — Vector DB with 5 strategies
 - `app/db/vector_db.py` — Abstraction layer
 
@@ -333,9 +333,9 @@ Query → Embedding → [Stage 1: Page-level] → [Stage 2: Block-level] → Evi
 ### Maillon H — Templates SSOT
 
 **Files**:
-- `app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json`
-- `app/engine/templates/workflow_v5_CONFIGURED_FIXED_REFINED.json`
-- `app/engine/templates/workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
+- `app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json`
+- `app/workflow_assets/templates/workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
+- `app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json`
 
 **Structure**:
 ```json

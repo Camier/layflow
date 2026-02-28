@@ -23,83 +23,29 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_root}"
 
+# shellcheck source=scripts/lib/env.sh
+source "${repo_root}/scripts/lib/env.sh"
+# shellcheck source=scripts/lib/redis.sh
+source "${repo_root}/scripts/lib/redis.sh"
+
 # Headless runtime defaults:
 # - Prefer running code nodes WITHOUT Docker (HostCodeSandbox) unless explicitly overridden.
 # - Ensure code node imports can resolve `workflows.utils.*` by putting `backend/` on PYTHONPATH.
-export LAYFLOW_BACKEND_DIR="${repo_root}/backend"
-export PYTHONPATH="${repo_root}/backend:${PYTHONPATH:-}"
-export LAYRA_CODE_SANDBOX="${LAYRA_CODE_SANDBOX:-host}"
-if [[ "${LAYRA_CODE_SANDBOX}" == "host" || "${LAYRA_CODE_SANDBOX}" == "local" || "${LAYRA_CODE_SANDBOX}" == "no-docker" || "${LAYRA_CODE_SANDBOX}" == "nodocker" ]]; then
-  export ALLOW_HOST_SANDBOX="${ALLOW_HOST_SANDBOX:-1}"
-  export SANDBOX_SHARED_VOLUME="${SANDBOX_SHARED_VOLUME:-/tmp/layra_sandbox_workspace}"
-fi
-
-_redis_effective_host_port() {
-  # Parse Redis host/port from either a redis:// DSN or host:port string.
-  # Output: "<host> <port>"
-  local raw="$1"
-
-  if [[ "${raw}" == redis://* ]]; then
-    # Strip scheme
-    local rest="${raw#redis://}"
-    # Strip path/query/fragment
-    rest="${rest%%/*}"
-    # Strip auth prefix (user:pass@)
-    rest="${rest##*@}"
-
-    if [[ "${rest}" == *:* ]]; then
-      echo "${rest%%:*} ${rest##*:}"
-    else
-      echo "${rest} 6379"
-    fi
-    return 0
-  fi
-
-  # host:port form (default port 6379)
-  if [[ "${raw}" == *:* ]]; then
-    echo "${raw%%:*} ${raw##*:}"
-  else
-    echo "${raw} 6379"
-  fi
-}
-
-_redis_ping() {
-  local host="$1"
-  local port="$2"
-  local db="${REDIS_TASK_DB:-1}"
-  local password="${REDIS_PASSWORD:-}"
-
-  if ! command -v redis-cli >/dev/null 2>&1; then
-    return 1
-  fi
-
-  if [[ -n "${password}" ]]; then
-    redis-cli --no-auth-warning -a "${password}" -h "${host}" -p "${port}" -n "${db}" ping >/dev/null 2>&1
-  else
-    redis-cli -h "${host}" -p "${port}" -n "${db}" ping >/dev/null 2>&1
-  fi
-}
+lf_enable_host_sandbox_defaults "${repo_root}"
 
 _ensure_local_redis() {
   # Auto-start Redis only when connecting to localhost.
-  local raw_dsn="${REDIS_DSN:-}"
-  local raw_url="${REDIS_URL:-}"
-  local raw=""
-  if [[ -n "${raw_dsn}" ]]; then
-    raw="${raw_dsn}"
-  elif [[ -n "${raw_url}" ]]; then
-    raw="${raw_url}"
-  else
-    raw="localhost:6379"
-  fi
+  local raw
+  raw="$(lf_redis_effective_raw)"
 
   local host_port
-  host_port="$(_redis_effective_host_port "${raw}")"
+  host_port="$(lf_redis_host_port "${raw}")"
   local host port
   host="$(awk '{print $1}' <<<"${host_port}")"
   port="$(awk '{print $2}' <<<"${host_port}")"
+  local redis_db="${REDIS_TASK_DB:-1}"
 
-  if _redis_ping "${host}" "${port}"; then
+  if lf_redis_ping "${host}" "${port}" "${redis_db}"; then
     return 0
   fi
 
@@ -172,7 +118,7 @@ _ensure_local_redis() {
   fi
 
   for _ in $(seq 1 50); do
-    if _redis_ping "${host}" "${port}"; then
+    if lf_redis_ping "${host}" "${port}" "${redis_db}"; then
       return 0
     fi
     sleep 0.1
@@ -183,29 +129,12 @@ _ensure_local_redis() {
   exit 1
 }
 
-maybe_mamba_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
+maybe_mamba_env="$(lf_default_mamba_env)"
 # Repo policy: default to the dedicated micromamba env (layflow-ml). Allow opt-out for debugging.
 # - LAYFLOW_USE_MAMBA=true  (default): require micromamba env
 # - LAYFLOW_USE_MAMBA=auto  : use micromamba if available; else venv fallback
 # - LAYFLOW_USE_MAMBA=false : force venv fallback
 use_mamba="${LAYFLOW_USE_MAMBA:-true}"
-
-_is_in_mamba_env() {
-  local expected_env="$1"
-
-  if [[ "${CONDA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ "${MAMBA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ -n "${CONDA_PREFIX:-}" ]]; then
-    if [[ "$(basename "${CONDA_PREFIX}")" == "${expected_env}" ]]; then
-      return 0
-    fi
-  fi
-  return 1
-}
 
 have_micromamba="false"
 if command -v micromamba >/dev/null 2>&1; then
@@ -217,32 +146,19 @@ pip_exec=""
 
 if [[ "${use_mamba}" == "true" || ( "${use_mamba}" == "auto" && "${have_micromamba}" == "true" ) ]]; then
   if [[ "${use_mamba}" == "true" ]]; then
-    # Repo policy: do not silently run under system python. Enforce that the caller is
-    # already inside the configured env (or invoked via `micromamba run -n ...`).
-    if [[ "${have_micromamba}" != "true" ]]; then
-      echo "ERROR: LAYFLOW_USE_MAMBA=true but micromamba is not available on PATH." >&2
-      exit 1
-    fi
-    if ! _is_in_mamba_env "${maybe_mamba_env}"; then
-      echo "ERROR: Not running inside micromamba env '${maybe_mamba_env}'." >&2
-      echo "Start here (recommended):" >&2
-      echo "  scripts/shell_ml.sh" >&2
-      echo "Or run non-interactively:" >&2
-      echo "  micromamba run -n ${maybe_mamba_env} scripts/headless.sh <cmd> [args...]" >&2
-      echo "Opt-out (debug only): set LAYFLOW_USE_MAMBA=auto or LAYFLOW_USE_MAMBA=false" >&2
-      exit 1
-    fi
+    # Repo policy: do not silently run under system python.
+    lf_require_mamba_env_or_die "${maybe_mamba_env}" "micromamba run -n ${maybe_mamba_env} scripts/headless.sh <cmd> [args...]"
   fi
 
   # Verify the env exists and can import the minimal deps. If not, fall back to venv mode.
-  if micromamba env list | awk '{print $1}' | rg -q "^${maybe_mamba_env}$"; then
+  if lf_have_mamba_env "${maybe_mamba_env}"; then
     if PYTHONNOUSERSITE=1 micromamba run -n "${maybe_mamba_env}" python - <<'PY' >/dev/null 2>&1
 import pydantic, redis, pymilvus, neo4j, httpx  # noqa: F401
 PY
     then
       # Avoid importing conflicting user-site packages (e.g., ~/.local transformers).
       # If we're already running inside the env, don't nest `micromamba run`.
-      if _is_in_mamba_env "${maybe_mamba_env}"; then
+      if lf_is_in_mamba_env "${maybe_mamba_env}"; then
         python_exec=(env PYTHONNOUSERSITE=1 python)
         pip_exec=(env PYTHONNOUSERSITE=1 python -m pip)
       else
@@ -277,8 +193,8 @@ if [[ ${#python_exec[@]} -eq 0 ]]; then
   "${pip_exec[@]}" install -q --upgrade pip
 
   req_file="requirements.headless.txt"
-  backend_sandbox="$(printf '%s' "${LAYRA_CODE_SANDBOX:-}" | tr '[:upper:]' '[:lower:]' | xargs)"
-  if [[ "${backend_sandbox}" == "host" || "${backend_sandbox}" == "local" || "${backend_sandbox}" == "no-docker" || "${backend_sandbox}" == "nodocker" ]]; then
+  backend_sandbox="$(lf_normalize_sandbox_mode "${LAYRA_CODE_SANDBOX:-}")"
+  if lf_is_host_sandbox_mode "${backend_sandbox}"; then
     req_file="requirements.headless_nodocker.txt"
   fi
 
@@ -299,22 +215,22 @@ shift
 
 case "${cmd}" in
   validate)
-    "${python_exec[@]}" backend/scripts/run_workflow_headless.py "$@" --validate-only
+    "${python_exec[@]}" tools/run_workflow_headless.py "$@" --validate-only
     ;;
   run)
     _ensure_local_redis
-    "${python_exec[@]}" backend/scripts/run_workflow_headless.py "$@"
+    "${python_exec[@]}" tools/run_workflow_headless.py "$@"
     ;;
   resume-debug)
     _ensure_local_redis
-    "${python_exec[@]}" backend/scripts/run_workflow_headless.py "$@" --resume-debug
+    "${python_exec[@]}" tools/run_workflow_headless.py "$@" --resume-debug
     ;;
   resume-input)
     _ensure_local_redis
-    "${python_exec[@]}" backend/scripts/run_workflow_headless.py "$@" --resume-input
+    "${python_exec[@]}" tools/run_workflow_headless.py "$@" --resume-input
     ;;
   inspect)
-    "${python_exec[@]}" backend/scripts/inspect_data_sources.py "$@"
+    "${python_exec[@]}" tools/inspect_data_sources.py "$@"
     ;;
   *)
     echo "unknown subcommand: ${cmd}" >&2

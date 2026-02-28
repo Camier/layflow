@@ -1,25 +1,25 @@
 # Core Module Guide
 
-Last updated: 2026-02-19
+Last updated: 2026-02-26
 
 Purpose:
 - Centralize references for settings and shared runtime services.
 
 ## Key Files
 
-- `backend/app/core/config.py`
+- `app/core/config.py`
   - Environment loading, runtime configuration, and validation rules.
-- `backend/app/core/exceptions.py`
+- `app/core/exceptions.py`
   - App-level exception definitions.
-- `backend/app/core/circuit_breaker.py`
+- `app/core/circuit_breaker.py`
   - Circuit breaker wrappers for external dependencies.
-- `backend/app/core/embeddings.py`
+- `app/core/embeddings.py`
   - Embedding-related helper functions.
-- `backend/app/core/logging.py`
+- `app/core/logging.py`
   - Logging initialization and formatter setup.
-- `backend/app/core/llm/chat_service.py`
+- `app/core/llm/chat_service.py`
   - Unified chat service with optional RAG path.
-- `backend/app/core/rag/provider_registry.py`
+- `app/core/rag/provider_registry.py`
   - Retrieval provider selection and registration.
 
 ## Runtime Notes
@@ -29,4 +29,4 @@ Purpose:
 
 ## Related
 
-- `backend/app/core/AGENTS.md`
+- `app/core/AGENTS.md`

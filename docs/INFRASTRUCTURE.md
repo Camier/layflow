@@ -94,7 +94,7 @@ LiteLLM proxy at `http://127.0.0.1:4000/v1` routes to multiple providers.
 
 ```bash
 curl -X POST http://127.0.0.1:4000/v1/chat/completions \
-  -H "Authorization: Bearer sk-HTl2EYE9neqdZcsjm2zt_Q" \
+  -H "Authorization: Bearer sk-REDACTED" \
   -H "Content-Type: application/json" \
   -d '{
     "model": "deepseek/deepseek-reasoner",
@@ -130,5 +130,5 @@ RAG_BASE_ID_MAP_JSON='{"thesis_corpus": "colpali_kanna_128"}'
 - `docs/TOOLING_DOCS_MAP.md` - Service endpoints
 - `docs/ENV_DIAG.md` - Model server + Milvus setup
 - `docs/REPO_MAP.md` - Port map
-- `backend/tests/test_workflow_templates_validate.py` - Fixed path to templates
-- `backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json` - Fixed LLM model names
+- `tests/test_workflow_templates_validate.py` - Fixed path to templates
+- `app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json` - Fixed LLM model names

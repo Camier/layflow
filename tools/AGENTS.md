@@ -22,5 +22,5 @@ This directory is source-of-truth for:
 
 ```bash
 micromamba run -n layflow-ml scripts/headless.sh validate \
-  --workflow backend/app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
+  --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
 ```

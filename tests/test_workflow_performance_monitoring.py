@@ -92,9 +92,9 @@ class TestEnhancedErrorMessages:
             "loop",
             {"name": "Test Loop", "loopType": "invalid_type"},
         )
-        # Add dummy loop_last to avoid other validation errors
-        node.loop_last = [TreeNode("dummy", "code", {"name": "Dummy"})]
-        node.loop_info = [TreeNode("dummy-body", "code", {"name": "Dummy Body"})]
+        # Add placeholder loop_last to avoid other validation errors
+        node.loop_last = [TreeNode("placeholder", "code", {"name": "Placeholder"})]
+        node.loop_info = [TreeNode("placeholder-body", "code", {"name": "Placeholder Body"})]
 
         try:
             asyncio.run(handler.handle_loop(node))

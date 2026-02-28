@@ -14,12 +14,12 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_root}"
 
-canonical_workflow_path="backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-legacy_workflow_path="backend/app/workflows/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-default_workflow_path="${canonical_workflow_path}"
-if [[ ! -f "${default_workflow_path}" && -f "${legacy_workflow_path}" ]]; then
-  default_workflow_path="${legacy_workflow_path}"
-fi
+# shellcheck source=scripts/lib/redis.sh
+source "${repo_root}/scripts/lib/redis.sh"
+# shellcheck source=scripts/lib/workflows.sh
+source "${repo_root}/scripts/lib/workflows.sh"
+
+default_workflow_path="${LF_CANONICAL_WORKFLOW_PATH}"
 
 cmd="${1:-}"
 if [[ -z "${cmd}" ]]; then
@@ -27,49 +27,6 @@ if [[ -z "${cmd}" ]]; then
   exit 2
 fi
 shift
-
-_redis_host_port() {
-  local raw="$1"
-  if [[ "${raw}" == redis://* ]]; then
-    local rest="${raw#redis://}"
-    rest="${rest%%/*}"
-    rest="${rest##*@}"
-    if [[ "${rest}" == *:* ]]; then
-      echo "${rest%%:*} ${rest##*:}"
-    else
-      echo "${rest} 6379"
-    fi
-    return 0
-  fi
-  if [[ "${raw}" == *:* ]]; then
-    echo "${raw%%:*} ${raw##*:}"
-  else
-    echo "${raw} 6379"
-  fi
-}
-
-_redis_cli() {
-  local host="$1"
-  local port="$2"
-  local db="$3"
-  local password="${REDIS_PASSWORD:-}"
-  shift 3
-  if [[ -n "${password}" ]]; then
-    redis-cli --no-auth-warning -a "${password}" -h "${host}" -p "${port}" -n "${db}" "$@"
-  else
-    redis-cli -h "${host}" -p "${port}" -n "${db}" "$@"
-  fi
-}
-
-_redis_effective_raw() {
-  if [[ -n "${REDIS_DSN:-}" ]]; then
-    echo "${REDIS_DSN}"
-  elif [[ -n "${REDIS_URL:-}" ]]; then
-    echo "${REDIS_URL}"
-  else
-    echo "localhost:6379"
-  fi
-}
 
 task_id="${1:-}"
 if [[ "${cmd}" == "inspect" || "${cmd}" == "cancel" || "${cmd}" == "resume-debug" || "${cmd}" == "resume-input" ]]; then
@@ -80,8 +37,8 @@ if [[ "${cmd}" == "inspect" || "${cmd}" == "cancel" || "${cmd}" == "resume-debug
   shift
 fi
 
-raw_redis="$(_redis_effective_raw)"
-host_port="$(_redis_host_port "${raw_redis}")"
+raw_redis="$(lf_redis_effective_raw)"
+host_port="$(lf_redis_host_port "${raw_redis}")"
 redis_host="$(awk '{print $1}' <<<"${host_port}")"
 redis_port="$(awk '{print $2}' <<<"${host_port}")"
 redis_db="${REDIS_TASK_DB:-1}"
@@ -92,21 +49,21 @@ case "${cmd}" in
     echo "task_id=${task_id}"
     echo
     echo "workflow status:" \
-      "$(_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HGET "workflow:${task_id}" status || true)"
+      "$(lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HGET "workflow:${task_id}" status || true)"
     echo "workflow error:" \
-      "$(_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HGET "workflow:${task_id}" error || true)"
+      "$(lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HGET "workflow:${task_id}" error || true)"
     echo "operator status:" \
-      "$(_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HGET "workflow:${task_id}:operator" status || true)"
+      "$(lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HGET "workflow:${task_id}:operator" status || true)"
     echo "has saved state:" \
-      "$(_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" EXISTS "workflow:${task_id}:state" || true)"
+      "$(lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" EXISTS "workflow:${task_id}:state" || true)"
     echo
     echo "events:" \
-      "$(_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" XLEN "workflow:events:${task_id}" || true)"
-    _redis_cli "${redis_host}" "${redis_port}" "${redis_db}" XREVRANGE "workflow:events:${task_id}" + - COUNT 5 || true
+      "$(lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" XLEN "workflow:events:${task_id}" || true)"
+    lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" XREVRANGE "workflow:events:${task_id}" + - COUNT 5 || true
     ;;
 
   cancel)
-    _redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HSET "workflow:${task_id}:operator" status canceling >/dev/null
+    lf_redis_cli "${redis_host}" "${redis_port}" "${redis_db}" HSET "workflow:${task_id}:operator" status canceling >/dev/null
     echo "ok: canceling set for task_id=${task_id}"
     ;;
 

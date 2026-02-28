@@ -61,7 +61,8 @@ This `dist/layflow-headless/` tree is generated output.
 Rules:
 - Do not treat files here as source-of-truth.
 - Make source changes in canonical locations:
-  - `backend/`
+  - `app/`
+  - `tools/`
   - `scripts/`
   - `docs/`
 - Rebuild this bundle via `scripts/build_headless_bundle.sh` after source changes.
@@ -70,35 +71,34 @@ EOF
 
 # Runtime + dependency entrypoints (no docker)
 copy_path "requirements.headless_nodocker.txt" 1
-copy_path "backend/requirements.nodocker.txt" 1
-copy_path "backend/README.md" 1
+copy_path "requirements.nodocker.txt" 1
+copy_path "README.md" 1
 
 # Headless runners + operators
 copy_path "scripts/headless.sh" 1
 copy_path "scripts/smoke_headless_pause_v5.sh" 1
 copy_path "scripts/workflow_ctl.sh" 1
-copy_path "backend/scripts/__init__.py" 1
-copy_path "backend/scripts/run_workflow_headless.py" 1
-copy_path "backend/scripts/inspect_data_sources.py" 1
+copy_path "tools/__init__.py" 1
+copy_path "tools/run_workflow_headless.py" 1
+copy_path "tools/inspect_data_sources.py" 1
+copy_path "tools/README.md" 1
 
 # Core app modules needed by headless workflow engine + VLM path
-copy_path "backend/app/__init__.py" 1
-copy_path "backend/app/README.md" 1
-copy_path "backend/app/core" 1
-copy_path "backend/app/db" 1
-copy_path "backend/app/models" 1
-copy_path "backend/app/utils"
-copy_path "backend/app/rag"
-copy_path "backend/app/engine" 1
-copy_path "backend/scripts/README.md" 1
+copy_path "app/__init__.py" 1
+copy_path "app/README.md" 1
+copy_path "app/core" 1
+copy_path "app/db" 1
+copy_path "app/models" 1
+copy_path "app/engine" 1
 
 # Workflow assets SSOT (templates + blueprint assets + shared utils)
-copy_path "backend/app/engine/WORKFLOWS_VERSIONS.md" 1
-copy_path "backend/app/engine/VLM_RAG_WIRING.md" 1
-copy_path "backend/app/engine/templates" 1
-copy_path "backend/app/engine/thesis_blueprint_minutieux" 1
-copy_path "backend/app/engine/thesis_blueprint_v3" 1
-copy_path "backend/app/engine/utils" 1
+copy_path "app/engine/WORKFLOWS_VERSIONS.md" 1
+copy_path "app/engine/VLM_RAG_WIRING.md" 1
+copy_path "app/workflow_assets/README.md" 1
+copy_path "app/workflow_assets/templates" 1
+copy_path "app/workflow_assets/thesis_blueprint_minutieux" 1
+copy_path "app/workflow_assets/thesis_blueprint_v3" 1
+copy_path "app/engine/utils" 1
 
 # Bundle README
 copy_path "docs/HEADLESS_BUNDLE_NODOCKER.md" 1

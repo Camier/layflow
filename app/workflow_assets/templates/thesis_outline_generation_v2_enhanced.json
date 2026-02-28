@@ -1,0 +1,311 @@
+{
+  "workflow_id": "thesis_outline_gen_v1",
+  "workflow_name": "Thesis Outline Generation Workflow v1",
+  "workflow_config": {},
+  "username": "thesis",
+  "global_variables": {
+    "thesis_topic": "Advanced Research on Sceletium tortuosum Ethnopharmacology",
+    "thesis_degree": "Doctorat en Ethnopharmacologie",
+    "thesis_format": "Thèse avec publications",
+    "thesis_language": "français",
+    "discipline_hint": "ethnopharmacology, ethnobotany, neuroscience",
+    "granularity_target": "chapter-subsection-subsubsection",
+    "target_length_pages": "200",
+    "citation_style": "APA",
+    "outline_voice": "academic_human",
+    "title_convention": "noun_phrases_minimal_caps",
+    "max_heading_words": "8",
+    "humanization_level": "medium",
+    "coherence_priority": "high",
+    "perf_profile": "BALANCED"
+  },
+  "start_node": "start_node",
+  "nodes": [
+    {
+      "id": "start_node",
+      "type": "start",
+      "data": {
+        "name": "Start Workflow"
+      },
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "id": "perf_profile",
+      "type": "code",
+      "data": {
+        "name": "Apply Performance Profile",
+        "code": "# Code Node: Apply runtime performance profile (Layra Protocol)\ndef main(inputs):\n    import json\n\n    profile_raw = inputs.get('perf_profile', 'BALANCED')\n    profile = str(profile_raw).strip().upper() if profile_raw is not None else 'BALANCED'\n    if profile not in ('FAST', 'BALANCED', 'QUALITY'):\n        profile = 'BALANCED'\n\n    presets = {\n        'FAST': {\n            'active_max_length_heavy': 1200,\n            'active_max_length_default': 900,\n            'active_top_k': 20,\n            'active_score_threshold': 0,\n            'active_rag_max_query_vecs': 20,\n            'active_rag_default_top_k': 20,\n            'active_rag_default_score_threshold': 0.0,\n            'active_rag_evidence_blocks_top_k': 10,\n            'active_rag_evidence_blocks_max_file_ids': 10,\n            'active_rag_evidence_blocks_prompt_max_items': 8,\n            'active_rag_evidence_blocks_prompt_max_text_chars': 350,\n            'active_rag_evidence_blocks_attach_images': False,\n            'active_rag_evidence_blocks_max_images': 0\n        },\n        'BALANCED': {\n            'active_max_length_heavy': 2200,\n            'active_max_length_default': 1400,\n            'active_top_k': 30,\n            'active_score_threshold': 0,\n            'active_rag_max_query_vecs': 32,\n            'active_rag_default_top_k': 30,\n            'active_rag_default_score_threshold': 0.0,\n            'active_rag_evidence_blocks_top_k': 14,\n            'active_rag_evidence_blocks_max_file_ids': 16,\n            'active_rag_evidence_blocks_prompt_max_items': 12,\n            'active_rag_evidence_blocks_prompt_max_text_chars': 500,\n            'active_rag_evidence_blocks_attach_images': True,\n            'active_rag_evidence_blocks_max_images': 3\n        },\n        'QUALITY': {\n            'active_max_length_heavy': 4096,\n            'active_max_length_default': 2048,\n            'active_top_k': 50,\n            'active_score_threshold': 0,\n            'active_rag_max_query_vecs': 64,\n            'active_rag_default_top_k': 50,\n            'active_rag_default_score_threshold': 0.0,\n            'active_rag_evidence_blocks_top_k': 20,\n            'active_rag_evidence_blocks_max_file_ids': 24,\n            'active_rag_evidence_blocks_prompt_max_items': 16,\n            'active_rag_evidence_blocks_prompt_max_text_chars': 800,\n            'active_rag_evidence_blocks_attach_images': True,\n            'active_rag_evidence_blocks_max_images': 6\n        }\n    }\n\n    if profile in presets:\n        return presets[profile]\n    else:\n        return presets['BALANCED']"
+      },
+      "position": {
+        "x": 200,
+        "y": 0
+      }
+    },
+    {
+      "id": "requirements_node",
+      "type": "vlm",
+      "data": {
+        "name": "Generate Requirements",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "requirements",
+        "mcpUse": {},
+        "vlmInput": "Generate requirements for thesis on topic: {{thesis_topic}}",
+        "prompt": "You are an expert academic researcher and thesis director. Create a detailed academic thesis requirements specification in JSON format for the provided topic.\n\nINPUT VARIABLES:\nTopic: {{thesis_topic}}\nDegree: {{thesis_degree}}\nFormat: {{thesis_format}}\nLanguage: {{thesis_language}}\nDiscipline Hints: {{discipline_hint}}\nTarget Length: {{target_length_pages}} pages\nGranularity Level: {{granularity_target}}\nCitation Style: {{citation_style}}\n\nCreate a JSON requirements object with the following structure:\n{\n  \"research_area\": \"string - primary research discipline\",\n  \"provisional_research_question\": \"string - core research question\",\n  \"thesis_type\": \"empirical|theoretical|mixed|review-based|interdisciplinary\",\n  \"scope\": {\n    \"in_scope\": [\"string\"],\n    \"out_of_scope\": [\"string\"]\n  },\n  \"mandatory_components\": [\"string\"],\n  \"structure_preferences\": {\n    \"narrative_arc\": [\"string\"],\n    \"chapter_count_target\": \"string\",\n    \"coherence_principles\": [\"string\"]\n  },\n  \"quality_standards\": {\n    \"citation_minimum\": \"integer\",\n    \"source_diversity_requirement\": \"string\",\n    \"evidence_policy\": \"string\"\n  },\n  \"assumptions\": [\"string\"],\n  \"risks\": [\"string\"],\n  \"output_contract\": {\n    \"deliverables\": [\"string\"],\n    \"format_spec\": \"string\"\n  }\n}\n\nIMPORTANT GUIDELINES:\n1. JSON strict format only - no explanatory text\n2. All fields must be populated appropriately\n3. Use specific technical terminology relevant to the field\n4. Align with academic standards of rigor\n5. Consider the disciplinary context for appropriate methodology suggestions",
+        "modelConfig": {
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [
+            {
+              "name": "Thesis Corpus",
+              "baseId": "colpali_kanna_128"
+            }
+          ],
+          "system_prompt": "You are an expert academic researcher and thesis director.",
+          "temperature": 0.7,
+          "max_length": 2048,
+          "top_P": 1,
+          "top_K": 30,
+          "score_threshold": 0
+        }
+      },
+      "position": {
+        "x": 400,
+        "y": 0
+      }
+    },
+    {
+      "id": "validate_requirements",
+      "type": "code",
+      "data": {
+        "name": "Validate Requirements",
+        "code": "# Code Node: Validate Requirements JSON (Layra Protocol)\ndef main(inputs):\n    import json\n    import re\n    \n    requirements_raw = inputs.get('requirements', '{}')\n    \n    def extract_json(text):\n        \"\"\"Extract JSON from text with various fallbacks.\"\"\"\n        if not isinstance(text, str):\n            return text if isinstance(text, dict) else {}\n        \n        # Try 1: Direct parse\n        try:\n            parsed = json.loads(text.strip())\n            if isinstance(parsed, dict):\n                return parsed\n        except:\n            pass\n        \n        # Try 2: Markdown code block\n        patterns = [\n            r'```json\\\\s*([\\\\s\\\\S]*?)```',\n            r'```\\\\s*([\\\\s\\\\S]*?)```',\n            r'\\\\{[\\\\s\\\\S]*\\\\}'\n        ]\n        for pattern in patterns:\n            match = re.search(pattern, text)\n            if match:\n                try:\n                    candidate = match.group(1) if match.lastindex else match.group(0)\n                    parsed = json.loads(candidate.strip())\n                    if isinstance(parsed, dict):\n                        return parsed\n                except:\n                    continue\n        \n        return {}\n    \n    requirements = extract_json(requirements_raw)\n    \n    # Ensure required fields exist\n    required_fields = ['research_area', 'provisional_research_question', 'thesis_type']\n    for field in required_fields:\n        if field not in requirements:\n            requirements[field] = f'MISSING_{field.upper()}'\n    \n    # Ensure scope exists\n    if 'scope' not in requirements:\n        requirements['scope'] = {'in_scope': [], 'out_of_scope': []}\n    \n    return requirements"
+      },
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    },
+    {
+      "id": "generate_axes",
+      "type": "vlm",
+      "data": {
+        "name": "Generate Research Axes",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "research_axes",
+        "mcpUse": {},
+        "vlmInput": "Generate research axes based on requirements: {{requirements}}",
+        "prompt": "You are an expert bibliographic analyst and editorial structurer. Generate thematic research axes and search queries based on the provided thesis requirements.\n\nINPUT VARIABLES:\nRequirements JSON: {{requirements}}\n\nGenerate a JSON object with the following structure:\n{\n  \"research_axes\": [\n    {\n      \"axis_id\": \"AX1\",\n      \"label\": \"short descriptive label\",\n      \"description\": \"detailed description of axis focus\",\n      \"narrative_role\": \"context|problem|theory|method|evidence|debate|synthesis|unknown\",\n      \"scope_boundary\": {\n        \"in_scope\": [\"string\"],\n        \"out_of_scope\": [\"string\"]\n      },\n      \"synonyms\": [\"string\"],\n      \"search_terms\": [\"string\"],\n      \"key_questions\": [\"string\"],\n      \"critical_perspectives\": [\"string\"]\n    }\n  ],\n  \"axes_relationships\": [\n    {\n      \"from_axis\": \"AX1\",\n      \"to_axis\": \"AX2\",\n      \"relationship_type\": \"prerequisite|sequential|parallel|conflicting\"\n    }\n  ],\n  \"methodology_integration\": {\n    \"qualitative_approaches\": [\"string\"],\n    \"quantitative_approaches\": [\"string\"],\n    \"mixed_methods_considerations\": [\"string\"]\n  }\n}\n\nIMPORTANT GUIDELINES:\n1. JSON strict format ONLY - no explanatory text around it\n2. Typically 8-15 unique axes depending on complexity\n3. Axes should create a coherent narrative arc\n4. Include diverse methodological perspectives\n5. Consider interdisciplinary connections\n6. Align axes with thesis type specified in requirements",
+        "modelConfig": {
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [
+            {
+              "name": "Thesis Corpus",
+              "baseId": "colpali_kanna_128"
+            }
+          ],
+          "system_prompt": "You are an expert bibliographic analyst and editorial structurer.",
+          "temperature": 0.7,
+          "max_length": 10000,
+          "top_P": 1,
+          "top_K": 30,
+          "score_threshold": 0
+        }
+      },
+      "position": {
+        "x": 800,
+        "y": 0
+      }
+    },
+    {
+      "id": "structure_planner",
+      "type": "vlm",
+      "data": {
+        "name": "Plan Thesis Structure",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "thesis_structure",
+        "mcpUse": {},
+        "vlmInput": "Create thesis structure from axes: {{research_axes}}",
+        "prompt": "You are creating a THESIS OUTLINE (structural skeleton only).\n\nINPUT CONTEXT:\n- Topic: {{thesis_topic}}\n- Language: {{thesis_language}}\n- Degree: {{thesis_degree}}\n- Research Axes: {{research_axes}}\n- Requirements: {{requirements}}\n\nTASK: Generate a hierarchical thesis outline showing chapters and subsections.\n\nOUTLINE FORMAT - CONCISE STRUCTURAL SKELETON:\n\n{\n  \"structure_metadata\": {\n    \"title\": \"Main thesis title in {{thesis_language}}\",\n    \"subtitle\": \"Descriptive subtitle\",\n    \"abstract_summary\": \"2-3 sentence overview of thesis scope\",\n    \"keywords\": [\"5-8 keywords\"]\n  },\n  \"chapters\": [\n    {\n      \"chapter_id\": \"CH1\",\n      \"position\": 1,\n      \"title\": \"Chapter title (max {{max_heading_words}} words)\",\n      \"purpose\": \"One sentence describing chapter goal\",\n      \"subsections\": [\n        {\n          \"position\": 1,\n          \"title\": \"Subsection title (max {{max_heading_words}} words)\",\n          \"focus\": \"Brief 5-10 word description\"\n        }\n      ],\n      \"estimated_pages\": 25\n    }\n  ],\n  \"appendices\": [\n    {\"title\": \"Appendix title\", \"content_type\": \"type\"}\n  ]\n}\n\nCRITICAL RULES:\n1. Generate EXACTLY 7 chapters (standard doctoral thesis structure) (standard doctoral thesis structure)\n2. Each chapter: 3-5 subsections (outline level only)\n3. Keep ALL descriptions CONCISE (outline = structure, not content)\n4. Use academic standard structure:\n   - CH1: Introduction & Problem Statement\n   - CH2: Literature Review / Theoretical Framework\n   - CH3: Methodology\n   - CH4-CH5: Results/Analysis/Empirical Chapters\n   - CH6-CH7: Discussion & Conclusion\n5. Output VALID JSON only\n6. Total JSON length: under 3000 words\n\nADAPT FOR {{thesis_language}} OUTPUT\n\nGenerate the outline now (concise structural skeleton only):\n\n⚠️ CRITICAL OUTPUT REQUIREMENTS:\n- Generate ALL chapters (5-7 chapters minimum)\n- Include ALL subsections for each chapter (3-5 per chapter)\n- Output COMPLETE JSON - do NOT truncate or stop mid-generation\n- If you're running low on space, use SHORTER titles/descriptions but COMPLETE the structure\n- JSON must be VALID and terminate properly with closing braces\n- Take your time - you have 120 seconds and 12K tokens available\n\nGenerate the complete French thesis outline now:\n\nCRITICAL REQUIREMENTS:\n✓ Generate ALL 7 chapters with complete subsections\n✓ Each chapter MUST have 4-6 subsections\n✓ Use concise titles but complete structure\n✓ JSON must be 100% valid and complete\n✓ Do NOT truncate - use shorter descriptions if needed\n✓ Output ONLY JSON (no markdown wrapping)",
+        "modelConfig": {
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [
+            {
+              "name": "Thesis Corpus",
+              "baseId": "colpali_kanna_128"
+            }
+          ],
+          "system_prompt": "You are an expert academic structural architect.",
+          "temperature": 0.8,
+          "max_length": 16000,
+          "top_P": 1,
+          "top_K": 40,
+          "score_threshold": 0
+        }
+      },
+      "position": {
+        "x": 1000,
+        "y": 0
+      }
+    },
+    {
+      "id": "validation_check",
+      "type": "condition",
+      "data": {
+        "name": "Validate Structure Completeness",
+        "conditions": {
+          "0": "len(thesis_structure) > 100"
+        }
+      },
+      "position": {
+        "x": 1200,
+        "y": -50
+      }
+    },
+    {
+      "id": "regenerate_structure",
+      "type": "vlm",
+      "data": {
+        "name": "Regenerate with More Chapters",
+        "isChatflowInput": false,
+        "useChatHistory": false,
+        "isChatflowOutput": false,
+        "chatflowOutputVariable": "thesis_structure",
+        "mcpUse": {},
+        "vlmInput": "Regenerate structure with more chapters",
+        "prompt": "The previous thesis structure had insufficient chapters. Regenerate a more detailed structure based on the research axes.\n\nINPUT VARIABLES:\nResearch Axes JSON: {{research_axes}}\nPrevious Structure: {{thesis_structure}}\nRequirements JSON: {{requirements}}\n\nFollow the same JSON format as before but increase chapter count to ensure at least 6 substantial chapters. Add more granular subsections where appropriate.",
+        "modelConfig": {
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
+          "model_url": "https://api.deepseek.com/v1",
+          "api_key": "",
+          "base_used": [
+            {
+              "name": "Thesis Corpus",
+              "baseId": "colpali_kanna_128"
+            }
+          ],
+          "system_prompt": "You are an expert academic structural architect.",
+          "temperature": 0.8,
+          "max_length": 20000,
+          "top_P": 1,
+          "top_K": 40,
+          "score_threshold": 0
+        }
+      },
+      "position": {
+        "x": 1200,
+        "y": 50
+      }
+    },
+    {
+      "id": "final_validation",
+      "type": "code",
+      "data": {
+        "name": "Final Structure Validation",
+        "code": "# Code Node: Final Structure Validation (Layra Protocol)\ndef main(inputs):\n    import json\n    \n    structure = inputs.get('thesis_structure', {})\n    requirements = inputs.get('requirements', {})\n    \n    # Validate minimum structure requirements\n    validation_report = {\n        'valid': True,\n        'issues': [],\n        'chapter_count': len(structure.get('chapters', [])),\n        'has_abstract': 'structure_metadata' in structure and 'abstract_provisional' in structure['structure_metadata'],\n        'has_appendices': len(structure.get('appendices', [])) > 0,\n        'coherence_score': 0.0,\n        'methodology_coverage': 0.0\n    }\n    \n    # Check chapter count\n    if validation_report['chapter_count'] < 4:\n        validation_report['valid'] = False\n        validation_report['issues'].append('Insufficient chapter count')\n    \n    # Check for abstract\n    if not validation_report['has_abstract']:\n        validation_report['issues'].append('Missing abstract section')\n    \n    # Calculate coherence score based on cross-chapter connections\n    cross_connections = structure.get('cross_chapter_connections', [])\n    if len(cross_connections) > 0:\n        validation_report['coherence_score'] = min(1.0, len(cross_connections) / max(1, validation_report['chapter_count']))\n    \n    # Check methodology coverage\n    methodology_refs = 0\n    total_chapters = validation_report['chapter_count']\n    if total_chapters > 0:\n        for chapter in structure.get('chapters', []):\n            if 'methodological_focus' in chapter and chapter['methodological_focus']:\n                methodology_refs += 1\n        validation_report['methodology_coverage'] = methodology_refs / total_chapters\n    \n    # Overall validation\n    if validation_report['coherence_score'] < 0.3:\n        validation_report['issues'].append('Low coherence score')\n    \n    if validation_report['methodology_coverage'] < 0.5:\n        validation_report['issues'].append('Insufficient methodology coverage')\n    \n    if not validation_report['issues']:\n        validation_report['issues'].append('Structure validation successful')\n    \n    return validation_report"
+      },
+      "position": {
+        "x": 1400,
+        "y": 0
+      }
+    },
+    {
+      "id": "output_node",
+      "type": "end",
+      "data": {
+        "name": "Output Final Structure"
+      },
+      "position": {
+        "x": 1600,
+        "y": 0
+      }
+    },
+    {
+      "id": "human_review",
+      "type": "input",
+      "data": {
+        "name": "Human Review Gate",
+        "prompt": "Please review the generated thesis structure below. Approve to continue or provide feedback for adjustments.\n\nStructure: {{thesis_structure}}\n\nValidation Report: {{validation_report}}"
+      },
+      "position": {
+        "x": 1800,
+        "y": 0
+      }
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "start_node",
+      "target": "perf_profile"
+    },
+    {
+      "id": "e2",
+      "source": "perf_profile",
+      "target": "requirements_node"
+    },
+    {
+      "id": "e3",
+      "source": "requirements_node",
+      "target": "validate_requirements"
+    },
+    {
+      "id": "e4",
+      "source": "validate_requirements",
+      "target": "generate_axes"
+    },
+    {
+      "id": "e5",
+      "source": "generate_axes",
+      "target": "structure_planner"
+    },
+    {
+      "id": "e6",
+      "source": "structure_planner",
+      "target": "validation_check"
+    },
+    {
+      "id": "e7",
+      "source": "validation_check",
+      "target": "final_validation",
+      "condition": 0
+    },
+    {
+      "id": "e8",
+      "source": "validation_check",
+      "target": "regenerate_structure"
+    },
+    {
+      "id": "e9",
+      "source": "regenerate_structure",
+      "target": "final_validation"
+    },
+    {
+      "id": "e10",
+      "source": "final_validation",
+      "target": "output_node"
+    },
+    {
+      "id": "e11",
+      "source": "output_node",
+      "target": "human_review"
+    }
+  ]
+}

@@ -159,6 +159,68 @@ async def get_dense_embeddings(texts: list[str]) -> list[list[float]]:
             raise RuntimeError(f"Model server connection error: {e}") from e
 
 
+def _normalize_query_embedding_payload(payload: Any) -> list[list[float]]:
+    """Normalize model-server embedding payload into query vectors (2D)."""
+    try:
+        arr = np.asarray(payload, dtype=np.float32)
+    except Exception:
+        return []
+
+    if arr.ndim == 1:
+        return [arr.tolist()]
+    if arr.ndim == 2:
+        return [row.tolist() for row in arr]
+    return []
+
+
+def _filter_blocks_to_scope(
+    blocks: list[dict[str, Any]],
+    file_ids: list[str],
+    pages: list[tuple[str, int]] | None = None,
+) -> list[dict[str, Any]]:
+    """Fail-closed post-filter for evidence blocks.
+
+    This keeps evidence constrained to requested files/pages even when
+    backend client-side filter support is unavailable or inconsistent.
+    """
+    allowed_files = {str(fid).strip() for fid in file_ids if str(fid).strip()}
+    if not allowed_files:
+        return []
+
+    allowed_pairs: set[tuple[str, int]] = set()
+    if pages:
+        for fid, pn in pages:
+            fid_s = str(fid).strip()
+            if not fid_s:
+                continue
+            try:
+                pn_i = int(pn)
+            except Exception:
+                continue
+            allowed_pairs.add((fid_s, pn_i))
+
+    filtered: list[dict[str, Any]] = []
+    for block in blocks:
+        fid = str(block.get("file_id", "")).strip()
+        if fid not in allowed_files:
+            continue
+        if allowed_pairs:
+            try:
+                pn_i = int(block.get("page_number", 0))
+            except Exception:
+                continue
+            if (fid, pn_i) not in allowed_pairs:
+                continue
+        filtered.append(block)
+    return filtered
+
+
+def _public_error_message(exc: Exception, *, fallback: str = "Internal error") -> str:
+    """Return a safe, non-leaky error message for API responses."""
+    _ = exc
+    return fallback
+
+
 # --- Milvus Search Functions ---
 
 def _parse_base_id_map() -> dict[str, Any]:
@@ -299,7 +361,7 @@ async def search_evidence_blocks(
         )
 
     hits = (results[0] if results else []) or []
-    blocks = []
+    blocks: list[dict[str, Any]] = []
     for h in hits:
         entity = h.get("entity", {})
         blocks.append({
@@ -323,7 +385,7 @@ async def search_evidence_blocks(
             "html_preview": str(entity.get("html_preview", "")),
         })
 
-    return blocks
+    return _filter_blocks_to_scope(blocks, file_ids=file_ids, pages=pages)
 
 
 async def search_patch_collection(
@@ -635,13 +697,16 @@ app = FastAPI(
 async def global_exception_handler(request: Request, exc: Exception):
     """Global exception handler for unhandled errors."""
     logger.error(f"Unhandled exception: {exc}", exc_info=True)
+    _ = request
     return JSONResponse(
         status_code=500,
         content={
             "kb_context": "",
             "evidence": {},
             "ok": False,
-            "error": f"Internal server error: {str(exc)}",
+            "error": _public_error_message(
+                exc, fallback="Internal server error"
+            ),
         },
     )
 
@@ -687,7 +752,9 @@ async def rag_search(request: RAGRequest):
         for query in request.queries:
             embeddings = await get_dense_embeddings([query])
             if embeddings:
-                all_embeddings.extend(embeddings[0])  # Flatten multi-vector
+                all_embeddings.extend(
+                    _normalize_query_embedding_payload(embeddings[0])
+                )
 
         if not all_embeddings:
             return RAGResponse(
@@ -791,7 +858,9 @@ async def rag_search(request: RAGRequest):
             kb_context="",
             evidence={},
             ok=False,
-            error=str(e),
+            error=_public_error_message(
+                e, fallback="RAG backend unavailable"
+            ),
         )
     except Exception as e:
         logger.error(f"Unexpected error in RAG request: {e}", exc_info=True)
@@ -799,7 +868,7 @@ async def rag_search(request: RAGRequest):
             kb_context="",
             evidence={},
             ok=False,
-            error=f"Internal error: {str(e)}",
+            error=_public_error_message(e, fallback="Internal error"),
         )
 
 

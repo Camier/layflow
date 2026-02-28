@@ -1,20 +1,20 @@
 # Models Guide
 
-Last updated: 2026-02-19
+Last updated: 2026-02-26
 
 Purpose:
 - Document domain model modules used by API and persistence layers.
 
 ## Files
 
-- `backend/app/models/chatflow.py`
-- `backend/app/models/conversation.py`
-- `backend/app/models/knowledge_base.py`
-- `backend/app/models/model_config.py`
-- `backend/app/models/shared.py`
-- `backend/app/models/workflow.py`
+- `app/models/chatflow.py`
+- `app/models/conversation.py`
+- `app/models/knowledge_base.py`
+- `app/models/model_config.py`
+- `app/models/shared.py`
+- `app/models/workflow.py`
 
 ## Notes
 
 - Keep cross-model shared structures in `shared.py`.
-- Coordinate schema/contract changes with `backend/app/schemas/`.
+- Coordinate schema/contract changes with `app/schemas/`.

@@ -4,7 +4,7 @@
 
 The headless workflow runner writes execution artifacts during runtime. `workflow_output/` is the default output area.
 
-This folder is not a source-of-truth code path. Templates remain under `backend/app/engine/templates/`.
+This folder is not a source-of-truth code path. Templates remain under `app/workflow_assets/templates/`.
 
 ## Typical Generated Layout
 
@@ -26,9 +26,9 @@ workflow_output/
 
 ```bash
 micromamba run -n layflow-ml scripts/headless.sh run \
-  --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
+  --workflow app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
 ```
 
 ---
 
-**Last updated:** 2026-02-25
+**Last updated:** 2026-02-26

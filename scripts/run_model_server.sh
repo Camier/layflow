@@ -4,7 +4,7 @@ set -euo pipefail
 # run_model_server.sh
 #
 # Starts the local ColQwen2.5 embedding server used by the backend HTTP embedding client:
-# `backend/app/rag/get_embedding.py`
+# `app/retrieval/get_embedding.py`
 #
 # Requirements:
 # - micromamba env `layflow-ml` (or override via LAYFLOW_MAMBA_ENV)
@@ -17,39 +17,13 @@ set -euo pipefail
 repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "${repo_root}"
 
-if ! command -v micromamba >/dev/null 2>&1; then
-  echo "micromamba not found on PATH; this script is intended for the existing mamba env." >&2
-  exit 1
-fi
+# shellcheck source=scripts/lib/env.sh
+source "${repo_root}/scripts/lib/env.sh"
 
-mamba_env="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
-
-_is_in_mamba_env() {
-  local expected_env="$1"
-
-  if [[ "${CONDA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ "${MAMBA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ -n "${CONDA_PREFIX:-}" ]]; then
-    if [[ "$(basename "${CONDA_PREFIX}")" == "${expected_env}" ]]; then
-      return 0
-    fi
-  fi
-  return 1
-}
+mamba_env="$(lf_default_mamba_env)"
 
 # Repo policy: always start in the ML env first (or invoke via `micromamba run`).
-if ! _is_in_mamba_env "${mamba_env}"; then
-  echo "ERROR: Not running inside micromamba env '${mamba_env}'." >&2
-  echo "Start here (recommended):" >&2
-  echo "  scripts/shell_ml.sh" >&2
-  echo "Or run non-interactively:" >&2
-  echo "  micromamba run -n ${mamba_env} scripts/run_model_server.sh" >&2
-  exit 1
-fi
+lf_require_mamba_env_or_die "${mamba_env}" "micromamba run -n ${mamba_env} scripts/run_model_server.sh" "false"
 
 # Avoid importing conflicting user-site packages (e.g., ~/.local transformers)
 export PYTHONNOUSERSITE=1

@@ -1,4 +1,4 @@
-# Backend App Package
+# App Package
 
 Primary Python package for the thesis backend.
 
@@ -39,7 +39,7 @@ app/
 
 ## CONVENTIONS
 
-- `.env` SSOT is at repo root (sibling of `backend/`).
+- `.env` SSOT is at repo root.
 - In non-debug mode, CORS is locked down and raises at startup if misconfigured.
 - RAG providers: always via `core/rag/provider_registry.py`, never direct.
 - Repositories: always via `RepositoryManager`, never instantiated directly.
@@ -47,7 +47,6 @@ app/
 ## COMMANDS
 
 ```bash
-cd backend
 PYTHONPATH=. uvicorn app.main:app --host 127.0.0.1 --port 8090
 ```
 

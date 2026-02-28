@@ -22,10 +22,11 @@ import sys
 import time
 from pathlib import Path
 
-# Add backend to path
-BACKEND_DIR = Path(__file__).resolve().parent.parent / "backend"
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+# Add import roots for both current and legacy layouts.
+REPO_ROOT = Path(__file__).resolve().parent.parent
+for root in (REPO_ROOT, REPO_ROOT / "backend"):
+    if (root / "app").exists() and str(root) not in sys.path:
+        sys.path.insert(0, str(root))
 
 
 async def test_embedding_service(query: str) -> bool:
@@ -111,7 +112,11 @@ async def test_evidence_blocks(query: str, top_k: int = 8) -> bool:
     print(f"\n[3/4] Testing evidence blocks retrieval...")
     
     from app.core.rag.providers_layra_stack import HttpxEmbeddingProvider
-    from rag_proxy.app import search_evidence_blocks
+    try:
+        from services.rag_proxy.app import search_evidence_blocks
+    except ModuleNotFoundError:
+        # Backward-compatible fallback for legacy backend/rag_proxy layout.
+        from rag_proxy.app import search_evidence_blocks
     
     embed_provider = HttpxEmbeddingProvider()
     try:

@@ -2,13 +2,13 @@
 
 Source-of-truth workflow assets live in:
 
-- `backend/app/workflow_assets/templates/` (workflow JSON templates)
-- `backend/app/workflow_assets/thesis_blueprint_minutieux/`
-- `backend/app/workflow_assets/thesis_blueprint_v3/`
+- `app/workflow_assets/templates/` (workflow JSON templates)
+- `app/workflow_assets/thesis_blueprint_minutieux/`
+- `app/workflow_assets/thesis_blueprint_v3/`
 
 Engine runtime code lives in:
 
-- `backend/app/engine/`
+- `app/engine/`
 
 Legacy workflow exports were consolidated into archive bundles under
 `artifacts/consolidated_archives/`.
@@ -19,13 +19,13 @@ Legacy workflow exports were consolidated into archive bundles under
 
 These are the templates operators should import/seed and run:
 
-- `workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json`
+- `app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json`
   - Thesis Blueprint (Minutieux V2.1 FULL)
   - Topology: 33 nodes, 35 edges
-- `workflow_assets/templates/workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
+- `app/workflow_assets/templates/workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
   - Thesis Blueprint + Eval Auto-Repair (Merged v1)
   - Topology: 42 nodes, 47 edges
-- `workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json`
+- `app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json`
   - Outline-generation focused academic workflow
   - Validated in CI gate
 
@@ -45,7 +45,7 @@ Older workflow JSON exports were consolidated into archive bundles under:
 
 These legacy exports are not recommended for new runs.
 
-Deprecated non-canonical templates were removed from `workflow_assets/templates/` on 2026-02-25
+Deprecated non-canonical templates were removed from `app/workflow_assets/templates/` on 2026-02-25
 after validation failures and duplicate drift:
 - `workflow_experimental.json` (invalid JSON)
 - `workflow_v5_CONFIGURED_FIXED_REFINED.json` (invalid JSON duplicate)
@@ -57,9 +57,9 @@ after validation failures and duplicate drift:
 
 Reusable prompt/code-node sources used to (re)author templates:
 
-- `workflow_assets/thesis_blueprint_minutieux/`
+- `app/workflow_assets/thesis_blueprint_minutieux/`
   - `prompts/` and `code_nodes/`
-- `workflow_assets/thesis_blueprint_v3/`
+- `app/workflow_assets/thesis_blueprint_v3/`
   - `deploy_v3.py` plus `prompts/` and `code_nodes/`
 
 These are CLI assets; they are not automatically executed by the UI workflow runner.
@@ -74,6 +74,5 @@ Import the canonical templates via the UI import flow or the workflow upsert API
 Default API prefix is `/api/v1` and the route is `POST /api/v1/workflow/workflows`.
 
 ```bash
-cd backend
 PYTHONPATH=. pytest -q tests/test_workflow_templates_validate.py
 ```

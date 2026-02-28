@@ -15,19 +15,15 @@ set -euo pipefail
 ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 cd "$ROOT_DIR"
 
-# Prefer host execution for code nodes (no Docker) in smoke runs.
-export LAYFLOW_BACKEND_DIR="${ROOT_DIR}/backend"
-export PYTHONPATH="${ROOT_DIR}/backend:${PYTHONPATH:-}"
-export LAYRA_CODE_SANDBOX="${LAYRA_CODE_SANDBOX:-host}"
-if [[ "${LAYRA_CODE_SANDBOX}" == "host" || "${LAYRA_CODE_SANDBOX}" == "local" || "${LAYRA_CODE_SANDBOX}" == "no-docker" || "${LAYRA_CODE_SANDBOX}" == "nodocker" ]]; then
-  export ALLOW_HOST_SANDBOX="${ALLOW_HOST_SANDBOX:-1}"
-  export SANDBOX_SHARED_VOLUME="${SANDBOX_SHARED_VOLUME:-/tmp/layra_sandbox_workspace}"
-fi
+# shellcheck source=scripts/lib/env.sh
+source "${ROOT_DIR}/scripts/lib/env.sh"
+# shellcheck source=scripts/lib/workflows.sh
+source "${ROOT_DIR}/scripts/lib/workflows.sh"
 
-DEFAULT_WORKFLOW_JSON="backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-if [[ ! -f "${DEFAULT_WORKFLOW_JSON}" && -f "backend/app/workflows/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json" ]]; then
-  DEFAULT_WORKFLOW_JSON="backend/app/workflows/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json"
-fi
+# Prefer host execution for code nodes (no Docker) in smoke runs.
+lf_enable_host_sandbox_defaults "${ROOT_DIR}"
+
+DEFAULT_WORKFLOW_JSON="${LF_CANONICAL_WORKFLOW_PATH}"
 WORKFLOW_JSON="${WORKFLOW_JSON:-${DEFAULT_WORKFLOW_JSON}}"
 BREAKPOINTS="${BREAKPOINTS:-n1}" # n1 is the first VLM node in the v5 template.
 
@@ -60,41 +56,12 @@ export REDIS_TASK_DB="${REDIS_TASK_DB:-1}"
 
 # Runtime selection
 USE_MAMBA="${LAYFLOW_USE_MAMBA:-true}"
-MAMBA_ENV="${LAYFLOW_MAMBA_ENV:-layflow-ml}"
+MAMBA_ENV="$(lf_default_mamba_env)"
 
 RUNNER=(scripts/headless.sh run)
 
-_is_in_mamba_env() {
-  local expected_env="$1"
-
-  if [[ "${CONDA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ "${MAMBA_DEFAULT_ENV:-}" == "${expected_env}" ]]; then
-    return 0
-  fi
-  if [[ -n "${CONDA_PREFIX:-}" ]]; then
-    if [[ "$(basename "${CONDA_PREFIX}")" == "${expected_env}" ]]; then
-      return 0
-    fi
-  fi
-  return 1
-}
-
 if [[ "$USE_MAMBA" == "true" ]]; then
-  if ! command -v micromamba >/dev/null 2>&1; then
-    echo "ERROR: LAYFLOW_USE_MAMBA=true but micromamba is not available on PATH." >&2
-    exit 1
-  fi
-  if ! _is_in_mamba_env "${MAMBA_ENV}"; then
-    echo "ERROR: Not running inside micromamba env '${MAMBA_ENV}'." >&2
-    echo "Start here (recommended):" >&2
-    echo "  scripts/shell_ml.sh" >&2
-    echo "Or run non-interactively:" >&2
-    echo "  micromamba run -n ${MAMBA_ENV} scripts/smoke_headless_pause_v5.sh" >&2
-    echo "Opt-out (debug only): set LAYFLOW_USE_MAMBA=auto or LAYFLOW_USE_MAMBA=false" >&2
-    exit 1
-  fi
+  lf_require_mamba_env_or_die "${MAMBA_ENV}" "micromamba run -n ${MAMBA_ENV} scripts/smoke_headless_pause_v5.sh"
 fi
 
 OUT="$(

@@ -7,14 +7,14 @@ Ce guide fournit une version "copier-coller" pour extraire et reutiliser uniquem
 Copiez ces modules dans votre nouveau projet:
 
 ```text
-backend/app/workflow/
-backend/app/models/workflow.py
-backend/app/db/redis.py
-backend/app/utils/timezone.py
-backend/app/core/logging.py
+app/engine/
+app/models/workflow.py
+app/db/redis.py
+app/common/timezone.py
+app/core/logging.py
 ```
 
-Fichiers coeur du moteur dans `backend/app/workflow/`:
+Fichiers coeur du moteur dans `app/engine/`:
 
 - `workflow_engine.py`: orchestration des noeuds, controle d execution, checkpoints, appels LLM.
 - `graph.py`: construction/validation du DAG.
@@ -93,7 +93,7 @@ Exemple "copier-coller" (sans API):
 
 ```python
 import asyncio
-from app.workflow.workflow_engine import WorkflowEngine
+from app.engine.workflow_engine import WorkflowEngine
 
 
 nodes = [
@@ -136,7 +136,7 @@ if __name__ == "__main__":
 
 ## 7) Reprendre l API d origine (optionnel)
 
-Endpoint principal: `backend/app/api/endpoints/workflow.py` -> `POST /execute`
+Endpoint principal: `app/api/endpoints/workflow.py` -> `POST /execute`
 
 Flux general:
 
@@ -159,18 +159,17 @@ Pour une integration simple, vous pouvez ignorer la queue et appeler `WorkflowEn
 Depuis la racine du workspace:
 
 ```bash
-python3 backend/scripts/run_workflow_headless.py \
-  --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json \
+PYTHONNOUSERSITE=1 micromamba run -n layflow-ml python tools/run_workflow_headless.py \
+  --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json \
   --validate-only
 ```
 
 Si vous exposez l API:
 
 ```bash
-cd backend
 PYTHONPATH=. uvicorn app.main:app --host 127.0.0.1 --port 8090
 ```
 
 ---
 
-En bref: le moteur workflow est bien encapsule dans `backend/app/workflow/`, mais sur la version actuelle il est fortement couple a Redis (etat/cancel/checkpoint). Pour une extraction "ultra-legere", prevoyez soit un backend Redis minimal, soit un petit patch de desactivation de ces chemins.
+En bref: le moteur workflow est bien encapsule dans `app/engine/`, mais sur la version actuelle il est fortement couple a Redis (etat/cancel/checkpoint). Pour une extraction "ultra-legere", prevoyez soit un backend Redis minimal, soit un petit patch de desactivation de ces chemins.

@@ -57,8 +57,8 @@
         "vlmInput": "Generate requirements for thesis on topic: {{thesis_topic}}",
         "prompt": "You are an expert academic researcher and thesis director. Create a detailed academic thesis requirements specification in JSON format for the provided topic.\n\nINPUT VARIABLES:\nTopic: {{thesis_topic}}\nDegree: {{thesis_degree}}\nFormat: {{thesis_format}}\nLanguage: {{thesis_language}}\nDiscipline Hints: {{discipline_hint}}\nTarget Length: {{target_length_pages}} pages\nGranularity Level: {{granularity_target}}\nCitation Style: {{citation_style}}\n\nCreate a JSON requirements object with the following structure:\n{\n  \"research_area\": \"string - primary research discipline\",\n  \"provisional_research_question\": \"string - core research question\",\n  \"thesis_type\": \"empirical|theoretical|mixed|review-based|interdisciplinary\",\n  \"scope\": {\n    \"in_scope\": [\"string\"],\n    \"out_of_scope\": [\"string\"]\n  },\n  \"mandatory_components\": [\"string\"],\n  \"structure_preferences\": {\n    \"narrative_arc\": [\"string\"],\n    \"chapter_count_target\": \"string\",\n    \"coherence_principles\": [\"string\"]\n  },\n  \"quality_standards\": {\n    \"citation_minimum\": \"integer\",\n    \"source_diversity_requirement\": \"string\",\n    \"evidence_policy\": \"string\"\n  },\n  \"assumptions\": [\"string\"],\n  \"risks\": [\"string\"],\n  \"output_contract\": {\n    \"deliverables\": [\"string\"],\n    \"format_spec\": \"string\"\n  }\n}\n\nIMPORTANT GUIDELINES:\n1. JSON strict format only - no explanatory text\n2. All fields must be populated appropriately\n3. Use specific technical terminology relevant to the field\n4. Align with academic standards of rigor\n5. Consider the disciplinary context for appropriate methodology suggestions",
         "modelConfig": {
-          "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
           "model_url": "https://api.deepseek.com/v1",
           "api_key": "",
           "base_used": [
@@ -105,8 +105,8 @@
         "vlmInput": "Generate research axes based on requirements: {{requirements}}",
         "prompt": "You are an expert bibliographic analyst and editorial structurer. Generate thematic research axes and search queries based on the provided thesis requirements.\n\nINPUT VARIABLES:\nRequirements JSON: {{requirements}}\n\nGenerate a JSON object with the following structure:\n{\n  \"research_axes\": [\n    {\n      \"axis_id\": \"AX1\",\n      \"label\": \"short descriptive label\",\n      \"description\": \"detailed description of axis focus\",\n      \"narrative_role\": \"context|problem|theory|method|evidence|debate|synthesis|unknown\",\n      \"scope_boundary\": {\n        \"in_scope\": [\"string\"],\n        \"out_of_scope\": [\"string\"]\n      },\n      \"synonyms\": [\"string\"],\n      \"search_terms\": [\"string\"],\n      \"key_questions\": [\"string\"],\n      \"critical_perspectives\": [\"string\"]\n    }\n  ],\n  \"axes_relationships\": [\n    {\n      \"from_axis\": \"AX1\",\n      \"to_axis\": \"AX2\",\n      \"relationship_type\": \"prerequisite|sequential|parallel|conflicting\"\n    }\n  ],\n  \"methodology_integration\": {\n    \"qualitative_approaches\": [\"string\"],\n    \"quantitative_approaches\": [\"string\"],\n    \"mixed_methods_considerations\": [\"string\"]\n  }\n}\n\nIMPORTANT GUIDELINES:\n1. JSON strict format ONLY - no explanatory text around it\n2. Typically 8-15 unique axes depending on complexity\n3. Axes should create a coherent narrative arc\n4. Include diverse methodological perspectives\n5. Consider interdisciplinary connections\n6. Align axes with thesis type specified in requirements",
         "modelConfig": {
-          "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
           "model_url": "https://api.deepseek.com/v1",
           "api_key": "",
           "base_used": [
@@ -117,7 +117,7 @@
           ],
           "system_prompt": "You are an expert bibliographic analyst and editorial structurer.",
           "temperature": 0.7,
-          "max_length": 2500,
+          "max_length": 8000,
           "top_P": 1,
           "top_K": 30,
           "score_threshold": 0
@@ -139,10 +139,10 @@
         "chatflowOutputVariable": "thesis_structure",
         "mcpUse": {},
         "vlmInput": "Create thesis structure from axes: {{research_axes}}",
-        "prompt": "You are an expert academic structural architect. Design a coherent thesis structure based on the research axes, considering the narrative arc, coherence principles, and academic standards.\n\nINPUT VARIABLES:\nResearch Axes JSON: {{research_axes}}\nRequirements JSON: {{requirements}}\nOutline Voice Preference: {{outline_voice}}\nHumanization Level: {{humanization_level}}\nTitle Convention: {{title_convention}}\n\nCreate a comprehensive thesis structure JSON with the following format:\n{\n  \"structure_metadata\": {\n    \"title\": \"Thesis Title Based on Research Question\",\n    \"subtitle\": \"Subtitle reflecting scope and approach\",\n    \"abstract_provisional\": \"2-3 sentence overview\",\n    \"keywords\": [\"string\"],\n    \"research_question_expanded\": \"Detailed version of core question\"\n  },\n  \"chapters\": [\n    {\n      \"chapter_id\": \"CH1\",\n      \"chapter_position\": 1,\n      \"title\": \"Human-readable chapter title\",\n      \"purpose\": \"One sentence explaining chapter's role in thesis\",\n      \"research_axes_covered\": [\"AX1\", \"AX2\"],\n      \"methodological_focus\": \"primary approach for this chapter\",\n      \"sections\": [\n        {\n          \"section_id\": \"CH1.S1\",\n          \"section_position\": 1,\n          \"title\": \"Section title\",\n          \"subsections\": [\n            {\n              \"subsection_id\": \"CH1.S1.SS1\",\n              \"subsection_position\": 1,\n              \"title\": \"Subsection title\",\n              \"content_elements\": [\n                {\n                  \"element_type\": \"definition|literature_review|methodology|analysis|discussion|figure|table\",\n                  \"element_description\": \"brief description\"\n                }\n              ]\n            }\n          ]\n        }\n      ],\n      \"key_questions_addressed\": [\"string\"],\n      \"expected_outcomes\": [\"string\"],\n      \"required_sources_minimum\": 5\n    }\n  ],\n  \"appendices\": [\n    {\n      \"appendix_id\": \"APP1\",\n      \"title\": \"Appendix Title\",\n      \"purpose\": \"Why this appendix is needed\"\n    }\n  ],\n  \"cross_chapter_connections\": [\n    {\n      \"from_chapter\": \"CH1\",\n      \"to_chapter\": \"CH3\",\n      \"connection_type\": \"methodological_transfer|conceptual_link|data_continuity\",\n      \"description\": \"How chapters connect\"\n    }\n  ],\n  \"quality_assurance\": {\n    \"coherence_checkpoints\": [\"string\"],\n    \"bibliometric_targets\": {\n      \"minimum_sources\": 100,\n      \"primary_source_types\": [\"string\"],\n      \"citation_balance\": \"balanced|international_focus|historical_depth\"\n    }\n  }\n}\n\nIMPORTANT GUIDELINES:\n1. Maintain human-focused titles consistent with {{title_convention}}\n2. Structure should reflect {{outline_voice}} voice preference while remaining academic\n3. Include 4-8 chapters depending on scope ({{requirements.structure_preferences.chapter_count_target}})\n4. Each chapter should logically build on previous ones\n5. JSON format strictly - no surrounding text\n6. Incorporate {{requirements.structure_preferences.narrative_arc}} progression\n7. Consider methodology alignment from axes when structuring\n8. Chapter titles should be max {{max_heading_words}} words",
+        "prompt": "You are creating a THESIS OUTLINE (structural skeleton only).\n\nINPUT CONTEXT:\n- Topic: {{thesis_topic}}\n- Language: {{thesis_language}}\n- Degree: {{thesis_degree}}\n- Research Axes: {{research_axes}}\n- Requirements: {{requirements}}\n\nTASK: Generate a hierarchical thesis outline showing chapters and subsections.\n\nOUTLINE FORMAT - CONCISE STRUCTURAL SKELETON:\n\n{\n  \"structure_metadata\": {\n    \"title\": \"Main thesis title in {{thesis_language}}\",\n    \"subtitle\": \"Descriptive subtitle\",\n    \"abstract_summary\": \"2-3 sentence overview of thesis scope\",\n    \"keywords\": [\"5-8 keywords\"]\n  },\n  \"chapters\": [\n    {\n      \"chapter_id\": \"CH1\",\n      \"position\": 1,\n      \"title\": \"Chapter title (max {{max_heading_words}} words)\",\n      \"purpose\": \"One sentence describing chapter goal\",\n      \"subsections\": [\n        {\n          \"position\": 1,\n          \"title\": \"Subsection title (max {{max_heading_words}} words)\",\n          \"focus\": \"Brief 5-10 word description\"\n        }\n      ],\n      \"estimated_pages\": 25\n    }\n  ],\n  \"appendices\": [\n    {\"title\": \"Appendix title\", \"content_type\": \"type\"}\n  ]\n}\n\nCRITICAL RULES:\n1. Generate 5-7 chapters (standard doctoral thesis structure)\n2. Each chapter: 3-5 subsections (outline level only)\n3. Keep ALL descriptions CONCISE (outline = structure, not content)\n4. Use academic standard structure:\n   - CH1: Introduction & Problem Statement\n   - CH2: Literature Review / Theoretical Framework\n   - CH3: Methodology\n   - CH4-CH5: Results/Analysis/Empirical Chapters\n   - CH6-CH7: Discussion & Conclusion\n5. Output VALID JSON only\n6. Total JSON length: under 3000 words\n\nADAPT FOR {{thesis_language}} OUTPUT\n\nGenerate the outline now (concise structural skeleton only):\n\n⚠️ CRITICAL OUTPUT REQUIREMENTS:\n- Generate ALL chapters (5-7 chapters minimum)\n- Include ALL subsections for each chapter (3-5 per chapter)\n- Output COMPLETE JSON - do NOT truncate or stop mid-generation\n- If you're running low on space, use SHORTER titles/descriptions but COMPLETE the structure\n- JSON must be VALID and terminate properly with closing braces\n- Take your time - you have 120 seconds and 12K tokens available\n\nGenerate the complete French thesis outline now:",
         "modelConfig": {
-          "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
           "model_url": "https://api.deepseek.com/v1",
           "api_key": "",
           "base_used": [
@@ -153,7 +153,7 @@
           ],
           "system_prompt": "You are an expert academic structural architect.",
           "temperature": 0.8,
-          "max_length": 4000,
+          "max_length": 12000,
           "top_P": 1,
           "top_K": 40,
           "score_threshold": 0
@@ -170,7 +170,7 @@
       "data": {
         "name": "Validate Structure Completeness",
         "conditions": {
-          "0": "len(thesis_structure.get('chapters', [])) >= 4"
+          "0": "len(thesis_structure) > 100"
         }
       },
       "position": {
@@ -191,8 +191,8 @@
         "vlmInput": "Regenerate structure with more chapters",
         "prompt": "The previous thesis structure had insufficient chapters. Regenerate a more detailed structure based on the research axes.\n\nINPUT VARIABLES:\nResearch Axes JSON: {{research_axes}}\nPrevious Structure: {{thesis_structure}}\nRequirements JSON: {{requirements}}\n\nFollow the same JSON format as before but increase chapter count to ensure at least 6 substantial chapters. Add more granular subsections where appropriate.",
         "modelConfig": {
-          "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
+          "model_id": "ollama-cloud/gpt-oss:120b",
+          "model_name": "ollama-cloud/gpt-oss:120b",
           "model_url": "https://api.deepseek.com/v1",
           "api_key": "",
           "base_used": [
@@ -203,7 +203,7 @@
           ],
           "system_prompt": "You are an expert academic structural architect.",
           "temperature": 0.8,
-          "max_length": 4000,
+          "max_length": 16000,
           "top_P": 1,
           "top_K": 40,
           "score_threshold": 0

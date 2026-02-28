@@ -4,7 +4,7 @@ This document describes how to connect workflow VLM nodes to layflow's native Ch
 
 ## Overview
 
-The layflow ChatService (`backend/app/core/llm/chat_service.py`) supports RAG retrieval triggered by the `base_used` field in a VLM node's `modelConfig`. When `base_used` contains one or more `baseId` values, the ChatService automatically:
+The layflow ChatService (`app/core/llm/chat_service.py`) supports RAG retrieval triggered by the `base_used` field in a VLM node's `modelConfig`. When `base_used` contains one or more `baseId` values, the ChatService automatically:
 
 1. Embeds the user query using ColQwen2.5 (via model_server)
 2. Searches the configured Milvus collections for relevant patches/pages
@@ -94,7 +94,7 @@ RAG_ASSET_PROVIDER="filesystem"
 MILVUS_URI="http://127.0.0.1:19530"
 
 # Data sources
-EXTERNAL_DATA_ROOT="backend/data"
+EXTERNAL_DATA_ROOT="data"
 MODEL_SERVER_URL="http://127.0.0.1:8005"
 
 # Evidence blocks (citation-grade retrieval)
@@ -281,9 +281,9 @@ If the gate removes citations:
 
 | File | Purpose |
 |------|---------|
-| `backend/app/core/llm/chat_service.py` | Unified ChatService with RAG integration |
-| `backend/app/core/rag/providers_external_milvus.py` | External Milvus provider with baseId resolution |
-| `backend/app/core/rag/provider_registry.py` | Provider factory functions |
-| `backend/app/core/config.py` | Settings including `rag_base_id_map_json` |
-| `backend/app/retrieval/evidence_ledger.py` | Evidence Ledger formatting |
-| `backend/app/retrieval/citation_integrity.py` | Citation validation |
+| `app/core/llm/chat_service.py` | Unified ChatService with RAG integration |
+| `app/core/rag/providers_external_milvus.py` | External Milvus provider with baseId resolution |
+| `app/core/rag/provider_registry.py` | Provider factory functions |
+| `app/core/config.py` | Settings including `rag_base_id_map_json` |
+| `app/retrieval/evidence_ledger.py` | Evidence Ledger formatting |
+| `app/retrieval/citation_integrity.py` | Citation validation |

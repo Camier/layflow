@@ -1,15 +1,15 @@
 # Framework Guide
 
-Last updated: 2026-02-19
+Last updated: 2026-02-26
 
 Purpose:
-- Describe framework bootstrap helpers under `backend/app/framework/`.
+- Describe framework bootstrap helpers under `app/framework/`.
 
 ## Files
 
-- `backend/app/framework/app_framework.py`
+- `app/framework/app_framework.py`
   - Application wiring/bootstrap support.
 
 ## Notes
 
-- Keep framework glue minimal and avoid duplicating logic from `backend/app/main.py`.
+- Keep framework glue minimal and avoid duplicating logic from `app/main.py`.

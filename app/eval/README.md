@@ -1,26 +1,32 @@
 # Eval Guide
 
-Last updated: 2026-02-19
+Last updated: 2026-02-26
 
 Purpose:
 - Index evaluation dataset, scoring, and gate utilities.
 
 ## Core Modules
 
-- `backend/app/eval/dataset.py`
-- `backend/app/eval/labeler.py`
-- `backend/app/eval/metrics.py`
-- `backend/app/eval/query_generator.py`
-- `backend/app/eval/runner.py`
-- `backend/app/eval/gate.py`
-- `backend/app/eval/types.py`
+- `app/eval/dataset.py`
+- `app/eval/labeler.py`
+- `app/eval/metrics.py`
+- `app/eval/query_generator.py`
+- `app/eval/runner.py`
+- `app/eval/gate.py`
+- `app/eval/types.py`
 
 ## Config Assets
 
-- `backend/app/eval/config/dataset_dev.jsonl`
-- `backend/app/eval/config/ground_truth.json`
-- `backend/app/eval/config/ground_truth_manifest.yaml`
-- `backend/app/eval/config/thresholds.yaml`
+- `app/eval/config/dataset_dev.jsonl`
+- `app/eval/config/ground_truth.json`
+- `app/eval/config/ground_truth_manifest.yaml`
+- `app/eval/config/thresholds.yaml`
+
+## Eval Artifacts
+
+- `app/eval/RESULTS.md` (latest approved or release-candidate baseline metrics)
+- `app/eval/experiments.md` (chronological experiment log and decisions)
+- Keep both files versioned for reproducibility and release audits.
 
 ## Notes
 

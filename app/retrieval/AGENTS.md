@@ -35,10 +35,10 @@ retrieval/
 |---------|---------|
 | `MODEL_SERVER_URL` | Local embedding server (`/embed_text`) |
 | `JINA_API_KEY` | Jina embeddings v4 (alternative to local) |
-| `EXTERNAL_DATA_ROOT` | Filesystem root for DataLab extraction (default: `backend/data`) |
+| `EXTERNAL_DATA_ROOT` | Filesystem root for DataLab extraction (default: `data`) |
 
 ## NOTES
 
 - `evidence_ledger.py` is the largest file in the codebase (~1210 LOC). It is intentionally monolithic — it manages the full lifecycle of evidence items from retrieval hit to formatted prompt injection.
-- `rag_proxy/app.py` embeds directly against `MODEL_SERVER_URL`; the main backend can switch between local and Jina via config.
+- `services/rag_proxy/app.py` embeds directly against `MODEL_SERVER_URL`; the main backend can switch between local and Jina via config.
 - Citation integrity gating is workflow-mode only (controlled by `RAG_CITATION_INTEGRITY_GATE_ENABLED`).

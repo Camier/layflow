@@ -33,6 +33,34 @@ gpu_memory_usage = Gauge(
     "layra_gpu_memory_usage_bytes", "GPU memory usage in bytes", ["device_id"]
 )
 
+# Node execution metrics
+node_executions_total = Counter(
+    "layra_workflow_node_executions_total",
+    "Total workflow node executions by type and status",
+    ["node_type", "status"]
+)
+
+node_execution_duration = Histogram(
+    "layra_workflow_node_execution_duration_seconds",
+    "Node execution duration by type",
+    ["node_type"],
+    buckets=[0.1, 0.5, 1.0, 2.0, 5.0, 10.0, 30.0, 60.0, 120.0, 300.0, 600.0, float('inf')]
+)
+
+# Loop metrics
+loop_iterations = Counter(
+    "layra_workflow_loop_iterations_total",
+    "Total loop iterations by node",
+    ["node_id"]
+)
+
+# Error metrics
+node_errors_total = Counter(
+    "layra_workflow_node_errors_total",
+    "Total node execution errors by type and error_category",
+    ["node_type", "error_category"]
+)
+
 active_tasks = Gauge("layra_active_tasks", "Number of currently processing tasks")
 
 # --- Utility Functions ---

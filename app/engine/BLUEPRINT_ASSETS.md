@@ -1,6 +1,6 @@
 # Blueprint Assets Guide
 
-Last updated: 2026-02-25
+Last updated: 2026-02-26
 
 Purpose:
 - Define one shared structure/convention reference for thesis blueprint asset directories.
@@ -8,8 +8,8 @@ Purpose:
 
 ## Managed Blueprint Asset Directories
 
-- `backend/app/workflow_assets/thesis_blueprint_minutieux/`
-- `backend/app/workflow_assets/thesis_blueprint_v3/`
+- `app/workflow_assets/thesis_blueprint_minutieux/`
+- `app/workflow_assets/thesis_blueprint_v3/`
 
 ## Common Structure
 
@@ -32,5 +32,5 @@ Purpose:
 
 ```bash
 micromamba run -n layflow-ml scripts/headless.sh validate \
-  --workflow backend/app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
+  --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
 ```

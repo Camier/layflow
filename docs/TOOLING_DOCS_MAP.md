@@ -1,6 +1,6 @@
 # Tooling Docs Map (layflow)
 
-Last updated: 2026-02-19 (consolidation pass v4)
+Last updated: 2026-02-26 (consolidation pass v6)
 
 Purpose:
 - Give one navigation entrypoint for services, workflows, and operational scripts.
@@ -9,11 +9,16 @@ Purpose:
 ## 1) Start Here
 
 - Env template (copy to `.env`): `.env.example`
+- Stack architecture SSOT: `docs/ssot/stack.md`
+- Architecture boundary proposals (no-code refactor plan): `docs/ARCHITECTURE_BOUNDARY_PROPOSALS.md`
 - Docs index: `docs/README.md`
 - Repository organization guide: `docs/REPO_ORGANIZATION.md`
+- Consolidation plan and priorities: `docs/REPO_CONSOLIDATION_PLAN.md`
 - Repository map (services/entrypoints/configs): `docs/REPO_MAP.md`
+- Workflow runtime docs: `docs/WORKFLOWS.md`
 - Runtime/env diagnostics: `docs/ENV_DIAG.md`
 - Headless bundle usage (no Docker): `docs/HEADLESS_BUNDLE_NODOCKER.md`
+- Generated doc snapshots (non-canonical): `docs/generated/README.md`
 - Artifacts organization guide: `artifacts/README.md`
 - Dist/generated bundle policy: `dist/README.md`
 - Script index: `scripts/README.md`
@@ -25,7 +30,7 @@ Purpose:
 
 - RAG proxy launcher: `scripts/run_rag_proxy.sh`
 - Model server launcher: `scripts/run_model_server.sh`
-- LiteLLM launcher: `scripts/run_litellm_proxy.sh`
+- LiteLLM launcher: `scripts/run_litellm_proxy.sh` (debug-only local launch; requires `ALLOW_LOCAL_LITELLM=1`)
 
 Canonical endpoints used in this repo:
 - Redis (main app env template): `redis://127.0.0.1:6383/0`
@@ -37,12 +42,15 @@ Canonical endpoints used in this repo:
 Note:
 - `.env` at repo root is the runtime source of truth.
 - For local runs, copy `.env.example` to `.env` and keep endpoint values aligned with the canonical set above.
+- Headless outline workflows can query Milvus directly through engine/chat-service providers even if the HTTP RAG proxy (`:8088`) is not running.
 
 ## 3) Workflow SSOT (Templates, Graphs, Runner)
 
-- Canonical template directory: `backend/app/engine/templates/` (NOT `backend/app/workflows/templates/`)
-- Workflow assets README (SSOT): `backend/app/workflows/README.md`
-- Workflow versions guidance (SSOT): `backend/app/workflows/WORKFLOWS_VERSIONS.md`
+- Canonical template directory: `app/workflow_assets/templates/`
+- Workflow engine runtime README: `app/engine/README.md`
+- Workflow assets README (SSOT): `app/workflow_assets/README.md`
+- Workflow versions guidance (SSOT): `app/engine/WORKFLOWS_VERSIONS.md`
+- Template inventory and governance: `app/workflow_assets/templates/README.md`
 
 Legacy workflow notes and JSON exports are archived under
 `artifacts/consolidated_archives/`.
@@ -53,8 +61,8 @@ Do not use legacy artifacts as execution/template inputs.
 - Headless wrapper (recommended entrypoint; wraps env/redis/runtime setup): `scripts/headless.sh`
 - Docs/env drift guard: `scripts/docs_status.sh`
 - Release smoke gate: `scripts/release_smoke.sh`
-- Headless runner script (lower-level engine entrypoint used by wrapper): `backend/scripts/run_workflow_headless.py`
-- Headless inspect helper: `backend/scripts/inspect_data_sources.py`
+- Headless runner script (canonical Python entrypoint used by wrapper): `tools/run_workflow_headless.py`
+- Headless inspect helper (canonical): `tools/inspect_data_sources.py`
 
 ## 5) Additional Operator Helpers
 
@@ -71,5 +79,5 @@ Keep this doc focused on navigation, canonical locations, and runtime entrypoint
 
 - "What services are in the runtime stack?": `docs/REPO_MAP.md`
 - "How do I run service diagnostics?": `docs/ENV_DIAG.md`
-- "Which workflow templates are canonical?": `backend/app/engine/templates/`
+- "Which workflow templates are canonical?": `app/workflow_assets/templates/`
 - "Are services up right now?": `scripts/project_status.sh`

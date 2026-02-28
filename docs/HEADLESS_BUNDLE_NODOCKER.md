@@ -26,7 +26,7 @@ python3 -m pip install -r requirements.headless_nodocker.txt
 ## Required runtime env
 
 ```bash
-export PYTHONPATH=backend
+export PYTHONPATH=.
 export LAYRA_CODE_SANDBOX=host
 export ALLOW_HOST_SANDBOX=1
 export REDIS_DSN=redis://127.0.0.1:6379
@@ -50,7 +50,7 @@ If Redis is not running and host is localhost, `scripts/headless.sh` auto-starts
 
 ```bash
 scripts/headless.sh validate \
-  --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
+  --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
 ```
 
 ## Run + pause smoke flow
@@ -65,8 +65,8 @@ The script prints `task_id`, plus resume commands.
 
 ```bash
 scripts/workflow_ctl.sh inspect <task_id>
-scripts/workflow_ctl.sh resume-debug <task_id> --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
-scripts/workflow_ctl.sh resume-input <task_id> --workflow backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
+scripts/workflow_ctl.sh resume-debug <task_id> --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
+scripts/workflow_ctl.sh resume-input <task_id> --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
 scripts/workflow_ctl.sh cancel <task_id>
 ```
 
@@ -77,4 +77,4 @@ VLM nodes use `WorkflowLLMService` + `ChatService`. Depending on selected retrie
 - Redis: always required
 - Model provider API key / URL for LLM calls
 - For default Layra retrieval (`milvus`, `layra_stack`): Milvus and (optionally) Mongo/asset sources
-- For external-file/provider mode: set provider env vars in `backend/app/core/config.py` settings contract (e.g. `RAG_VECTOR_SEARCH_PROVIDER`, `RAG_METADATA_PROVIDER`, `EXTERNAL_DATA_ROOT`, `RAG_BASE_ID_MAP_JSON`)
+- For external-file/provider mode: set provider env vars in `app/core/config.py` settings contract (e.g. `RAG_VECTOR_SEARCH_PROVIDER`, `RAG_METADATA_PROVIDER`, `EXTERNAL_DATA_ROOT`, `RAG_BASE_ID_MAP_JSON`)

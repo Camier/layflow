@@ -1,10 +1,12 @@
 # RAG Pipeline Testing
 
+Last updated: 2026-02-25
+
 ## Overview
 
 This document describes the RAG (Retrieval-Augmented Generation) pipeline testing infrastructure for the Layflow thesis workspace.
 
-##Quick Start
+## Quick Start
 
 ```bash
 # Run all RAG pipeline smoke tests
@@ -14,7 +16,7 @@ This document describes the RAG (Retrieval-Augmented Generation) pipeline testin
 ./scripts/test_rag_pipeline.py --query "traditional medicine ethnopharmacology" --top-k 10
 
 # Run existing pytest tests
-cd backend && PYTHONPATH=. pytest
+PYTHONPATH=. pytest
 ```
 
 ## Prerequisites
@@ -25,7 +27,7 @@ Before running tests, ensure these services are running:
 |---------|------|---------|---------------|
 | Model Server | 8005 | Embedding provider | `./scripts/run_model_server.sh` |
 | Milvus | 19530 | Vector database | `sudo systemctl start milvus` |
-| RAG Proxy | 8088 | HTTP RAG endpoint | Auto-started by test |
+| RAG Proxy (optional) | 8088 | HTTP RAG endpoint | `./scripts/run_rag_proxy.sh` |
 
 ### Verify Services
 
@@ -39,6 +41,24 @@ python -c "from pymilvus import connections; connections.connect('default', uri=
 # Check RAG proxy
 curl http://127.0.0.1:8088/health
 ```
+
+Note:
+- `scripts/test_rag_pipeline.py` marks the RAG proxy HTTP check as `SKIP` if the proxy is down.
+- For full 4/4 signal, start the proxy explicitly before running the smoke test.
+
+## Retrieval Paths
+
+There are two valid retrieval paths in this repo:
+
+1. Direct engine path (used by headless workflow runs):
+   - `scripts/headless.sh` -> `tools/run_workflow_headless.py`
+   - `app/engine/workflow_engine.py` -> `app/engine/llm_service.py`
+   - `app/core/llm/chat_service.py` -> Milvus providers
+2. HTTP proxy path (used by explicit proxy tests):
+   - `services/rag_proxy/app.py` on `127.0.0.1:8088`
+
+Operational implication:
+- A workflow run can still be healthy and query RAG when `:8088` is down, as long as Milvus/model server and provider wiring are healthy.
 
 ## Test Script
 
@@ -106,7 +126,7 @@ RAG pipeline smoke test PASSED
 ### Location
 
 ```
-backend/tests/
+tests/
 ├── test_chat_service_contract.py      # ChatService validation
 ├── test_query_retrieval_contract.py   # RAG provider contracts
 ├── test_workflow_engine_contract.py   # Workflow DAG execution
@@ -117,7 +137,6 @@ backend/tests/
 ### Run Tests
 
 ```bash
-cd backend
 PYTHONPATH=. pytest                    # All tests
 PYTHONPATH=. pytest -v                 # Verbose
 PYTHONPATH=. pytest -k "embedding"     # Filter by keyword
@@ -147,7 +166,7 @@ The release pipeline includes RAG validation:
 This runs:
 1. Config validation
 2. Workflow template validation
-3. **pytest with coverage**
+3. **pytest gate (`python -m pytest -q`)**
 4. Runtime startup probe (requires live services)
 
 ## Pipeline Flow
@@ -251,7 +270,7 @@ Typical response times on reference hardware:
 
 ### Adding New Tests
 
-1. Create test in `backend/tests/test_*.py`
+1. Create test in `tests/test_*.py`
 2. Use pytest conventions (fixtures, async support)
 3. Follow `test_policy_no_test_doubles.py` - no mocks!
 

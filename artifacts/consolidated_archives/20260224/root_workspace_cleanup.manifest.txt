@@ -1,0 +1,13 @@
+clean_chat_service.py -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/clean_chat_service.py
+context_scan_brief.md -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/context_scan_brief.md
+pyright_output.json -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/pyright_output.json
+run_output.json -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/run_output.json
+reports/refine_log_schema.md -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/reports/refine_log_schema.md
+reports/workflow_patch_log.md -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/reports/workflow_patch_log.md
+workflow_audit/WORKFLOW_COMPLIANCE.md -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/workflow_audit/WORKFLOW_COMPLIANCE.md
+workflow_audit/WORKFLOW_CONTRACT.md -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/workflow_audit/WORKFLOW_CONTRACT.md
+workflow_audit/WORKFLOW_STACK_MAP.md -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/workflow_audit/WORKFLOW_STACK_MAP.md
+workflow_audit/runner_headless/run_workflow.py -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/workflow_audit/runner_headless/run_workflow.py
+workflow_audit/runner_headless/run_workflow.sh -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/workflow_audit/runner_headless/run_workflow.sh
+backend/app/core/llm/chat_service.py.corrupted -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/backend/app/core/llm/chat_service.py.corrupted
+backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json.bak -> artifacts/consolidated_archives/20260224/root_workspace_cleanup/backend/app/engine/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json.bak

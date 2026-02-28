@@ -23,7 +23,7 @@ core/
 
 | Task | Location | Notes |
 |------|----------|-------|
-| Settings + env discovery | `config.py` | `.env` at repo root; `external_data_root` defaults to `backend/data` |
+| Settings + env discovery | `config.py` | `.env` at repo root; `external_data_root` defaults to `data` |
 | Startup validation | `../main.py` | Enforces `ALLOWED_ORIGINS` when `debug_mode=False` |
 | Unified ChatService | `llm/chat_service.py` | RAG injection via `base_used`; formats Evidence Ledger |
 | RAG provider registry | `rag/provider_registry.py` | Only import point for providers |
@@ -60,7 +60,7 @@ ChatService._run_rag_mode()
 | `MODEL_SERVER_URL` | — | Embedding server URL |
 | `MILVUS_URI` | — | Required for Milvus-backed retrieval |
 | `RAG_BASE_ID_MAP_JSON` | `""` | Maps workflow baseIds → Milvus collections |
-| `EXTERNAL_DATA_ROOT` | `backend/data` | Filesystem metadata root |
+| `EXTERNAL_DATA_ROOT` | `data` | Filesystem metadata root |
 | `RAG_CACHE_ENABLED` | `false` | Enable semantic query cache |
 | `RAG_RERANK_ENABLED` | `false` | Enable post-retrieval reranking |
 | `RAG_RERANK_TYPE` | `identity` | `identity` / `cross_encoder` / `cohere` |

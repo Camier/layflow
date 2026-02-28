@@ -10,12 +10,12 @@
 # Usage:
 #   ./scripts/run_litellm_proxy.sh
 #   LITELLM_PORT=4001 ./scripts/run_litellm_proxy.sh
-#   LITELLM_CONFIG=./docker/litellm/config.yaml ./scripts/run_litellm_proxy.sh
+#   LITELLM_CONFIG=/abs/path/to/litellm_config.yaml ./scripts/run_litellm_proxy.sh
 #
 # Environment Variables:
 #   LITELLM_HOST            - Bind host (default: 127.0.0.1)
 #   LITELLM_PORT            - Bind port (default: 4000)
-#   LITELLM_CONFIG          - Path to LiteLLM YAML config (default: config/litellm/config.yaml)
+#   LITELLM_CONFIG          - Path to LiteLLM YAML config (required)
 #   LITELLM_MASTER_KEY      - Optional auth key for the proxy (recommended if exposed beyond localhost)
 #
 # Upstream provider env vars referenced by our config (examples; do not commit secrets):
@@ -42,12 +42,23 @@ fi
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
+# shellcheck source=scripts/lib/env.sh
+source "${PROJECT_ROOT}/scripts/lib/env.sh"
+
 LITELLM_HOST="${LITELLM_HOST:-127.0.0.1}"
 LITELLM_PORT="${LITELLM_PORT:-4000}"
-LITELLM_CONFIG="${LITELLM_CONFIG:-${PROJECT_ROOT}/config/litellm/config.yaml}"
+mamba_env="$(lf_default_mamba_env)"
+LITELLM_CONFIG="${LITELLM_CONFIG:-}"
+
+if [[ -z "${LITELLM_CONFIG}" ]]; then
+  echo "ERROR: LITELLM_CONFIG is required for local LiteLLM startup." >&2
+  echo "Set LITELLM_CONFIG to an existing YAML config file." >&2
+  echo "Example: LITELLM_CONFIG=/abs/path/to/litellm_config.yaml scripts/run_litellm_proxy.sh" >&2
+  exit 1
+fi
 
 if [[ ! -f "${LITELLM_CONFIG}" ]]; then
-  echo "ERROR: LiteLLM config not found: ${LITELLM_CONFIG}"
+  echo "ERROR: LiteLLM config not found: ${LITELLM_CONFIG}" >&2
   exit 1
 fi
 
@@ -68,13 +79,13 @@ echo "Config: ${LITELLM_CONFIG}"
 echo "URL:    http://${LITELLM_HOST}:${LITELLM_PORT}/v1"
 echo "=========================================="
 
-echo -n "Checking LiteLLM install in micromamba env 'layflow-ml'... "
-if ! PYTHONNOUSERSITE=1 micromamba run -n layflow-ml python -c "import litellm" >/dev/null 2>&1; then
+echo -n "Checking LiteLLM install in micromamba env '${mamba_env}'... "
+if ! PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" python -c "import litellm" >/dev/null 2>&1; then
   echo "MISSING"
   echo ""
-  echo "LiteLLM is not installed in 'layflow-ml'."
+  echo "LiteLLM is not installed in '${mamba_env}'."
   echo "Install (will download packages):"
-  echo "  PYTHONNOUSERSITE=1 micromamba run -n layflow-ml python -m pip install 'litellm[proxy]'"
+  echo "  PYTHONNOUSERSITE=1 micromamba run -n ${mamba_env} python -m pip install 'litellm[proxy]'"
   exit 1
 fi
 echo "OK"
@@ -85,14 +96,14 @@ echo "Press Ctrl+C to stop"
 echo ""
 
 # LiteLLM typically exposes a `litellm` CLI entrypoint. Prefer it when available.
-if PYTHONNOUSERSITE=1 micromamba run -n layflow-ml bash -lc "command -v litellm" >/dev/null 2>&1; then
-  PYTHONNOUSERSITE=1 micromamba run -n layflow-ml litellm \
+if PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" bash -lc "command -v litellm" >/dev/null 2>&1; then
+  PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" litellm \
     --config "${LITELLM_CONFIG}" \
     --host "${LITELLM_HOST}" \
     --port "${LITELLM_PORT}"
 else
   # Fallback if the entrypoint isn't on PATH for some reason.
-  PYTHONNOUSERSITE=1 micromamba run -n layflow-ml python -m litellm \
+  PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" python -m litellm \
     --config "${LITELLM_CONFIG}" \
     --host "${LITELLM_HOST}" \
     --port "${LITELLM_PORT}"

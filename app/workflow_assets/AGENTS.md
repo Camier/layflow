@@ -8,7 +8,7 @@ Canonical source-of-truth for workflow templates and blueprint authoring assets.
 - `thesis_blueprint_v3/` (prompts/code_nodes/deploy helpers)
 - `thesis_blueprint_minutieux/` (prompts/code_nodes)
 
-Runtime engine code is out of scope here and lives in `backend/app/engine/`.
+Runtime engine code is out of scope here and lives in `app/engine/`.
 
 ## Rules
 
@@ -19,8 +19,6 @@ Runtime engine code is out of scope here and lives in `backend/app/engine/`.
 ## Validation
 
 ```bash
-cd backend
 PYTHONPATH=. pytest -q tests/test_workflow_templates_validate.py
-cd ..
-scripts/headless.sh validate --workflow backend/app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
+scripts/headless.sh validate --workflow app/workflow_assets/templates/workflow_v5_CONFIGURED_FIXED_SANITIZED.json
 ```

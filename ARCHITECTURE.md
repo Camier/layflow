@@ -1,6 +1,6 @@
 # Backend Architecture Index
 
-Last updated: 2026-02-25
+Last updated: 2026-02-26
 
 Purpose:
 - Keep a concise backend architecture map without duplicating deep module docs.
@@ -10,22 +10,22 @@ Purpose:
 
 The backend is a FastAPI-based runtime with a workflow engine and RAG pipeline.
 This file is an index only; detailed ownership and module contracts live in:
-- `backend/AGENTS.md`
-- `backend/README.md`
-- `backend/app/README.md`
+- `AGENTS.md`
+- `README.md`
+- `app/README.md`
 - `docs/REPO_MAP.md`
 
 ## Runtime Boundaries
 
-- `backend/app/`
+- `app/`
   - API, core services, workflow engine, retrieval, data access, schemas/models.
-- `backend/rag_proxy/`
+- `services/rag_proxy/`
   - Companion FastAPI RAG endpoint service.
-- `backend/tools/`
+- `tools/`
   - Canonical backend-local Python workflow tools used by top-level shell wrappers.
-- `backend/tests/`
+- `tests/`
   - Backend test suite (including workflow-template validation).
-- `backend/data/`
+- `data/`
   - Backend-local corpora, metadata, logs, and experiments.
 
 ## Dependency Direction (high-level)
@@ -74,7 +74,7 @@ Consolidated from `app/schemas/`:
 
 ## Source-of-Truth Rules
 
-- Canonical workflow templates live in `backend/app/workflow_assets/templates/`.
+- Canonical workflow templates live in `app/workflow_assets/templates/`.
 - Generated outputs are not source-of-truth (`workflow_output/`, `artifacts/`, `dist/`).
 - Historical run outputs are preserved by default; do not delete without explicit request.
 
@@ -84,5 +84,5 @@ Consolidated from `app/schemas/`:
 ./scripts/docs_status.sh --strict
 ./scripts/project_status.sh
 micromamba run -n layflow-ml scripts/headless.sh validate \
-  --workflow backend/app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
+  --workflow app/workflow_assets/templates/workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json
 ```

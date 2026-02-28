@@ -1,33 +1,40 @@
-# Backend
+# Layflow Backend
 
 FastAPI application + workflow engine + RAG pipeline for this thesis workspace.
 
 ## STRUCTURE
 
 ```
-backend/
+layflow/
 ├── requirements.txt         # Runtime deps (FastAPI, Motor, Redis, Milvus, Docker, …)
 ├── pytest.ini               # Test config with coverage reporting (--cov=app)
-├── pyrightconfig.json       # LSP / Pyright config (extraPaths: [".."])
-└── app/
-    ├── main.py              # FastAPI entrypoint, CORS, startup validation
-    ├── api/                 # REST routers + endpoints
-    ├── common/              # Task queue, middleware, shared utilities
-    ├── core/
-    │   ├── config/          # Settings, environment config
-    │   ├── llm/             # ChatService facade + 6 extracted components
-    │   └── rag/             # RAG providers, pipeline enhancements
-    ├── db/                  # MongoDB, Milvus, Redis, MinIO repositories
-    ├── engine/
-    │   ├── components/      # Extracted handlers (state, events, condition, loop, node)
-    │   └── workflow_engine.py  # Core orchestrator
-    ├── workflow_assets/     # Workflow templates + blueprint authoring assets (SSOT)
-    ├── eval/                # RAG evaluation metrics
-    ├── framework/           # FastAPI task-routing wrapper
-    ├── models/              # Pydantic domain models (includes api_responses)
-    ├── retrieval/           # Evidence ledger (4 submodules), embeddings
-    ├── schemas/             # Backward-compat facade → models/
-    └── rag_proxy/           # Standalone RAG proxy FastAPI service
+├── pyrightconfig.json       # LSP / Pyright config
+├── app/                     # Main FastAPI application
+│   ├── main.py              # FastAPI entrypoint, CORS, startup validation
+│   ├── api/                 # REST routers + endpoints
+│   ├── common/              # Task queue, middleware, shared utilities
+│   ├── core/
+│   │   ├── config/          # Settings, environment config
+│   │   ├── llm/             # ChatService facade + 6 extracted components
+│   │   └── rag/             # RAG providers, pipeline enhancements
+│   ├── db/                  # MongoDB, Milvus, Redis, MinIO repositories
+│   ├── engine/
+│   │   ├── components/      # Extracted handlers (state, events, condition, loop, node)
+│   │   └── workflow_engine.py  # Core orchestrator
+│   ├── workflow_assets/     # Workflow templates + blueprint authoring assets (SSOT)
+│   ├── eval/                # RAG evaluation metrics
+│   ├── framework/           # FastAPI task-routing wrapper
+│   ├── models/              # Pydantic domain models (includes api_responses)
+│   ├── retrieval/           # Evidence ledger (4 submodules), embeddings
+│   └── schemas/             # Backward-compat facade → models/
+├── services/
+│   └── rag_proxy/           # Standalone RAG proxy FastAPI service
+├── tools/                   # Backend Python workflow utilities
+├── tests/                   # Test suite
+├── data/                    # Runtime data (corpus, logs, experiments)
+├── scripts/                 # Operator scripts
+├── docs/                    # Documentation
+└── workflow_output/         # Generated outputs
 ```
 
 ## MODULE GUIDE
@@ -45,7 +52,7 @@ backend/
 | `app/retrieval/` | Embeddings, file processing | [AGENTS.md](app/retrieval/AGENTS.md) |
 | `app/schemas/` | API response schemas | [AGENTS.md](app/schemas/AGENTS.md) |
 | `app/framework/` | FastAPI task-routing wrapper | [AGENTS.md](app/framework/AGENTS.md) |
-| `rag_proxy/` | Standalone RAG proxy service | [AGENTS.md](rag_proxy/AGENTS.md) |
+| `services/rag_proxy/` | Standalone RAG proxy service | [AGENTS.md](services/rag_proxy/AGENTS.md) |
 
 ## DEPENDENCY GRAPH
 
@@ -65,21 +72,21 @@ main.py
 
 ```bash
 # Start API
-cd backend && PYTHONPATH=. uvicorn app.main:app --host 127.0.0.1 --port 8090
+PYTHONPATH=. uvicorn app.main:app --host 127.0.0.1 --port 8090
 
 # Run tests with coverage
-cd backend && PYTHONPATH=. pytest
+pytest
 
 # Type check
-cd backend && pyright
+pyright
 
 # RAG pipeline smoke test
-cd ../ && ./scripts/test_rag_pipeline.py
+./scripts/test_rag_pipeline.py
 ```
 
 ## CONVENTIONS
 
-- `.env` SSOT is at repo root (sibling of `backend/`).
+- `.env` SSOT is at repo root.
 - `debug_mode=False` → `ALLOWED_ORIGINS` must be set explicitly, no `*`.
 - Prefer env-provided credentials; never hardcode secrets.
 - **Workflow templates SSOT**: `app/workflow_assets/templates/`.

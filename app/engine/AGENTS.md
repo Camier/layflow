@@ -54,7 +54,7 @@ engine/
 | `workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json` | Thesis blueprint with eval |
 | `workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json` | Outline-generation workflow |
 
-Canonical directory: `backend/app/workflow_assets/templates/`.
+Canonical directory: `app/workflow_assets/templates/`.
 
 ## CONVENTIONS
 
@@ -67,7 +67,7 @@ Canonical directory: `backend/app/workflow_assets/templates/`.
 
 ## ANTI-PATTERNS
 
-- Never modify workflow templates/blueprints under `backend/app/workflow_assets/` without validating template topology contracts.
+- Never modify workflow templates/blueprints under `app/workflow_assets/` without validating template topology contracts.
 - Never skip `CodeScanner` before sandbox execution.
 - Never assume `TreeNode._instances` is clean — always clear between runs.
 - Never commit API keys in workflow JSON exports (keys commonly named `api_key` / `apiKey`).

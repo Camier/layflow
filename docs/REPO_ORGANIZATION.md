@@ -1,15 +1,26 @@
 # Repo Organization Guide (layflow)
 
-Last updated: 2026-02-25
+Last updated: 2026-02-26
 
 Purpose:
 - Clarify where source-of-truth files live.
 - Reduce accidental edits in generated/archive directories.
 
+Canonical architecture contract:
+- `docs/ssot/stack.md`
+
 ## Top-Level Map
 
-- `backend/`
-  - Core FastAPI app, workflow engine, RAG services, and canonical workflow templates.
+- `app/`
+  - Core FastAPI app, workflow runtime engine, RAG services, and workflow assets.
+- `services/`
+  - Standalone services (rag_proxy).
+- `tools/`
+  - Backend Python workflow utilities.
+- `tests/`
+  - Test suite.
+- `data/`
+  - Runtime data (corpus, logs, experiments).
 - `scripts/`
   - Operator entrypoints for status, smoke checks, and service launchers.
 - `docs/`
@@ -29,18 +40,14 @@ Purpose:
   - Rebuild headless bundle with `scripts/build_headless_bundle.sh`.
 - `model_weights/`
   - Local model checkpoints and weights.
-- `data/`
-  - Transitional/local runtime spillover (historical logs); not a canonical source path.
-  - Historical root log spillover is archived under
-    `artifacts/consolidated_archives/20260225/root_data_logs/`.
 
 ## Canonical Source-of-Truth Locations
 
 - Workflow templates:
-  - `backend/app/engine/templates/` (workflow JSON templates)
+  - `app/workflow_assets/templates/` (workflow JSON templates)
 - Workflow templates docs:
-  - `backend/app/engine/README.md`
-  - `backend/app/engine/WORKFLOWS_VERSIONS.md`
+  - `app/workflow_assets/README.md`
+  - `app/engine/WORKFLOWS_VERSIONS.md`
 - Runtime scripts:
   - `scripts/`
 - Active operator docs:
@@ -50,7 +57,11 @@ Purpose:
 
 | Area | Canonical? | Rule |
 |------|------------|------|
-| `backend/` | Yes | Edit runtime/app logic and backend-facing data docs here. |
+| `app/` | Yes | Edit runtime/app logic and backend-facing data docs here. |
+| `services/` | Yes | Edit standalone service code here. |
+| `tools/` | Yes | Edit backend Python workflow utilities here. |
+| `tests/` | Yes | Edit test suite here. |
+| `data/` | Yes | Runtime data directory (corpus, logs, experiments). |
 | `scripts/` | Yes | Edit operator entrypoints and shared shell helpers here. |
 | `docs/` | Yes | Keep operational and structural docs here (`docs/*.md`). |
 | `docs/generated/` | No | Generated/snapshot docs only; do not treat as runtime or policy SSOT. |
@@ -58,22 +69,23 @@ Purpose:
 | `artifacts/` | No | Archive/debug history only; do not treat as runtime source. |
 | `dist/` | No | Generated bundle mirror; rebuild from canonical source. |
 | `datalab_extraction/` | No (for code edits) | Corpus assets only, not an application module. |
-| `data/` | No | Transitional/local runtime output area; avoid relying on it in docs or code paths. |
 
 ## Disambiguation: `engine` vs `dist`
 
 These similarly named paths are not duplicates in ownership:
 
-- `backend/app/engine/`
+- `app/engine/`
   - Runtime engine code (DAG execution, sandbox, checkpoints, node dispatch).
-  - Workflow assets SSOT (templates, blueprint assets, workflow authoring helpers).
-  - Edit here for both runtime behavior and template/authoring updates.
-- `dist/layflow-headless/backend/app/engine/`
+- `app/workflow_assets/`
+  - Canonical workflow templates and blueprint authoring assets.
+  - Edit here for template/authoring updates.
+- `dist/layflow-headless/`
   - Generated mirror from `scripts/build_headless_bundle.sh`.
   - Do not edit directly; rebuild bundle after canonical changes.
 
 Quick rule:
-- If you are changing runtime behavior or templates/assets, edit `backend/app/engine/`.
+- If you are changing runtime behavior, edit `app/engine/`.
+- If you are changing templates/assets, edit `app/workflow_assets/`.
 - If you are in `dist/`, stop and switch to canonical paths.
 
 ## Non-Canonical / Generated Areas

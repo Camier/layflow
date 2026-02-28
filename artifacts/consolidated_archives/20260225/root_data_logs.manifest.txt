@@ -1,0 +1,2 @@
+data/logs/app.log -> artifacts/consolidated_archives/20260225/root_data_logs/app.log
+data/logs/app.log.1 -> artifacts/consolidated_archives/20260225/root_data_logs/app.log.1

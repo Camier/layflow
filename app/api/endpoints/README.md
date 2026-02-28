@@ -1,34 +1,34 @@
 # API Endpoints Guide
 
-Last updated: 2026-02-19
+Last updated: 2026-02-26
 
 Purpose:
-- Index endpoint modules under `backend/app/api/endpoints/`.
+- Index endpoint modules under `app/api/endpoints/`.
 
 ## Endpoint Modules
 
-- `backend/app/api/endpoints/base.py`
+- `app/api/endpoints/base.py`
   - Base and utility endpoints.
-- `backend/app/api/endpoints/chat.py`
+- `app/api/endpoints/chat.py`
   - Chat API entrypoints.
-- `backend/app/api/endpoints/chatflow.py`
+- `app/api/endpoints/chatflow.py`
   - Chatflow-specific endpoints.
-- `backend/app/api/endpoints/config.py`
+- `app/api/endpoints/config.py`
   - Runtime/model configuration endpoints.
-- `backend/app/api/endpoints/eval.py`
+- `app/api/endpoints/eval.py`
   - Evaluation/reporting endpoints.
-- `backend/app/api/endpoints/health.py`
+- `app/api/endpoints/health.py`
   - Health checks.
-- `backend/app/api/endpoints/knowledge_base.py`
+- `app/api/endpoints/knowledge_base.py`
   - Knowledge base and file lifecycle endpoints.
-- `backend/app/api/endpoints/sse.py`
+- `app/api/endpoints/sse.py`
   - Server-sent events streaming.
-- `backend/app/api/endpoints/thesis.py`
+- `app/api/endpoints/thesis.py`
   - Thesis-domain endpoints.
-- `backend/app/api/endpoints/workflow.py`
+- `app/api/endpoints/workflow.py`
   - Workflow execute/resume/inspect/cancel endpoints.
 
 ## Notes
 
-- Register/compose routers in `backend/app/api/router.py`.
-- Keep endpoint behavior aligned with `backend/app/api/AGENTS.md`.
+- Register/compose routers in `app/api/router.py`.
+- Keep endpoint behavior aligned with `app/api/AGENTS.md`.

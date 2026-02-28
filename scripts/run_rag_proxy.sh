@@ -22,12 +22,24 @@ set -e
 # Configuration
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-RAG_PROXY_DIR="${PROJECT_ROOT}/backend/rag_proxy"
+RAG_PROXY_DIR="${PROJECT_ROOT}/services/rag_proxy"
+if [[ ! -d "${RAG_PROXY_DIR}" ]]; then
+    # Backward-compatible fallback for legacy layout.
+    RAG_PROXY_DIR="${PROJECT_ROOT}/backend/rag_proxy"
+fi
+if [[ ! -d "${RAG_PROXY_DIR}" ]]; then
+    echo "ERROR: Could not find rag_proxy directory (checked services/ and backend/)." >&2
+    exit 1
+fi
+
+# shellcheck source=scripts/lib/env.sh
+source "${PROJECT_ROOT}/scripts/lib/env.sh"
 
 # Default values
 RAG_PROXY_PORT="${RAG_PROXY_PORT:-8088}"
 RAG_PROXY_HOST="${RAG_PROXY_HOST:-127.0.0.1}"
 LOG_LEVEL="${LOG_LEVEL:-INFO}"
+mamba_env="$(lf_default_mamba_env)"
 
 # Required defaults for external-stores mode
 export MILVUS_URI="${MILVUS_URI:-http://127.0.0.1:19530}"
@@ -52,7 +64,7 @@ echo "=========================================="
 # Check prerequisites
 check_milvus() {
     echo -n "Checking Milvus connection... "
-    if PYTHONNOUSERSITE=1 micromamba run -n layflow-ml python -c "
+    if PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" python -c "
 from pymilvus import connections, utility
 try:
     connections.connect('check', uri='${MILVUS_URI}', timeout=5)
@@ -99,7 +111,7 @@ echo ""
 cd "${RAG_PROXY_DIR}"
 
 # Run the service
-PYTHONNOUSERSITE=1 micromamba run -n layflow-ml python -m uvicorn app:app \
+PYTHONNOUSERSITE=1 micromamba run -n "${mamba_env}" python -m uvicorn app:app \
     --host "${RAG_PROXY_HOST}" \
     --port "${RAG_PROXY_PORT}" \
     --log-level "${LOG_LEVEL,,}" \

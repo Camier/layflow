@@ -19,7 +19,7 @@ Purpose:
 
 - Treat everything under `artifacts/` as non-canonical unless explicitly referenced by docs or code.
 - Keep source-of-truth runtime assets in canonical locations:
-  - `backend/app/workflows/templates/` for workflow templates
+  - `app/workflow_assets/templates/` for workflow templates
   - `scripts/` for operational entrypoints
   - `docs/` for active operator documentation
 - Keep only actively referenced artifact families in this workspace.

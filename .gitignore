@@ -16,6 +16,7 @@ venv/
 
 # Runtime logs
 *.log
+data/logs/
 backend/data/logs/
 
 # Model weights (large binary files)
@@ -23,6 +24,14 @@ model_weights/
 
 # Generated distribution mirror (rebuild on demand)
 /dist/layflow-headless/
+
+# Generated workflow run outputs (keep only docs + canonical sample bundle)
+workflow_output/**
+!workflow_output/README.md
+!workflow_output/WORKFLOWS.md
+!workflow_output/sceletium_thesis_data.json
+!workflow_output/sceletium_thesis_full.md
+!workflow_output/sceletium_thesis_outline.md
 
 # Large extracted corpora (regenerate from sources)
 datalab_extraction/
@@ -51,6 +60,12 @@ Thumbs.db
 .coverage
 pyright_output.json
 *.pyc
+
+# Stray run outputs at root (should be in workflow_output/)
+/run_output.json
+
+# DeepEval cache
+.deepeval/
 
 # Broken env var expansion artifacts
 \${qwenHome}/

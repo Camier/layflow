@@ -12,12 +12,12 @@ Handles safe evaluation of condition expressions and branch selection.
 # For detailed node specifications, see external documentation.
 
 from typing import TYPE_CHECKING, List
+import json
 
 from app.core.logging import logger
 
 # Performance monitoring
 from app.common.performance_monitoring import NodeTimingContext
-
 if TYPE_CHECKING:
     from app.engine.graph import TreeNode
     from app.engine.workflow_engine import WorkflowEngine
@@ -96,9 +96,37 @@ class ConditionHandler:
 
             # SECURITY: Enable strict builtins restriction to prevent code injection
             # Only allows safe operations on provided variables
+            # Allow len() for list/dict length checks in conditions
+            
+            import json as _json
+            
+            def _safe_get(obj, key, default=None):
+                """Safely get attribute/key from dict-like or JSON string objects."""
+                # Parse JSON strings to dict
+                if isinstance(obj, str):
+                    try:
+                        obj = _json.loads(obj)
+                    except (json.JSONDecodeError, ValueError):
+                        return default
+                
+                if isinstance(obj, dict):
+                    return obj.get(key, default)
+                return default
+            
+            def _safe_len(obj):
+                """Get length of list/dict, parsing JSON strings if needed."""
+                if isinstance(obj, str):
+                    try:
+                        obj = _json.loads(obj)
+                    except (json.JSONDecodeError, ValueError):
+                        return 0
+                if isinstance(obj, (list, dict, str)):
+                    return len(obj)
+                return 0
+            
             return eval(
                 expr,
-                {"__builtins__": {}},  # SECURITY: Disable all built-in functions
+                {"__builtins__": {"len": _safe_len}},  # SECURITY: Only safe len() allowed
                 {
                     k: _coerce_value(v) for k, v in self.engine.global_variables.items()
                 },  # Expose context to expression

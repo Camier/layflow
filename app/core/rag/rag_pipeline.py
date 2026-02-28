@@ -101,6 +101,8 @@ async def maybe_cache_get(
     query: str,
     redis_client: Any,
     embedding_provider: Any,
+    *,
+    cache_scope: str = "",
 ) -> list[dict[str, Any]] | None:
     """Check the semantic query cache.  Returns None on miss or if disabled."""
     cache_enabled = bool(getattr(settings, "rag_cache_enabled", False))
@@ -115,6 +117,8 @@ async def maybe_cache_get(
             embedding_provider=embedding_provider,
             similarity_threshold=threshold,
         )
+        if cache_scope:
+            return await cache.get_scoped(query, scope=cache_scope)
         return await cache.get(query)
     except Exception as exc:
         logger.debug(f"rag_pipeline: cache get failed: {exc}")
@@ -126,6 +130,8 @@ async def maybe_cache_set(
     results: list[dict[str, Any]],
     redis_client: Any,
     embedding_provider: Any,
+    *,
+    cache_scope: str = "",
 ) -> None:
     """Store results in the semantic query cache if enabled."""
     cache_enabled = bool(getattr(settings, "rag_cache_enabled", False))
@@ -142,6 +148,9 @@ async def maybe_cache_set(
             similarity_threshold=threshold,
             default_ttl=ttl,
         )
+        if cache_scope:
+            await cache.set_scoped(query, results, scope=cache_scope)
+            return
         await cache.set(query, results)
     except Exception as exc:
         logger.debug(f"rag_pipeline: cache set failed: {exc}")

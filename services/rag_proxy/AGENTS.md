@@ -5,8 +5,8 @@ Small FastAPI service exposing a workflow-friendly `/rag` HTTP endpoint while de
 ## WHERE TO LOOK
 | Task | Location | Notes |
 |------|----------|-------|
-| Service entrypoint | `backend/rag_proxy/app.py` | Includes usage string + env var contract.
-| Dependencies | `backend/rag_proxy/requirements.txt` | Assumes a micromamba env in some deployments.
+| Service entrypoint | `services/rag_proxy/app.py` | Includes usage string + env var contract. |
+| Dependencies | `services/rag_proxy/requirements.txt` | Assumes a micromamba env in some deployments. |
 
 ## CONFIG (ENV VARS)
 - `MILVUS_URI` (default `http://127.0.0.1:19530`)
@@ -17,6 +17,6 @@ Small FastAPI service exposing a workflow-friendly `/rag` HTTP endpoint while de
 
 ## COMMANDS
 ```bash
-cd backend/rag_proxy
+cd services/rag_proxy
 PYTHONNOUSERSITE=1 uvicorn app:app --host 127.0.0.1 --port 8088
 ```

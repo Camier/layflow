@@ -17,11 +17,18 @@ from typing import Any
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
-BACKEND_DIR = REPO_ROOT / "backend"
-if str(BACKEND_DIR) not in sys.path:
-    sys.path.insert(0, str(BACKEND_DIR))
+for candidate in (REPO_ROOT, REPO_ROOT / "backend"):
+    if (candidate / "app").is_dir():
+        if str(candidate) not in sys.path:
+            sys.path.insert(0, str(candidate))
+        break
 
 from app.eval.gate import DEFAULT_THRESHOLDS_PATH, EvalGateResult, run_eval_gate
+
+try:
+    DEFAULT_THRESHOLDS_DISPLAY = str(DEFAULT_THRESHOLDS_PATH.relative_to(REPO_ROOT))
+except ValueError:
+    DEFAULT_THRESHOLDS_DISPLAY = str(DEFAULT_THRESHOLDS_PATH)
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -35,8 +42,8 @@ def _build_parser() -> argparse.ArgumentParser:
             "  PYTHONNOUSERSITE=1 python scripts/eval_gate.py "
             "--dataset-id <dataset-id> --stage production\n\n"
             "Threshold scope:\n"
-            "  This command enforces retrieval thresholds from "
-            "'backend/app/eval/config/thresholds.yaml' (plus stage overrides)."
+            f"  This command enforces retrieval thresholds from "
+            f"'{DEFAULT_THRESHOLDS_DISPLAY}' (plus stage overrides)."
         ),
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )

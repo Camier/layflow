@@ -1,19 +1,19 @@
 # RAG Proxy Guide
 
-Last updated: 2026-02-19
+Last updated: 2026-02-26
 
 Purpose:
 - Document the lightweight proxy service used by workflows for retrieval.
 
 ## Service
 
-- Entrypoint: `backend/rag_proxy/app.py`
+- Entrypoint: `services/rag_proxy/app.py`
 - Endpoint: `POST /rag` (workflow-facing retrieval request)
 
 ## Run
 
 ```bash
-cd backend/rag_proxy
+cd services/rag_proxy
 PYTHONNOUSERSITE=1 uvicorn app:app --host 127.0.0.1 --port 8088
 ```
 
@@ -29,4 +29,4 @@ PYTHONNOUSERSITE=1 uvicorn app:app --host 127.0.0.1 --port 8088
 
 ## Related
 
-- `backend/rag_proxy/AGENTS.md`
+- `services/rag_proxy/AGENTS.md`

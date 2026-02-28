@@ -14,14 +14,14 @@
 | `AGENTS.md` | Root + backend/ | Agent instructions, repo structure |
 | `README.md` | Root | High-level overview |
 | `backend/tests/README.md` | backend/tests/ | Test instructions |
-| Template README | `app/engine/templates/README.md` | Template documentation |
+| Template README | `app/workflow_assets/templates/README.md` | Template documentation |
 
 ### 1.2 Key Documentation Claims
 
 From `AGENTS.md`:
 - Workflow engine at `app/workflow/` (actually `app/engine/`)
-- Templates at `app/workflows/templates/` (actually `app/engine/templates/`)
-- RAG at `app/rag/`
+- Templates at `app/workflows/templates/` (actually `app/workflow_assets/templates/`)
+- RAG at `app/retrieval/` and `app/core/rag/`
 - "Never modify experimental/ code nodes directly"
 
 ---
@@ -33,7 +33,7 @@ From `AGENTS.md`:
 | Doc Claim | Actual Location | Status |
 |-----------|-----------------|--------|
 | `backend/app/workflow/` | `backend/app/engine/` | ⚠️ **Path differs** |
-| `backend/app/workflows/templates/` | `backend/app/engine/templates/` | ⚠️ **Path differs** |
+| `backend/app/workflows/templates/` | `backend/app/workflow_assets/templates/` | ⚠️ **Path differs** |
 | `backend/app/workflow/graph.py` | `backend/app/engine/graph.py` | ⚠️ **Path differs** |
 | `backend/app/workflow/workflow_engine.py` | `backend/app/engine/workflow_engine.py` | ⚠️ **Path differs** |
 
@@ -81,7 +81,7 @@ From `AGENTS.md`:
 **Recommendation**: Update AGENTS.md to reflect actual structure:
 ```
 app/engine/          # Workflow engine (graph, engine, sandbox, llm_service)
-app/engine/templates/  # Workflow templates (SSOT)
+app/workflow_assets/templates/  # Workflow templates (SSOT)
 ```
 
 ### 3.2 Missing Documentation
@@ -183,7 +183,7 @@ app/engine/templates/  # Workflow templates (SSOT)
 
 ### 7.3 Low Priority
 
-1. Add `app/engine/templates/README.md` with template versioning
+1. Add `app/workflow_assets/templates/README.md` with template versioning
 2. Document MCP tool configuration format
 3. Add migration guide for path changes
 

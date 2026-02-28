@@ -1,6 +1,9 @@
 # Refine Loops Specification (Coverage + Sequencing)
 
-This document specifies the refinement extensions added in `workflow_v5_CONFIGURED_FIXED_REFINED.json`.
+This document specifies refinement extensions originally prototyped in a legacy
+`workflow_v5_CONFIGURED_FIXED_REFINED.json` branch. That branch was removed from
+the active runtime template set; use canonical templates under
+`app/workflow_assets/templates/` for execution.
 
 ## Goals
 

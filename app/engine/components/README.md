@@ -59,4 +59,4 @@ WorkflowEngine
 
 - Components receive engine reference for access to shared state
 - All handlers are designed to be testable in isolation
-- Keep component changes aligned with `backend/app/engine/workflow_engine.py`
+- Keep component changes aligned with `app/engine/workflow_engine.py`

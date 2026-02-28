@@ -173,6 +173,23 @@ class WorkflowLLMService:
         return parsed_objects
 
     @staticmethod
+    def _resolve_templates_in_value(value: Any, variables: Dict[str, Any]) -> Any:
+        """Recursively resolve {{var}} templates in dict/list/string values."""
+        if isinstance(value, str):
+            return replace_template(value, variables)
+        if isinstance(value, list):
+            return [
+                WorkflowLLMService._resolve_templates_in_value(item, variables)
+                for item in value
+            ]
+        if isinstance(value, dict):
+            return {
+                key: WorkflowLLMService._resolve_templates_in_value(item, variables)
+                for key, item in value.items()
+            }
+        return value
+
+    @staticmethod
     def _looks_like_provider_transport_error(text: str) -> bool:
         if not text:
             return False
@@ -423,6 +440,11 @@ class WorkflowLLMService:
 
             vlm_input = replace_template(vlm_input, global_variables)
             system_prompt = replace_template(node.data["prompt"], global_variables)
+            model_config = self._resolve_templates_in_value(
+                node.data.get("modelConfig", {}), global_variables
+            )
+            if not isinstance(model_config, dict):
+                model_config = {}
 
             ##### mcp section #####
             mcp_tools_for_call = {}
@@ -467,7 +489,7 @@ Here is the JSON function list: {json.dumps(mcp_tools_for_call)}"""
                 # 获取流式生成器（使用带熔断和重试的LLM调用）
                 mcp_stream_generator = await self._llm_call_with_retry(
                     user_message_content=mcp_user_message,
-                    model_config=node.data["modelConfig"],
+                    model_config=model_config,
                     message_id=message_id,
                     system_prompt=mcp_prompt,
                     save_to_db=False,
@@ -579,7 +601,7 @@ Here is the JSON function list: {json.dumps(mcp_tools_for_call)}"""
             # 获取流式生成器（使用带熔断和重试的LLM调用）
             stream_generator = await self._llm_call_with_retry(
                 user_message_content=user_message_obj,
-                model_config=node.data["modelConfig"],
+                model_config=model_config,
                 message_id=message_id,
                 system_prompt=system_prompt,
                 save_to_db=True if node.data["isChatflowOutput"] else False,
@@ -611,7 +633,7 @@ Here is the JSON function list: {json.dumps(mcp_tools_for_call)}"""
                 )
                 retry_stream_generator = await self._llm_call_with_retry(
                     user_message_content=user_message_obj,
-                    model_config=node.data["modelConfig"],
+                    model_config=model_config,
                     message_id=message_id,
                     system_prompt=system_prompt,
                     save_to_db=True if node.data["isChatflowOutput"] else False,
@@ -649,7 +671,7 @@ Here is the JSON function list: {json.dumps(mcp_tools_for_call)}"""
                 )
                 retry_stream_generator = await self._llm_call_with_retry(
                     user_message_content=user_message_obj,
-                    model_config=node.data["modelConfig"],
+                    model_config=model_config,
                     message_id=message_id,
                     system_prompt=system_prompt,
                     save_to_db=True if node.data["isChatflowOutput"] else False,
@@ -694,7 +716,7 @@ Here is the JSON function list: {json.dumps(mcp_tools_for_call)}"""
                 if strict_obj is None:
                     strict_obj = await self._attempt_json_repair_with_llm(
                         node=node,
-                        model_config=node.data.get("modelConfig", {}),
+                        model_config=model_config,
                         required_keys=required_keys,
                         raw_text=full_response_json,
                         user_image_urls=user_image_urls,
@@ -716,7 +738,7 @@ Here is the JSON function list: {json.dumps(mcp_tools_for_call)}"""
                     # One more repair pass with explicit key requirement.
                     repaired_with_keys = await self._attempt_json_repair_with_llm(
                         node=node,
-                        model_config=node.data.get("modelConfig", {}),
+                        model_config=model_config,
                         required_keys=required_keys,
                         raw_text=full_response_json,
                         user_image_urls=user_image_urls,

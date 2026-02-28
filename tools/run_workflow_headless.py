@@ -75,10 +75,14 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
 
     Optional envs:
     - `LITELLM_PROXY_URL` (preferred)
+    - `LLM1` (alias for LiteLLM proxy URL)
     - `OPENAI_API_BASE` (fallback proxy URL)
     - `LITELLM_API_KEY` (fallback: LITELLM_MASTER_KEY, then OPENAI_API_KEY)
-    - `LITELLM_MODEL_MAP_JSON` (JSON object: old_model_name -> new_model_name)
     - `LAYFLOW_FORCE_NON_STREAM=1` (force non-stream completion mode for VLM nodes)
+
+    Important:
+    - This function does not rewrite `model_name`.
+    - Model names should be set in workflow variables (templated `modelConfig`).
     """
 
     # Try to import settings for fallback values
@@ -102,7 +106,10 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
 
     # Get proxy URL from env or settings
     litellm_url = (
-        os.getenv("LITELLM_PROXY_URL") or os.getenv("OPENAI_API_BASE") or ""
+        os.getenv("LITELLM_PROXY_URL")
+        or os.getenv("LLM1")
+        or os.getenv("OPENAI_API_BASE")
+        or ""
     ).strip()
     if not litellm_url and has_settings and settings.litellm_proxy_url:
         litellm_url = settings.litellm_proxy_url.strip()
@@ -128,30 +135,6 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
         litellm_api_key = settings.litellm_master_key.strip()
 
     force_non_stream = _as_bool(os.getenv("LAYFLOW_FORCE_NON_STREAM"))
-
-    model_map: dict[str, str] = {
-        "deepseek-chat": "minimax/minimax-m2.5",
-        "deepseek-reasoner": "minimax/minimax-m2.5",
-        "kimi-coding": "minimax/minimax-m2.5",
-        "cliproxy/kimi-coding": "minimax/minimax-m2.5",
-        "zai-glm-5-coding": "minimax/minimax-m2.5",
-        "minimax/chat-elite": "minimax/minimax-m2.5",
-    }
-    raw_map = (os.getenv("LITELLM_MODEL_MAP_JSON") or "").strip()
-    if raw_map:
-        try:
-            decoded = json.loads(raw_map)
-            if isinstance(decoded, dict):
-                model_map.update(
-                    {
-                        str(k): str(v)
-                        for k, v in decoded.items()
-                        if str(k).strip() and str(v).strip()
-                    }
-                )
-        except Exception:
-            pass
-
     nodes = workflow.get("nodes")
     if not isinstance(nodes, list):
         return
@@ -175,10 +158,6 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
             model_cfg["api_key"] = litellm_api_key
         if force_non_stream:
             model_cfg["force_non_stream"] = True
-
-        current_model = model_cfg.get("model_name")
-        if isinstance(current_model, str) and current_model in model_map:
-            model_cfg["model_name"] = model_map[current_model]
 
 
 async def _validate_only(

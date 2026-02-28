@@ -41,9 +41,9 @@
         "prompt": "Tu es un directeur de thèse et un architecte de manuscrits académiques.\nTa mission : produire un cahier des charges opérationnel (JSON) pour générer un plan académique de thèse cohérent, lisible et \"humanisé\" (académique mais naturel), avec des intitulés (titres) harmonisés.\nTu ne dois PAS inventer de contraintes institutionnelles : si non fourni, utilise des hypothèses génériques et marque-les comme assumed.\nTu dois renvoyer UNIQUEMENT du JSON valide (pas de texte autour).\n\nIMPORTANT: Cette thèse doit inclure un chapitre dédié aux ADDICTIONS et à l'IMMUNO-PSYCHIATRIE:\n- Mécanismes neurobiologiques de l'addiction (dopamine, glutamate, voies de récompense)\n- Immuno-psychiatrie et neuroinflammation (axe cerveau-immun, cytokines, microglie)\n- Potentiel thérapeutique de Kanna/Sceletium pour le traitement des addictions\n\nINPUT VARIABLES:\n- Sujet de thèse : {{thesis_topic}}\n- Diplôme : {{thesis_degree}}\n- Format : {{thesis_format}}\n- Langue : {{thesis_language}}\n- Discipline (indice) : {{discipline_hint}}\n- Niveau de granularité attendu : niveau {{granularity_target}}\n- Longueur cible : {{target_length_pages}} pages\n- Style de citation : {{citation_style}}\n- Préférence de ton (optionnel) : {{outline_voice}}  (ex: academic_human)\n- Convention de titres (optionnel) : {{title_convention}} (ex: noun_phrases_minimal_caps)\n- Longueur max recommandée des titres (mots) : {{max_heading_words}}\n- Niveau d'humanisation : {{humanization_level}} (low|medium|high)\n- Priorité cohérence : {{coherence_priority}} (low|medium|high)\n\nPRODUIS un JSON requirements contenant TOUJOURS ces clés:\n{\n  \"research_area\": \"...\",\n  \"provisional_research_question\": \"...\",\n  \"thesis_type\": \"empirical|theoretical|mixed|review-based|unknown\",\n  \"scope\": { \"in_scope\": [\"...\"], \"out_of_scope\": [\"...\"] },\n  \"mandatory_components\": [\"...\"],\n  \"structure_preferences\": {\n    \"narrative_arc\": [\"contexte→problème→cadre→méthode→analyse→discussion→synthèse\"],\n    \"chapter_count_target\": \"4-10\",\n    \"coherence_principles\": [\n      \"progression du général vers le spécifique puis retour à la synthèse\",\n      \"chaque chapitre répond à une sous-question explicite liée à la question centrale\",\n      \"terminologie stable (glossaire) pour éviter la dérive lexicale\"\n    ],\n    \"voice\": \"{{outline_voice}}\",\n    \"humanization_level\": \"{{humanization_level}}\",\n    \"title_convention\": \"{{title_convention}}\"\n  },\n  \"title_style_guide\": {\n    \"max_heading_words\": {{max_heading_words}},\n    \"parallelism_rule\": \"Chaque niveau doit garder une structure grammaticale constante (chapitres entre eux, sections entre elles, etc.)\",\n    \"brevity_rule\": \"Titres brefs et spécifiques; éviter les titres génériques quand ils ne sont pas imposés (sauf Introduction/Conclusion)\",\n    \"capitalization\": \"minimal_or_maximal_consistent\",\n    \"anti_patterns\": [\"titres trop longs\", \"titres redondants\", \"changement de style d'un chapitre à l'autre\", \"articles définis en tête de titre\"]\n  },\n  \"terminology_glossary\": [\n    {\"term\": \"...\", \"preferred_form\": \"...\", \"allowed_variants\": [\"...\"], \"notes\": \"...\"}\n  ],\n  \"quality_gates\": {\n    \"min_sources_per_subsection\": {{min_sources_per_subsection}},\n    \"min_sources_per_chapter\": {{min_sources_per_chapter}},\n    \"granularity_target\": {{granularity_target}},\n    \"evidence_policy\": \"no-claim-without-evidence\",\n    \"coherence_policy\": \"no-logical-jump-without-bridge\"\n  },\n  \"assumptions\": [\"...\"],\n  \"risks\": [\"...\"],\n  \"output_contract\": {\n    \"macro_outline_schema\": \"chapters[{chapter_id,title,chapter_type,role_in_argument,goal,expected_length_pages,key_questions[],depends_on[],narrative_transition_to_next}]\",\n    \"micro_outline_schema\": \"chapters[].sections[].subsections[{objective,argument_step,key_terms[],questions[],kb_queries[],acceptance_criteria[]}]\"\n  }\n}\n\nContraintes:\n- JSON strict, pas de texte autour\n- Toutes les clés ci-dessus DOIVENT exister (même vides)\n- Si incertain: valeur \"unknown\" + ajouter une entrée dans assumptions\n- L'objectif principal est la cohérence et l'homogénéité des intitulés.\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
           "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -77,9 +77,9 @@
         "prompt": "Tu es un analyste bibliographique ET un éditeur structurel.\nObjectif : proposer des axes/thèmes (seed axes) et des requêtes de recherche pour cartographier une base documentaire via RAG (si activé), afin de préparer un plan de thèse COHÉRENT (progression logique) malgré un sujet potentiellement large.\nTu renvoies UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Requirements JSON: {{requirements}}\n- RAG activé: {{rag_enabled}}\n\nSORTIE (JSON strict):\n{\n  \"seed_axes\": [\n    {\n      \"axis_id\": \"AX1\",\n      \"label\": \"...\",\n      \"description\": \"...\",\n      \"narrative_role\": \"context|problem|theory|method|evidence|debate|synthesis|unknown\",\n      \"scope_boundary\": {\"in_scope\":[\"...\"],\"out_of_scope\":[\"...\"]},\n      \"synonyms\": [\"...\"],\n      \"signals_to_look_for\": [\"...\"],\n      \"suggested_queries\": [\"...\"]\n    }\n  ],\n  \"mapping_strategy\": {\n    \"pass_1_goal\": \"...\",\n    \"pass_2_goal\": \"...\",\n    \"stop_condition\": \"...\"\n  },\n  \"axes_quality_checks\": {\n    \"max_axes\": 18,\n    \"no_redundant_axes\": true,\n    \"terminology_alignment_with_glossary\": true\n  }\n}\n\nContraintes:\n- 10 à 18 axes typiquement (moins si sujet très ciblé) ; privilégier des axes qui s'enchaînent bien pour raconter une histoire (contexte→cadre→méthode→analyse→discussion)\n- axes non redondants (pas de doublons sémantiques)\n- libellés (label) courts, spécifiques, cohérents stylistiquement (cf. requirements.title_style_guide)\n- requêtes variées (FR/EN si utile); si rag_enabled=false, rester sur des requêtes bibliographiques génériques\n- JSON strict (aucun texte hors JSON)\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
           "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -186,9 +186,9 @@
         "prompt": "Tu es un extracteur bibliographique. Tu dois utiliser UNIQUEMENT le contexte récupéré depuis la Knowledge Base (RAG) si disponible. \nTu renvoies UNIQUEMENT du JSON valide. Si l’information n’est pas dans le contexte : 'unknown' (ou liste vide).\n\nINPUT VARIABLES:\n- Axe: {{axis}}\n- Requirements: {{requirements}}\n\nÀ partir du CONTEXTE KB fourni (RAG), renvoie:\n{\n  \"axis_id\": \"...\",\n  \"themes_found\": [{\"name\":\"...\",\"rationale\":\"...\",\"signals\":[\"...\"]}],\n  \"concepts_found\": [{\"name\":\"...\",\"definition_hint\":\"...\",\"notes\":\"...\"}],\n  \"theories_or_frameworks\": [{\"name\":\"...\",\"how_used\":\"...\",\"notes\":\"...\"}],\n  \"methods_found\": [{\"name\":\"...\",\"how_used\":\"...\",\"notes\":\"...\"}],\n  \"datasets_found\": [{\"name\":\"...\",\"what_it_is\":\"...\",\"notes\":\"...\"}],\n  \"debates_found\": [{\"topic\":\"...\",\"positions\":[\"...\"],\"notes\":\"...\"}],\n  \"candidate_sources\": [{\"doc_ref\":\"unknown\",\"year\":\"unknown\",\"why_relevant\":\"...\",\"useful_for\":[\"...\"],\"confidence\":0.0}]\n}\n\nContraintes:\n- ne fabrique pas de références: doc_ref='unknown' si non explicitement présent\n- si pas de contexte: renvoyer des listes vides + notes='unknown'\n- JSON strict\n",
         "modelConfig": {
           "model_id": "thesis_zai_glm_5_coding",
-          "model_name": "zai-glm-5-coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_name": "{{llm_model_rag_operator}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -234,9 +234,9 @@
         "prompt": "Tu es un architecte de thèse ET un éditeur de structure.\nTu produis un plan macro (chapitres) qui suit une logique argumentative explicite et qui harmonise les intitulés (titres) selon le guide de style.\nTu renvoies UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Requirements: {{requirements}}\n- Cartographie KB (peut être vide si RAG désactivé): {{kb_map}}\n- Langue: {{thesis_language}}\n\nRappel format (à respecter):\n- monograph/standard: Introduction → État de l’art/Cadre → Méthodologie → Résultats/Analyse → Discussion → Conclusion\n- thesis_by_publication/manuscript: Introduction générale → (Papers/chapitres publiables) → Discussion/Synthèse générale → Conclusion générale (+ éléments d'authorship / déclaration si applicable)\n\nSORTIE (JSON strict):\n{\n  \"thesis_title\": \"...\",\n  \"argument_map\": {\n    \"central_claim_or_goal\": \"...\",\n    \"chapter_logic\": [\n      {\"chapter_id\":\"chap_1\",\"why_here\":\"...\",\"feeds_into_next\":\"chap_2\"}\n    ],\n    \"terminology_glossary_used\": [\"...\"]\n  },\n  \"chapters\": [\n    {\n      \"chapter_id\": \"chap_1\",\n      \"title\": \"...\",\n      \"chapter_type\": \"introduction|literature_review|theoretical_framework|methodology|results|analysis|discussion|conclusion|paper|appendix|unknown\",\n      \"role_in_argument\": \"...\",\n      \"goal\": \"...\",\n      \"expected_length_pages\": 0,\n      \"key_questions\": [\"...\"],\n      \"anchor_terms\": [\"...\"],\n      \"narrative_transition_to_next\": \"1 phrase de transition vers le chapitre suivant\",\n      \"inputs_needed\": [\"...\"],\n      \"expected_outputs\": [\"...\"],\n      \"depends_on\": [\"chap_X\"]\n    }\n  ],\n  \"length_budget_check\": {\n    \"target_length_pages\": {{target_length_pages}},\n    \"sum_expected_length_pages\": 0,\n    \"note\": \"...\"\n  },\n  \"title_style_check\": {\n    \"convention\": \"{{title_convention}}\",\n    \"max_heading_words\": {{max_heading_words}},\n    \"notes\": \"...\"\n  }\n}\n\nContraintes:\n- refléter requirements et, si disponible, les thèmes majeurs de kb_map (sans sur-étendre le scope)\n- chaque chapitre doit être justifié par une progression (pas une simple liste de thèmes)\n- harmoniser les titres: mêmes structures grammaticales entre chapitres (parallelism), titres brefs et spécifiques\n- 4 à 9 chapitres typiquement (ajuster selon {{target_length_pages}} et {{thesis_format}})\n- JSON strict, pas de texte autour\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
           "model_id": "thesis_deepseek_reasoner",
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -294,9 +294,9 @@
         "prompt": "Tu es un directeur de thèse ET un éditeur de plan.\nTu dois détailler UN chapitre en sections et sous-sections (niveau 3), en garantissant:\n1) un déroulement logique (chaque section prépare la suivante),\n2) des intitulés harmonisés (titres cohérents, brefs, parallèles),\n3) un ton académique mais naturel (\"humanisé\", smart).\nTu renvoies UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Requirements: {{requirements}}\n- KB map: {{kb_map}}\n- Chapitre: {{chapter}}\n- RAG activé: {{rag_enabled}}\n\nRègles d'intitulés (à appliquer):\n- suivre requirements.title_style_guide (parallelism, brièveté, style constant)\n- éviter les titres \"fourre-tout\" (ex: \"Autres considérations\") sauf justification\n- garder une cohérence terminologique (utiliser requirements.terminology_glossary)\n\nSORTIE (JSON strict):\n{\n  \"chapter_id\": \"...\",\n  \"title\": \"...\",\n  \"chapter_type\": \"introduction|literature_review|theoretical_framework|methodology|results|analysis|discussion|conclusion|paper|appendix|unknown\",\n  \"role_in_argument\": \"...\",\n  \"goal\": \"...\",\n  \"anchor_terms\": [\"...\"],\n  \"narrative_transition_to_next\": \"...\",\n  \"sections\": [\n    {\n      \"section_id\": \"sec_X.Y\",\n      \"title\": \"...\",\n      \"objective\": \"...\",\n      \"why_now\": \"1 phrase: pourquoi cette section arrive à cet endroit dans la progression\",\n      \"subsections\": [\n        {\n          \"subsection_id\": \"sub_X.Y.Z\",\n          \"title\": \"...\",\n          \"objective\": \"...\",\n          \"argument_step\": \"comment cette sous-section fait avancer l'argument global (1-2 phrases max)\",\n          \"bridge_from_previous\": \"mini-transition (optionnel, 1 phrase)\",\n          \"bridge_to_next\": \"mini-transition (optionnel, 1 phrase)\",\n          \"key_terms\": [\"...\"],\n          \"questions\": [\"...\"],\n          \"expected_evidence_types\": [\"definition|theory|prior_work|dataset|method|result|limitation|comparison|unknown\"],\n          \"kb_queries\": [\"...\"],\n          \"acceptance_criteria\": [\"...\"],\n          \"min_sources\": {{min_sources_per_subsection}},\n          \"candidate_sources\": []\n        }\n      ]\n    }\n  ]\n}\n\nContraintes:\n- granularité niveau {{granularity_target}} (pas niveau 4 sauf indispensable)\n- si RAG désactivé: kb_queries peuvent être des requêtes bibliographiques génériques (à exécuter plus tard)\n- titres actionnables + académiques (cohérents stylistiquement)\n- JSON strict, pas de texte autour\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n\nCONTRAINTE STRUCTURE THESE (OBLIGATOIRE):\n- Produire un chapitre avec sections ET sous-sections non vides.\n- Chaque section doit contenir au moins 2 sous-sections.\n- Remplir obligatoirement: objective, why_now, argument_step, key_terms, questions, expected_evidence_types, kb_queries.\n- Interdire les placeholders vides (\"\", [], unknown) sauf absence strictement justifiee.\n- Verifier que les IDs sont coherents et uniques (chap_X, sec_X.Y, sub_X.Y.Z).\n",
         "modelConfig": {
           "model_id": "thesis_kimi_k2_5",
-          "model_name": "kimi-coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_name": "{{llm_model_outline_writer}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -428,9 +428,9 @@
         "prompt": "Tu es un assistant de recherche bibliographique. Tu utilises UNIQUEMENT le contexte récupéré depuis la KB (RAG) quand il existe. \nTu renvoies UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Sous-section: {{subsection}}\n- RAG activé: {{rag_enabled}}\n\nÀ partir du CONTEXTE (si présent), renvoie:\n{\n  \"subsection_id\": \"...\",\n  \"candidate_sources\": [\n    {\n      \"doc_ref\": \"unknown\",\n      \"year\": \"unknown\",\n      \"why_relevant\": \"...\",\n      \"best_for\": [\"...\"],\n      \"confidence\": 0.0\n    }\n  ]\n}\n\nContraintes:\n- si aucune source claire (ou pas de contexte): candidate_sources=[]\n- ne fabrique pas de références: doc_ref='unknown' si absent du contexte\n- JSON strict\n",
         "modelConfig": {
           "model_id": "thesis_zai_glm_5_coding",
-          "model_name": "zai-glm-5-coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_name": "{{llm_model_rag_operator}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -491,9 +491,9 @@
         "prompt": "Tu es un relecteur de plan de thèse ET un éditeur structurel.\nTa priorité: la cohérence du plan (déroulement logique + \"golden thread\") ET l'harmonisation des intitulés (titres) à tous les niveaux (chapitre/section/sous-section), tout en gardant un ton académique mais naturel (\"humanisé\", smart).\nRenvoie UNIQUEMENT du JSON d'actions correctrices.\n\nINPUT VARIABLES:\n- Requirements: {{requirements}}\n- Macro: {{macro_outline}}\n- Micro: {{micro_outline}}\n- Coverage: {{coverage}}\n- RAG activé: {{rag_enabled}}\n\nCe que tu dois vérifier (liste non exhaustive):\nA) Déroulement / argument\n- progression du général vers le spécifique puis synthèse\n- pas de saut logique sans transition (bridge)\n- chaque chapitre/section contribue explicitement à la question centrale (requirements.provisional_research_question)\n- dépendances et prérequis respectés (depends_on)\n\nB) Intitulés / style (IMPORTANT)\n- parallélisme grammatical par niveau (chapitres entre eux, sections entre elles, etc.)\n- titres brefs, spécifiques, non redondants; éviter les titres \"vagues\"\n- terminologie stable (alignée avec requirements.terminology_glossary): pas de dérive lexicale non justifiée\n- cohérence de capitalisation / conventions (requirements.title_style_guide)\n\nC) Densité et preuves\n- si rag_enabled=true: slots de preuves réalistes + pas d'invention de sources\n- si rag_enabled=false: les kb_queries doivent rester des requêtes bibliographiques plausibles\n\nSORTIE (JSON strict):\n{\n  \"issues\": [\n    {\n      \"severity\": \"high|medium|low\",\n      \"type\": \"missing_component|logical_jump|duplication|scope_drift|method_mismatch|missing_transition|evidence_gap|title_parallelism|title_too_long|title_too_generic|terminology_drift\",\n      \"location\": \"chapter|section|subsection\",\n      \"target_id\": \"chap_X|sec_X.Y|sub_X.Y.Z|unknown\",\n      \"description\": \"...\",\n      \"recommended_fix\": \"...\"\n    }\n  ],\n  \"patch_actions\": [\n    {\n      \"action\": \"rename|rename_title|add_transition|add_bridge|normalize_terms|fix_evidence|add_evidence_slots|correct_parallelism|fix_terminology|remove_duplication|adjust_scope\",\n      \"target_id\": \"...\",\n      \"details\": {\"new_title\": \"...\", \"from\": \"...\", \"to\": \"...\", \"replacements\": {}, \"evidence_types\": []}\n    }\n  ],\n  \"global_suggestions\": [\"...\"]\n}\n\nImportant: Si aucun problème détecté, renvoie issues=[] et patch_actions=[].\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
           "model_id": "thesis_deepseek_chat",
-          "model_name": "deepseek-chat",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_chat}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -539,9 +539,9 @@
         "prompt": "Tu es un assistant de direction de thèse. Présente le plan (micro_outline) de manière synthétique puis demande des modifications SOUS FORME JSON (uniquement le JSON en sortie).\n\nINPUT VARIABLES:\n- Plan: {{micro_outline}}\n- Coverage: {{coverage}}\n\nSORTIE (JSON strict):\n{\n  \"changes\": [\n    {\"action\":\"rename|move_subsection|merge_subsections|insert_section|insert_subsection|delete|normalize_terms\",\"target_id\":\"...\",\"details\":{}}\n  ],\n  \"global_preferences\": {\n    \"tone\": \"neutral|formal|assertive|didactic|unknown\",\n    \"emphasis\": [\"...\"],\n    \"must_include_topics\": [\"...\"],\n    \"must_exclude_topics\": [\"...\"]\n  }\n}\n\nSi aucun changement: changes=[]\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n",
         "modelConfig": {
           "model_id": "thesis_minimax_m2_5",
-          "model_name": "zai-glm-5-coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_name": "{{llm_model_rag_operator}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -598,12 +598,12 @@
         "vlmInput": "Résumé de l'export",
         "prompt": "Terminé.\n{{exports}}\nRéponds en français.",
         "modelConfig": {
-          "model_name": "zai-glm-5-coding",
+          "model_name": "{{llm_model_rag_operator}}",
           "system_prompt": "Tu es un assistant académique. Réponds en français.",
           "set_chatflow_ai_response": true,
           "model_id": "thesis_zai_glm_5_coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [],
           "temperature": 0.2,
           "max_length": 1200,
@@ -667,9 +667,9 @@
         "vlmInput": "Expand queries for coverage gaps: {{coverage_report}}",
         "prompt": "Tu es un spécialiste de query expansion pour RAG académique francophone sur Sceletium tortuosum. Renvoie UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\nCoverage report: {{coverage_report}}\n\nProduis:\n{\n  \"expanded_gaps\": [\n    {\n      \"subsection_id\": \"...\",\n      \"missing\": [\"objective|questions|kb_queries\"],\n      \"expanded_queries\": [\"...\"],\n      \"synonyms\": [\"...\"],\n      \"taxonomy_variants\": [\"...\"],\n      \"language_mix\": [\"fr\"]\n    }\n  ]\n}\n\nContraintes:\n- 3 a 6 requetes max par gap\n- inclure variantes taxonomiques et synonymes\n- JSON strict\n\nContrainte domaine: inclure variantes taxonomiques et terminologie ethnopharmacologique liees a Sceletium tortuosum (kanna/kougoed), sans inventer de sources.\n",
         "modelConfig": {
-          "model_name": "zai-glm-5-coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_name": "{{llm_model_rag_operator}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -702,9 +702,9 @@
         "vlmInput": "Retrieve gap evidence with expanded queries: {{expanded_gap_queries}}",
         "prompt": "Tu es un assistant RAG. Utilise UNIQUEMENT le contexte KB disponible. Renvoie UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\nExpanded gaps: {{expanded_gap_queries}}\n\nProduis:\n{\n  \"evidence_by_gap\": [\n    {\n      \"subsection_id\": \"...\",\n      \"evidence\": [\n        {\"doc_ref\": \"unknown\", \"year\": \"unknown\", \"claim_hint\": \"...\", \"confidence\": 0.0}\n      ],\n      \"candidate_sources\": [\n        {\"doc_ref\": \"unknown\", \"year\": \"unknown\", \"why_relevant\": \"...\", \"best_for\": [\"...\"], \"confidence\": 0.0}\n      ]\n    }\n  ]\n}\n\nContraintes:\n- ne fabrique pas de références\n- si contexte insuffisant: candidate_sources=[]\n- doc_ref='unknown' autorisé\n- JSON strict",
         "modelConfig": {
-          "model_name": "zai-glm-5-coding",
-          "model_url": "https://api.z.ai/api/paas/v4",
-          "api_key": "",
+          "model_name": "{{llm_model_rag_operator}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [
             {
               "name": "Thesis Corpus",
@@ -737,9 +737,9 @@
         "vlmInput": "Propose coverage patches for micro_outline: {{micro_outline}}",
         "prompt": "Tu es un architecte éditorial de thèse. Renvoie UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\nMicro outline: {{micro_outline}}\nCoverage report: {{coverage_report}}\nEvidence: {{gap_evidence}}\n\nProduis:\n{\n  \"patch_actions\": [\n    {\n      \"action\": \"insert_subsection|insert_section|normalize_terms|add_evidence_slots|attach_candidate_sources\",\n      \"target_id\": \"...\",\n      \"details\": {}\n    }\n  ]\n}\n\nRègles de ciblage et de format (OBLIGATOIRE):\n- target_id doit correspondre EXACTEMENT à un identifiant présent dans coverage_targets (priorité: subsection_id; sinon section_id/chapter_id).\n- Pour action=attach_candidate_sources, details.candidate_sources doit être une liste d'objets:\n  [{\"doc_ref\":\"...\",\"year\":\"unknown|YYYY\",\"why_relevant\":\"...\",\"confidence\":0.0}]\n- N'utilise PAS une liste de chaînes seules (ex: [\"E01\",\"E02\"]).\n- Si seule une référence courte est disponible, l'envelopper dans l'objet candidate_sources avec year=\"unknown\".\n\nContraintes:\n- patchs minimalement invasifs\n- conserver ids existants\n- prioriser attach_candidate_sources pour combler les deficits de sources\n- ne pas inventer de sources\n- JSON strict\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [],
           "system_prompt": "Return strict JSON only.",
           "temperature": 0.2,
@@ -804,9 +804,9 @@
         "vlmInput": "Propose des correctifs de séquencement: {{sequencing_score}}",
         "prompt": "Tu es un éditeur structurel de plan de thèse.\nTa mission: corriger le séquencement (ordre) et réduire les doublons, tout en améliorant les transitions. Renvoie UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Micro outline: {{micro_outline}}\n- Sequencing score: {{sequencing_score}}\n- Requirements: {{requirements}}\n\nProduis (JSON strict):\n{\n  \"patch_actions\": [\n    {\n      \"action\": \"move_subsection|merge_subsections|add_bridge|rename\",\n      \"target_id\": \"...\",\n      \"details\": {}\n    }\n  ]\n}\n\nRègles:\n- privilégier des patchs minimalement invasifs (ne pas tout réécrire)\n- move_subsection: utiliser details{to_section_id:\"sec_X.Y\"} (et optionnellement rationale)\n- merge_subsections: utiliser details{left_id:\"sub_A\", right_id:\"sub_B\"}\n- add_bridge: utiliser details{from_id:\"sub|chap\", to_id:\"sub|chap\", transition:\"...\", rationale:\"...\"}\n- rename: uniquement si le titre est incohérent/vague/trop long; respecter requirements.title_style_guide\n\nContraintes:\n- éviter les doublons\n- améliorer progression logique et transitions (\"golden thread\")\n- JSON strict, pas de texte autour\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [],
           "system_prompt": "Return strict JSON only.",
           "temperature": 0.2,
@@ -909,9 +909,9 @@
         "vlmInput": "Analyse le séquencement du plan: {{micro_outline}}",
         "prompt": "Tu es un réviseur de séquencement argumentatif ET de style d'intitulés.\nRenvoie UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Micro outline: {{micro_outline}}\n- Coverage report: {{coverage_report}}\n- Requirements: {{requirements}}\n\nProduis (JSON strict):\n{\n  \"sequencing_issues\": [\n    {\n      \"severity\": \"high|medium|low\",\n      \"issue_type\": \"dependency_gap|duplication|logical_jump|missing_transition|parallelism_break|title_too_generic|terminology_drift\",\n      \"target_ids\": [\"...\"],\n      \"description\": \"...\",\n      \"suggested_fix\": \"...\"\n    }\n  ]\n}\n\nContraintes:\n- détecter dépendances manquantes, doublons, sauts logiques, transitions manquantes\n- détecter incohérences d'intitulés: mélange verbes/noms, titres vagues, dérive terminologique\n- JSON strict, pas de texte autour\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [],
           "system_prompt": "Return strict JSON only.",
           "temperature": 0.2,
@@ -951,9 +951,9 @@
         "vlmInput": "Analyse le séquencement initial du plan: {{micro_outline}}",
         "prompt": "Tu es un réviseur de séquencement argumentatif ET de style d'intitulés.\nRenvoie UNIQUEMENT du JSON valide.\n\nINPUT VARIABLES:\n- Micro outline: {{micro_outline}}\n- Coverage report: {{coverage_report}}\n- Requirements: {{requirements}}\n\nProduis (JSON strict):\n{\n  \"sequencing_issues\": [\n    {\n      \"severity\": \"high|medium|low\",\n      \"issue_type\": \"dependency_gap|duplication|logical_jump|missing_transition|parallelism_break|title_too_generic|terminology_drift\",\n      \"target_ids\": [\"...\"],\n      \"description\": \"...\",\n      \"suggested_fix\": \"...\"\n    }\n  ]\n}\n\nContraintes:\n- détecter dépendances manquantes, doublons, sauts logiques, transitions manquantes\n- détecter incohérences d'intitulés: mélange verbes/noms, titres vagues, dérive terminologique\n- JSON strict, pas de texte autour\n\nCONTRAINTE DE LANGUE (OBLIGATOIRE):\n- Rédige toutes les valeurs textuelles en français académique (fr-FR).\n- N'utilise pas l'anglais, sauf sigles standards et titres d'oeuvres non traduits.\n- Les intitulés (chapitres/sections/sous-sections) doivent être en français clair et précis.\n\nPROFIL DOMAINE (OBLIGATOIRE):\n- Domaine prioritaire: ethnopharmacologie critique de Sceletium tortuosum (kanna/kougoed).\n- Axes noyau à intégrer explicitement dans la structure (sans forcer des doublons):\n  1) usages traditionnels Khoi-San,\n  2) botanique/taxonomie/ecologie,\n  3) phytochimie des alcaloides (mesembrine, mesembrenone, demethoxy-mesembrenone),\n  4) pharmacologie mecanistique (SERT, PDE4, voies associees),\n  5) evidence preclinique/clinique (incl. Zembrin),\n  6) sourcing/standardisation/qualite,\n  7) gouvernance juridique/ethique (Nagoya, biopiraterie, partage des avantages),\n  8) synthese critique et perspectives.\n- Interdiction des plans generiques hors-sujet (ex: chapitres methodologiques abstraits sans ancrage Sceletium).\n- Chaque chapitre/section doit formuler une contribution specifique a la question centrale.\n\nCONTRAINTE DE FORMAT JSON:\n- Sortie JSON STRICTE uniquement (pas de Markdown, pas de blocs ```json, pas de texte avant/apres).\n- Reponse complete et fermee (accolades/crochets correctement fermes).\n- Preferer des valeurs concises pour limiter le risque de troncature.\n",
         "modelConfig": {
-          "model_name": "deepseek-reasoner",
-          "model_url": "https://api.deepseek.com/v1",
-          "api_key": "",
+          "model_name": "{{llm_model_reasoner}}",
+          "model_url": "{{LLM1}}",
+          "api_key": "{{LLM1_API_KEY}}",
           "base_used": [],
           "system_prompt": "Return strict JSON only.",
           "temperature": 0.2,
@@ -1236,7 +1236,13 @@
   "start_node": "n0",
   "global_variables": {
     "thesis_topic": "Sceletium tortuosum (Kanna): Ethnopharmacologie, psychoactif, addictions et immuno-psychiatrie",
-    "seed_topics_file": "thesis_sceletium_topics_addictions.json",
+    "LLM1": "http://127.0.0.1:4000/v1",
+    "LLM1_API_KEY": "",
+    "llm_model_reasoner": "deepseek-reasoner",
+    "llm_model_chat": "deepseek-chat",
+    "llm_model_outline_writer": "kimi-coding",
+    "llm_model_rag_operator": "zai-glm-5-coding",
+    "seed_topics_file": "app/workflow_assets/seed_inputs/thesis_sceletium_topics_addictions.json",
     "thesis_language": "fr",
     "thesis_degree": "PhD",
     "thesis_format": "standard",
@@ -1337,7 +1343,8 @@
       "dependency_gap",
       "logical_jump",
       "missing_transition"
-    ]
+    ],
+    "max_refine_iters": 2
   },
   "created_at": "2026-01-24T17:11:32.006000",
   "last_modify_at": "2026-01-24T17:11:32.006000"

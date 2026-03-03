@@ -1,5 +1,7 @@
 # Infrastructure Setup - Layflow
 
+> **Quick start**: For local dev setup only, see [SETUP_LOCAL_SERVICES.md](../SETUP_LOCAL_SERVICES.md). This document is the full operational reference.
+
 Last updated: 2026-02-21
 
 ## Verified Working Stack

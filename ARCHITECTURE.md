@@ -1,11 +1,17 @@
 # Backend Architecture Index
 
+> **Redirect**: This doc is deprecated. See [docs/ssot/stack.md](docs/ssot/stack.md) for the canonical architecture SSOT.
+>
+> Module refactoring notes (ChatService split, EvidenceLedger split, WorkflowEngine components) are now documented in their respective module AGENTS.md files:
+> - `app/core/llm/AGENTS.md`
+> - `app/retrieval/AGENTS.md`
+> - `app/engine/AGENTS.md`
+
+---
+
+**Historical content below (retained for reference):**
+
 Last updated: 2026-02-26
-
-Purpose:
-- Keep a concise backend architecture map without duplicating deep module docs.
-- Point to canonical sources that are maintained with code changes.
-
 ## Scope
 
 The backend is a FastAPI-based runtime with a workflow engine and RAG pipeline.

@@ -1,3 +1,6 @@
+> **Note**: This README is for human developers. For AI agent context, see [AGENTS.md](./AGENTS.md).
+
+
 # RAG Proxy Guide
 
 Last updated: 2026-02-26

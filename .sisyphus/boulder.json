@@ -1,9 +1,10 @@
 {
-  "active_plan": "/LAB/@thesis/layflow/.sisyphus/plans/repo-whole-review-cleanup.md",
-  "started_at": "2026-03-03T00:00:00.000Z",
+  "active_plan": "/LAB/@thesis/layflow/.sisyphus/plans/repo-doc-consolidation.md",
+  "started_at": "2026-03-03T22:16:40.453Z",
   "session_ids": [
     "ses_34d4e209affeGJC3IoQUP3vxKJ"
   ],
-  "plan_name": "repo-whole-review-cleanup",
+  "plan_name": "repo-doc-consolidation",
+  "worktree_path": "/LAB/@thesis/layflow",
   "agent": "atlas"
 }

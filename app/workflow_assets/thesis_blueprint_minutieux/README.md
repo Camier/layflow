@@ -6,13 +6,13 @@ Purpose:
 - Document minutieux-specific blueprint authoring assets.
 
 Shared conventions for all blueprint asset directories are centralized in:
-- `backend/app/engine/BLUEPRINT_ASSETS.md`
+PV|- `app/engine/BLUEPRINT_ASSETS.md`
 
 ## Minutieux-Specific Assets
 
-- `backend/app/workflow_assets/thesis_blueprint_minutieux/prompts/`
+QT|- `app/workflow_assets/thesis_blueprint_minutieux/prompts/`
   - Prompt templates for minutieux blueprint steps.
-- `backend/app/workflow_assets/thesis_blueprint_minutieux/code_nodes/`
+JQ|- `app/workflow_assets/thesis_blueprint_minutieux/code_nodes/`
   - Python code-node snippets used by minutieux workflow execution.
 
 ## Notes

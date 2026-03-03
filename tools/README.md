@@ -1,3 +1,6 @@
+> **Note**: This README is for human developers. For AI agent context, see [AGENTS.md](./AGENTS.md).
+
+
 # Backend Tools
 
 Canonical Python CLI entrypoints for backend operations.

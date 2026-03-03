@@ -1,5 +1,7 @@
 # Layflow Local Services Setup Guide
 
+> **See also**: [docs/INFRASTRUCTURE.md](docs/INFRASTRUCTURE.md) for full-stack operational reference (Milvus collections, LiteLLM models, query pipeline).
+
 This guide explains how to set up Layflow to work with local services instead of Docker containers.
 
 ## Required Services

@@ -54,6 +54,7 @@ layflow/
 | `app/framework/` | FastAPI task-routing wrapper | [AGENTS.md](app/framework/AGENTS.md) |
 | `services/rag_proxy/` | Standalone RAG proxy service | [AGENTS.md](services/rag_proxy/AGENTS.md) |
 
+> **Note**: `app/AGENTS.md` is now a minimal index. This root AGENTS.md is the comprehensive reference.
 ## DEPENDENCY GRAPH
 
 ```
@@ -147,7 +148,7 @@ All backward compatibility maintained via facade re-exports.
 | `app/core/llm/retrieval_orchestrator.py` | ~540 | RAG retrieval logic |
 | `app/retrieval/evidence_caption_pairing.py` | ~520 | Figure/table caption matching |
 
-> Note: The largest files (chat_service, evidence_ledger, workflow_engine) were refactored on 2026-02-26 into focused modules. See `ARCHITECTURE.md` for the new structure.
+> Note: The largest files (chat_service, evidence_ledger, workflow_engine) were refactored on 2026-02-26 into focused modules. See `app/core/llm/AGENTS.md`, `app/retrieval/AGENTS.md`, and `app/engine/AGENTS.md` for details.
 
 ## ANTI-PATTERNS
 

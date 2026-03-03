@@ -35,7 +35,7 @@ import asyncio
 import json
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, cast
 
 from app.core.config import settings
 from app.core.logging import logger
@@ -44,6 +44,10 @@ from app.core.rag.provider_registry import (
     get_embedding_provider,
     get_evidence_blocks_provider,
     get_vector_search_provider,
+)
+from app.core.rag.interfaces import (
+    VectorSearchHit,
+    EvidenceBlockHit,
 )
 from app.retrieval.evidence_ledger import (
     format_ledger_for_prompt,
@@ -99,7 +103,7 @@ async def _search_vector_store(
     base_id: str,
     query_vecs: list[list[float]],
     top_k: int,
-) -> list[dict[str, Any]]:
+) -> list[VectorSearchHit]:
     """Search the vector store for relevant pages.
 
     Args:
@@ -136,7 +140,7 @@ async def _search_evidence_blocks(
     candidate_file_ids: list[str],
     candidate_pages: list[tuple[str, int]] | None,
     top_k: int,
-) -> list[dict[str, Any]]:
+) -> list[EvidenceBlockHit]:
     """Search for citation-grade evidence blocks.
 
     Args:
@@ -261,7 +265,7 @@ async def _rag_retrieve_native_async(
     rag_ok = False
     kb_context = ""
     evidence = {"sources": []}
-    all_hits: list[dict[str, Any]] = []
+    all_hits: list[VectorSearchHit] | list[EvidenceBlockHit] = []
 
     if not queries:
         rag_error = "No queries provided"
@@ -364,7 +368,7 @@ async def _rag_retrieve_native_async(
 
                 ledger = ledger_from_milvus_hits(
                     query=" | ".join(queries),
-                    hits=all_hits,
+                    hits=cast(list[dict[str, Any]], all_hits),
                     max_items=min(50, top_k * 2),
                 )
 
@@ -411,8 +415,8 @@ async def _rag_retrieve_native_async(
             except Exception as e:
                 logger.debug(f"rag_adapter: evidence ledger formatting failed: {e}")
                 # Fallback to simple formatting
-                kb_context = _format_kb_context_from_hits(all_hits, max_items=top_k)
-                evidence = _format_evidence_sources(all_hits)
+                kb_context = _format_kb_context_from_hits(cast(list[dict[str, Any]], all_hits), max_items=top_k)
+                evidence = _format_evidence_sources(cast(list[dict[str, Any]], all_hits))
                 rag_ok = True
         else:
             rag_error = "No hits after retrieval"

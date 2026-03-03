@@ -179,6 +179,7 @@ class ChatService:
             )
 
         # Normalize parameters
+        assert model_config is not None  # validated in _resolve_model_config
         temperature, max_length, top_P, top_K, score_threshold = \
             ChatService._normalize_all_params(model_config, is_workflow)
         effective_score_threshold = float(score_threshold)
@@ -637,6 +638,10 @@ class ChatService:
 
         if not model_name:
             raise ValueError("Invalid model config: missing model_name")
+        if not model_url:
+            raise ValueError("Invalid model config: missing model_url")
+        if not api_key:
+            raise ValueError("Invalid model config: missing api_key")
 
         system_prompt = cast(str, system_prompt or "")
         if len(system_prompt) > 1048576:

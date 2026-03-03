@@ -65,8 +65,8 @@ A Python FastAPI backend with workflow engine, RAG tooling, and knowledge base m
         )
         # self.app.add_middleware(LoggingMiddleware)
         self.executor = ThreadPoolExecutor(max_workers=settings.max_workers)
-        self.app.add_exception_handler(HTTPException, http_exception_handler)
-        self.app.add_exception_handler(Exception, general_exception_handler)
+        self.app.add_exception_handler(HTTPException, http_exception_handler)  # type: ignore[arg-type]
+        self.app.add_exception_handler(Exception, general_exception_handler)  # type: ignore[arg-type]
         logger.info("FastAPI Framework initialized")
 
     def create_router(self, prefix: str) -> APIRouter:
@@ -76,7 +76,7 @@ A Python FastAPI backend with workflow engine, RAG tooling, and knowledge base m
         self,
         router: APIRouter,
         path: str,
-        task_function: Callable[[Any], Any],
+        task_function: Callable[..., Any],
         request_model: Optional[Type[BaseModel]] = None,
         methods: List[str] = ["GET"],
         is_async: bool = False,

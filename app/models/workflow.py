@@ -1,4 +1,5 @@
 # Pydantic 模型，用于输入数据验证
+from typing import Any, Dict, List, Optional
 from pydantic import BaseModel
 
 
@@ -58,7 +59,7 @@ class WorkflowRenameInput(BaseModel):
 class NodesInput(BaseModel):
     username: str
     custom_node_name: str
-    custom_node: dict = None
+    custom_node: Optional[dict] = None
 
 
 class LLMInputOnce(BaseModel):

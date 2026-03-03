@@ -4,12 +4,12 @@ from typing import List, Optional, Dict, Any
 
 class ConversationCreateResponse(BaseModel):
     status: str
-    conversation_id: str = None
+    conversation_id: Optional[str] = None
 
 
 class ConversationRenameResponse(BaseModel):
     status: str
-    message: str = None
+    message: Optional[str] = None
 
 
 class ConversationUploadResponse(BaseModel):

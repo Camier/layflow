@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     from app.engine.graph import TreeNode
     from app.engine.workflow_engine import WorkflowEngine
 
+
 class RedisEventPublisher:
     """
     Publishes workflow events and status updates to Redis.
@@ -36,6 +37,7 @@ class RedisEventPublisher:
         seq = self._event_seq
         self._event_seq += 1
         return seq
+
     async def send_pause_event(
         self, node: "TreeNode", chat_input: bool = False
     ) -> None:
@@ -66,7 +68,7 @@ class RedisEventPublisher:
         )
         await redis_conn.xadd(
             f"workflow:events:{self.engine.task_id}",
-            event.to_redis_fields(),
+            event.to_redis_fields(),  # type: ignore[arg-type]
         )
 
     async def update_node_status(
@@ -87,7 +89,7 @@ class RedisEventPublisher:
         redis_conn = await redis.get_task_connection()
         await redis_conn.hset(
             f"workflow:{self.engine.task_id}:nodes", node_id, str(int(status))
-        )
+        )  # type: ignore[await]
 
         if running:
             node_status = "running"
@@ -106,7 +108,7 @@ class RedisEventPublisher:
         )
         await redis_conn.xadd(
             f"workflow:events:{self.engine.task_id}",
-            event.to_redis_fields(),
+            event.to_redis_fields(),  # type: ignore[arg-type]
         )
 
     async def reconcile_redis_status(self) -> None:

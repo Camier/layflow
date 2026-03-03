@@ -1,10 +1,9 @@
 {
-  "active_plan": "/LAB/@thesis/layflow/.sisyphus/plans/fix-codebase-issues.md",
-  "started_at": "2026-02-20T22:17:46.165Z",
+  "active_plan": "/LAB/@thesis/layflow/.sisyphus/plans/repo-whole-review-cleanup.md",
+  "started_at": "2026-03-03T00:00:00.000Z",
   "session_ids": [
-    "ses_38345b987ffe09OJWNquf4VLIo",
-    "ses_37f7de48affelZM5eS5ul2wGIN"
+    "ses_34d4e209affeGJC3IoQUP3vxKJ"
   ],
-  "plan_name": "fix-codebase-issues",
+  "plan_name": "repo-whole-review-cleanup",
   "agent": "atlas"
 }

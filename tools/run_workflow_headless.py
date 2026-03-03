@@ -24,6 +24,11 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from app.engine.canonical.execution_service import (
+    TriggerSource,
+    WorkflowExecutionService,
+)
+
 
 BACKEND_DIR = Path(__file__).resolve().parents[1]
 if str(BACKEND_DIR) not in sys.path:
@@ -86,16 +91,18 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
     """
 
     # Try to import settings for fallback values
+    settings = None
     try:
-        from app.core.config import settings
+        from app.core.config import settings as app_settings
 
+        settings = app_settings
         has_settings = True
     except ImportError:
         has_settings = False
 
     # Determine if wiring is enabled via env var or settings
     wire_enabled = _as_bool(os.getenv("LAYFLOW_WIRE_LITELLM"))
-    if not wire_enabled and has_settings and settings.litellm_proxy_url:
+    if not wire_enabled and has_settings and settings and settings.litellm_proxy_url:
         wire_enabled = True
 
     if not wire_enabled:
@@ -111,7 +118,7 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
         or os.getenv("OPENAI_API_BASE")
         or ""
     ).strip()
-    if not litellm_url and has_settings and settings.litellm_proxy_url:
+    if not litellm_url and has_settings and settings and settings.litellm_proxy_url:
         litellm_url = settings.litellm_proxy_url.strip()
 
     # Ensure the proxy URL ends with /v1 if not already present
@@ -131,7 +138,12 @@ def _wire_litellm(workflow: dict[str, Any]) -> None:
         or os.getenv("OPENAI_API_KEY")
         or ""
     ).strip()
-    if not litellm_api_key and has_settings and settings.litellm_master_key:
+    if (
+        not litellm_api_key
+        and has_settings
+        and settings
+        and settings.litellm_master_key
+    ):
         litellm_api_key = settings.litellm_master_key.strip()
 
     force_non_stream = _as_bool(os.getenv("LAYFLOW_FORCE_NON_STREAM"))
@@ -196,6 +208,19 @@ async def _run(
     output_dir: str | None = None,
 ) -> dict[str, Any]:
     import importlib
+
+    # Use canonical facade with CLI trigger source
+    service = WorkflowExecutionService()
+    envelope = service.execute(
+        task_id=task_id,
+        username=username,
+        workflow_data=workflow,
+        source=TriggerSource.CLI,
+    )
+
+    # Use workflow_data and execution_context from canonical envelope
+    workflow = dict(envelope.workflow_data)
+    workflow["execution_context"] = envelope.execution_context
 
     WorkflowEngine = importlib.import_module(
         "app.engine.workflow_engine"

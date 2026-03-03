@@ -12,6 +12,10 @@ from datetime import datetime
 from app.db.redis import redis
 from app.core.logging import logger
 from app.engine.components.constants import CHECKPOINT_CONFIG
+from app.engine.canonical.checkpoint import (
+    CheckpointMetadata,
+    compute_workflow_fingerprint,
+)
 
 
 class WorkflowCheckpointManager:
@@ -32,6 +36,11 @@ class WorkflowCheckpointManager:
         self.engine = engine
         self.checkpoint_count = 0
         self.last_checkpoint_node = None
+        self.workflow_fingerprint = compute_workflow_fingerprint(
+            engine.nodes,
+            engine.edges,
+            engine.start_node,
+        )
 
     async def save_checkpoint(self, reason: str = "manual") -> dict:
         """
@@ -48,10 +57,21 @@ class WorkflowCheckpointManager:
         checkpoint_id = f"{self.task_id}_{int(time.time())}"
         self.checkpoint_count += 1
 
+        created_at = datetime.now().isoformat()
+        metadata = CheckpointMetadata(
+            checkpoint_id=checkpoint_id,
+            seq=self.checkpoint_count,
+            fingerprint=self.workflow_fingerprint,
+            trigger=reason,
+            created_at=created_at,
+        )
         checkpoint = {
             "checkpoint_id": checkpoint_id,
             "task_id": self.task_id,
-            "created_at": datetime.now().isoformat(),
+            "seq": metadata.seq,
+            "fingerprint": metadata.fingerprint,
+            "trigger": metadata.trigger,
+            "created_at": created_at,
             "reason": reason,
             "node": self.last_checkpoint_node,
             "checkpoint_number": self.checkpoint_count,
@@ -65,6 +85,7 @@ class WorkflowCheckpointManager:
                 "context": self.engine.context,
                 "context_snapshot": self._get_context_snapshot(),
             },
+            "metadata": metadata.to_dict(),
         }
 
         # Save to Redis with expiry
@@ -105,15 +126,22 @@ class WorkflowCheckpointManager:
         """
         redis_conn = await redis.get_task_connection()
 
-        # Get latest checkpoint if not specified
         if checkpoint_id is None:
-            checkpoints = await redis_conn.zrevrange(
-                f"workflow:{self.task_id}:checkpoints", 0, 0
+            checkpoint_ids = await redis_conn.zrevrange(
+                f"workflow:{self.task_id}:checkpoints", 0, -1
             )
-            if not checkpoints:
+            if not checkpoint_ids:
                 logger.warning(f"Workflow {self.task_id}: No checkpoints found")
                 return False
-            checkpoint_id = checkpoints[0]
+            latest_valid = await self._find_latest_valid_checkpoint(checkpoint_ids)
+            if latest_valid is None:
+                logger.error(
+                    f"Workflow {self.task_id}: No fingerprint-compatible checkpoints found"
+                )
+                return False
+            checkpoint_id = latest_valid
+
+        checkpoint_id = self._normalize_checkpoint_id(checkpoint_id)
 
         checkpoint_key = f"workflow:{self.task_id}:checkpoint:{checkpoint_id}"
         data = await redis_conn.get(checkpoint_key)
@@ -125,6 +153,11 @@ class WorkflowCheckpointManager:
             return False
 
         checkpoint = json.loads(data)
+        if not self._is_fingerprint_compatible(checkpoint):
+            logger.error(
+                f"Workflow {self.task_id}: Checkpoint {checkpoint_id} fingerprint mismatch"
+            )
+            return False
 
         # Restore state
         state = checkpoint["state"]
@@ -146,6 +179,35 @@ class WorkflowCheckpointManager:
         )
 
         return True
+
+    async def _find_latest_valid_checkpoint(
+        self, checkpoint_ids: List[str]
+    ) -> Optional[str]:
+        redis_conn = await redis.get_task_connection()
+        for cid in checkpoint_ids:
+            normalized_id = self._normalize_checkpoint_id(cid)
+            key = f"workflow:{self.task_id}:checkpoint:{normalized_id}"
+            data = await redis_conn.get(key)
+            if not data:
+                continue
+            checkpoint = json.loads(data)
+            if self._is_fingerprint_compatible(checkpoint):
+                return normalized_id
+        return None
+
+    def _is_fingerprint_compatible(self, checkpoint: dict) -> bool:
+        checkpoint_fingerprint = checkpoint.get("fingerprint") or checkpoint.get(
+            "metadata", {}
+        ).get("fingerprint")
+        if checkpoint_fingerprint is None:
+            return True
+        return checkpoint_fingerprint == self.workflow_fingerprint
+
+    @staticmethod
+    def _normalize_checkpoint_id(checkpoint_id: str) -> str:
+        if isinstance(checkpoint_id, bytes):
+            return checkpoint_id.decode("utf-8")
+        return str(checkpoint_id)
 
     async def rollback_to_checkpoint(self, checkpoint_id: Optional[str] = None) -> bool:
         """

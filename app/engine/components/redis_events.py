@@ -9,11 +9,17 @@ from typing import TYPE_CHECKING
 
 from app.db.redis import redis
 from app.common.timezone import beijing_time_now
+from app.engine.canonical.events import (
+    CanonicalEvent,
+    create_node_event,
+    create_workflow_event,
+    EVENT_TYPE_NODE,
+    EVENT_TYPE_WORKFLOW,
+)
 
 if TYPE_CHECKING:
     from app.engine.graph import TreeNode
     from app.engine.workflow_engine import WorkflowEngine
-
 
 class RedisEventPublisher:
     """
@@ -23,14 +29,13 @@ class RedisEventPublisher:
     """
 
     def __init__(self, engine: "WorkflowEngine"):
-        """
-        Initialize event publisher.
-
-        Args:
-            engine: Reference to WorkflowEngine for state access
-        """
         self.engine = engine
+        self._event_seq = 0
 
+    def _next_seq(self) -> int:
+        seq = self._event_seq
+        self._event_seq += 1
+        return seq
     async def send_pause_event(
         self, node: "TreeNode", chat_input: bool = False
     ) -> None:
@@ -48,24 +53,21 @@ class RedisEventPublisher:
             status = "vlm_input_debug"
         else:
             status = "pause"
+
+        event = create_node_event(
+            node_id=node.node_id,
+            status=status,
+            result="",
+            error="",
+            variables=self.engine.global_variables,
+            seq=self._next_seq(),
+            source="engine",
+            task_id=self.engine.task_id,
+        )
         await redis_conn.xadd(
             f"workflow:events:{self.engine.task_id}",
-            {
-                "type": "node",
-                "node": node.node_id,
-                "status": status,
-                "result": "",
-                "error": "",
-                "variables": json.dumps(self.engine.global_variables),
-                "create_time": str(beijing_time_now()),
-            },
+            event.to_redis_fields(),
         )
-        # Refresh expiry times
-        pipeline = redis_conn.pipeline()
-        pipeline.expire(f"workflow:{self.engine.task_id}", 3600)
-        pipeline.expire(f"workflow:{self.engine.task_id}:nodes", 3600)
-        pipeline.expire(f"workflow:events:{self.engine.task_id}", 3600)
-        await pipeline.execute()
 
     async def update_node_status(
         self, node_id: str, status: bool, running: bool = False, error: str = ""
@@ -86,29 +88,26 @@ class RedisEventPublisher:
         await redis_conn.hset(
             f"workflow:{self.engine.task_id}:nodes", node_id, str(int(status))
         )
-        # Send event to dedicated stream
+
         if running:
             node_status = "running"
         else:
             node_status = str(int(status))
+
+        event = create_node_event(
+            node_id=node_id,
+            status=node_status,
+            result=self.engine.context.get(node_id, ""),
+            error=error,
+            variables=self.engine.global_variables,
+            seq=self._next_seq(),
+            source="engine",
+            task_id=self.engine.task_id,
+        )
         await redis_conn.xadd(
             f"workflow:events:{self.engine.task_id}",
-            {
-                "type": "node",
-                "node": node_id,
-                "status": node_status,
-                "result": json.dumps(self.engine.context.get(node_id, "")),
-                "error": error,
-                "variables": json.dumps(self.engine.global_variables),
-                "create_time": str(beijing_time_now()),
-            },
+            event.to_redis_fields(),
         )
-        # Refresh expiry times
-        pipeline = redis_conn.pipeline()
-        pipeline.expire(f"workflow:{self.engine.task_id}", 3600)
-        pipeline.expire(f"workflow:{self.engine.task_id}:nodes", 3600)
-        pipeline.expire(f"workflow:events:{self.engine.task_id}", 3600)
-        await pipeline.execute()
 
     async def reconcile_redis_status(self) -> None:
         """Reconcile Redis status with current execution state."""

@@ -1,7 +1,7 @@
 # workflow/workflow_engine.py
 import asyncio
 import json
-from typing import Dict, List, Any, Optional
+from typing import Dict, List, Any, Optional, cast
 import uuid
 from collections import deque
 from ast import literal_eval
@@ -329,7 +329,9 @@ class WorkflowEngine:
                 await self._update_node_status(node.node_id, True)
 
                 if await self.checkpoint_manager.should_checkpoint(node, "condition"):
-                    await self.checkpoint_manager.save_checkpoint(reason="gate")
+                    await self.checkpoint_manager.save_checkpoint(
+                        reason="condition_gate"
+                    )
 
                 for child in node.children:
                     await self.execute_workflow(child)
@@ -339,12 +341,11 @@ class WorkflowEngine:
                 await self._update_node_status(
                     node.node_id, False, running=False, error=error_msg
                 )
-                rollback_success = (
-                    await self.checkpoint_manager.rollback_to_checkpoint()
-                )
-                if not rollback_success:
-                    logger.error(f"Rollback failed for condition node {node.node_id}")
-                raise
+                checkpoint_id = await self._record_fail_fast_checkpoint(node, error_msg)
+                raise ValueError(
+                    f"Condition Node '{node.node_id}' ({node.data['name']}): "
+                    f"Fail-fast checkpoint recorded ({checkpoint_id}): {error_msg}"
+                ) from e
         else:
             # Create checkpoint before executing node for rollback capability
             await self.checkpoint_manager.save_checkpoint(reason="before_node")
@@ -369,42 +370,11 @@ class WorkflowEngine:
                     node.node_id, False, running=False, error=error_msg
                 )
 
-                # Attempt rollback on error
-                logger.error(
-                    f"Workflow {self.task_id}: Node {node.node_id} failed: {error_msg}. "
-                    f"Attempting rollback..."
-                )
-                rollback_success = (
-                    await self.checkpoint_manager.rollback_to_checkpoint()
-                )
-
-                if rollback_success:
-                    logger.info(f"Workflow {self.task_id}: Rollback successful")
-                    await self._reconcile_redis_status()
-                    redis_conn = await redis.get_task_connection()
-                    await redis_conn.publish(
-                        f"workflow:events:{self.task_id}",
-                        json.dumps(
-                            {
-                                "type": "rollback",
-                                "task_id": self.task_id,
-                                "node_id": node.node_id,
-                                "timestamp": str(beijing_time_now()),
-                            }
-                        ),
-                    )
-                    if node.node_type == "vlm":
-                        self.execution_stack.clear()
-                        self.break_workflow = True
-                        raise ValueError(
-                            f"VLM Node '{node.node_id}' ({node.data['name']}): Failed after rollback: {error_msg}"
-                        )
-                    raise ValueError(
-                        f"Node '{node.node_id}' ({node.data['name']}): Failed execution and successfully rolled back: {error_msg}"
-                    )
-                else:
-                    logger.error(f"Workflow {self.task_id}: Rollback failed")
-                    raise
+                checkpoint_id = await self._record_fail_fast_checkpoint(node, error_msg)
+                raise ValueError(
+                    f"Node '{node.node_id}' ({node.data['name']}): "
+                    f"Fail-fast checkpoint recorded ({checkpoint_id}): {error_msg}"
+                ) from e
 
             await self._execute_children(node)
             if node.loop_parent:
@@ -437,6 +407,29 @@ class WorkflowEngine:
     ):
         """更新Redis中节点状态"""
         await self._redis_publisher.update_node_status(node_id, status, running, error)
+
+    async def _record_fail_fast_checkpoint(self, node: TreeNode, error_msg: str) -> str:
+        self.checkpoint_manager.last_checkpoint_node = node.node_id
+        checkpoint = await self.checkpoint_manager.save_checkpoint(reason="fail_fast")
+        checkpoint_id = str(checkpoint.get("checkpoint_id", ""))
+        self.execution_stack = [node]
+        self.break_workflow = True
+
+        redis_conn: Any = await redis.get_task_connection()
+        await redis_conn.publish(
+            f"workflow:events:{self.task_id}",
+            json.dumps(
+                {
+                    "type": "fail_fast",
+                    "task_id": self.task_id,
+                    "node_id": node.node_id,
+                    "checkpoint_id": checkpoint_id,
+                    "error": error_msg,
+                    "timestamp": str(beijing_time_now()),
+                }
+            ),
+        )
+        return checkpoint_id
 
     async def _execute_children(self, node: TreeNode, max_parallel: int = 3):
         if not node.children:
@@ -476,8 +469,11 @@ class WorkflowEngine:
 
     async def check_cancellation(self):
         """检查取消状态"""
-        redis_conn = await redis.get_task_connection()
-        status = await redis_conn.hget(f"workflow:{self.task_id}:operator", "status")
+        redis_conn: Any = await redis.get_task_connection()
+        status = await cast(
+            Any,
+            redis_conn.hget(f"workflow:{self.task_id}:operator", "status"),
+        )
         if status == b"canceling" or status == "canceling":
             logger.error("Workflow canceled by user！")
             await self.cleanup()
@@ -491,22 +487,28 @@ class WorkflowEngine:
             self._sandbox_entered = False
 
         # 2. 更新Redis状态
-        redis_conn = await redis.get_task_connection()
-        await redis_conn.hset(
-            f"workflow:{self.task_id}",
-            mapping={"status": "canceled", "end_time": str(beijing_time_now())},
+        redis_conn: Any = await redis.get_task_connection()
+        await cast(
+            Any,
+            redis_conn.hset(
+                f"workflow:{self.task_id}",
+                mapping={"status": "canceled", "end_time": str(beijing_time_now())},
+            ),
         )
 
         # 发送取消事件
-        await redis_conn.xadd(
-            f"workflow:events:{self.task_id}",
-            {
-                "type": "workflow",
-                "status": "canceled",
-                "result": "",
-                "error": "Workflow canceled by user",
-                "create_time": str(beijing_time_now()),
-            },
+        await cast(
+            Any,
+            redis_conn.xadd(
+                f"workflow:events:{self.task_id}",
+                {
+                    "type": "workflow",
+                    "status": "canceled",
+                    "result": "",
+                    "error": "Workflow canceled by user",
+                    "create_time": str(beijing_time_now()),
+                },
+            ),
         )
 
         # 3. 清理执行状态和图节点

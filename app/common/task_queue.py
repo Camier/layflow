@@ -12,6 +12,11 @@ from app.db.redis import redis
 from app.retrieval.utils import process_file, update_task_progress
 from app.common.timezone import beijing_time_now
 from app.engine.workflow_engine import WorkflowEngine
+from app.engine.canonical.events import create_workflow_event
+from app.engine.canonical.execution_service import (
+    TriggerSource,
+    WorkflowExecutionService,
+)
 
 _TValue = TypeVar("_TValue")
 
@@ -324,6 +329,26 @@ class TaskQueueManager:
         """Process workflow task."""
         task_id = message["task_id"]
         workflow_data = message["workflow_data"]
+        execution_service = WorkflowExecutionService()
+
+        if debug_resume or input_resume:
+            resume_mode = "debug" if debug_resume else "input"
+            envelope = execution_service.resume(
+                task_id=task_id,
+                username=message["username"],
+                workflow_data=workflow_data,
+                source=TriggerSource.QUEUE,
+                mode=resume_mode,
+            )
+        else:
+            envelope = execution_service.execute(
+                task_id=task_id,
+                username=message["username"],
+                workflow_data=workflow_data,
+                source=TriggerSource.QUEUE,
+            )
+
+        workflow_data = envelope.workflow_data
         redis_conn = await redis.get_task_connection()
 
         try:
@@ -340,14 +365,14 @@ class TaskQueueManager:
                         redis_conn.xadd(
                             f"workflow:events:{task_id}",
                             cast(
-                                dict,
-                                {
-                                    "type": "workflow",
-                                    "status": "canceled",
-                                    "result": "",
-                                    "error": "Workflow canceled by user",
-                                    "create_time": str(beijing_time_now()),
-                                },
+                                Dict[Any, Any],
+                                create_workflow_event(
+                                    status="canceled",
+                                    result="",
+                                    error="Workflow canceled by user",
+                                    source="queue",
+                                    task_id=task_id,
+                                ).to_redis_fields(),
                             ),
                         )
                     )
@@ -360,13 +385,16 @@ class TaskQueueManager:
             await _await_if_needed(
                 redis_conn.xadd(
                     f"workflow:events:{task_id}",
-                    {
-                        "type": "workflow",
-                        "status": "running",
-                        "result": "",
-                        "error": "",
-                        "create_time": str(beijing_time_now()),
-                    },
+                    cast(
+                        Dict[Any, Any],
+                        create_workflow_event(
+                            status="running",
+                            result="",
+                            error="",
+                            source="queue",
+                            task_id=task_id,
+                        ).to_redis_fields(),
+                    ),
                 )
             )
 
@@ -421,14 +449,14 @@ class TaskQueueManager:
                     redis_conn.xadd(
                         f"workflow:events:{task_id}",
                         cast(
-                            dict,
-                            {
-                                "type": "workflow",
-                                "status": workflow_status,
-                                "result": json.dumps(engine.context),
-                                "error": "",
-                                "create_time": str(beijing_time_now()),
-                            },
+                            Dict[Any, Any],
+                            create_workflow_event(
+                                status=workflow_status,
+                                result=engine.context,
+                                error="",
+                                source="queue",
+                                task_id=task_id,
+                            ).to_redis_fields(),
                         ),
                     )
                 )
@@ -448,14 +476,14 @@ class TaskQueueManager:
                 redis_conn.xadd(
                     f"workflow:events:{task_id}",
                     cast(
-                        dict,
-                        {
-                            "type": "workflow",
-                            "status": "failed",
-                            "result": "",
-                            "error": str(e),
-                            "create_time": str(beijing_time_now()),
-                        },
+                        Dict[Any, Any],
+                        create_workflow_event(
+                            status="failed",
+                            result="",
+                            error=str(e),
+                            source="queue",
+                            task_id=task_id,
+                        ).to_redis_fields(),
                     ),
                 )
             )

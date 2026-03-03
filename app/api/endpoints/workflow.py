@@ -1,7 +1,7 @@
 import json
 import uuid
 from collections.abc import Awaitable
-from typing import TypeVar, cast
+from typing import Any, TypeVar, cast
 from fastapi import APIRouter, Depends, HTTPException
 from app.db.redis import redis
 from app.models.workflow import (
@@ -17,6 +17,16 @@ from app.common.timezone import beijing_time_now
 from app.engine.mcp_tools import mcp_list_tools
 from app.engine.sandbox import CodeSandbox
 from app.engine.workflow_engine import WorkflowEngine
+from app.engine.canonical.execution_service import (
+    TriggerSource,
+    WorkflowExecutionService,
+)
+from app.engine.canonical.tui_contract import (
+    NodeSnapshot,
+    NodeStatus,
+    create_node_snapshot,
+    create_workflow_snapshot,
+)
 from app.core.config import settings
 from app.db.repositories.repository_manager import (
     RepositoryManager,
@@ -47,6 +57,9 @@ async def _await_if_needed(result: _TValue | Awaitable[_TValue]) -> _TValue:
 async def execute_workflow(
     workflow: Workflow,
 ):
+    # Canonical facade for unified execution semantics
+    execution_service = WorkflowExecutionService()
+
     try:
         # 使用异步上下文管理器
         async with WorkflowEngine(
@@ -69,12 +82,17 @@ async def execute_workflow(
     # 初始化Redis状态
     redis_conn = await redis.get_task_connection()
 
+    # Determine execution mode and task_id via canonical facade
+    workflow_data = workflow.model_dump()
+    resume_mode: str | None = None
+
     if workflow.debug_resume_task_id or workflow.input_resume_task_id:
         task_id = (
             workflow.debug_resume_task_id
             if workflow.debug_resume_task_id
             else workflow.input_resume_task_id
         )
+        resume_mode = "debug" if workflow.debug_resume_task_id else "input"
 
         state_key = f"workflow:{task_id}:state"
         state = await redis_conn.get(state_key)
@@ -97,8 +115,25 @@ async def execute_workflow(
 
             # 保存更新后的状态
             await redis_conn.setex(state_key, 3600, json.dumps(state_data))
+
+        # Use canonical facade for resume path
+        envelope = execution_service.resume(
+            task_id=task_id,
+            username=USERNAME,
+            workflow_data=workflow_data,
+            source=TriggerSource.API,
+            mode=resume_mode,
+        )
     else:
         task_id = str(uuid.uuid4())
+
+        # Use canonical facade for new execution
+        envelope = execution_service.execute(
+            task_id=task_id,
+            username=USERNAME,
+            workflow_data=workflow_data,
+            source=TriggerSource.API,
+        )
 
     # 存储任务元数据
     await _await_if_needed(
@@ -115,7 +150,7 @@ async def execute_workflow(
     )
 
     # 存储节点状态
-    node_mapping = {node["id"]: "0" for node in workflow.nodes}
+    node_mapping = {node["id"]: "0" for node in envelope.workflow_data.get("nodes", [])}
     await _await_if_needed(
         redis_conn.hset(name=f"workflow:{task_id}:nodes", mapping=node_mapping)
     )
@@ -140,18 +175,131 @@ async def execute_workflow(
     pipeline.expire(f"workflow:events:{task_id}", 3600)  # 新增事件流过期设置
     await _await_if_needed(pipeline.execute())
 
-    # 发送到任务队列
+    # 发送到任务队列 - use envelope workflow_data with execution_context
     await task_queue_manager.send_workflow_task(
-        task_id=task_id,
-        workflow_data=workflow.model_dump(),
-        username=USERNAME,
-        debug_resume=True if workflow.debug_resume_task_id else False,
-        input_resume=True if workflow.input_resume_task_id else False,
+        task_id=envelope.task_id,
+        workflow_data=envelope.workflow_data,
+        username=envelope.username,
+        debug_resume=resume_mode == "debug",
+        input_resume=resume_mode == "input",
     )
 
-    logger.info(f"queued workflow:{task_id}")
+    logger.info(f"queued workflow:{envelope.task_id}")
 
-    return {"code": 0, "task_id": task_id, "msg": "Task queued"}
+    return {"code": 0, "task_id": envelope.task_id, "msg": "Task queued"}
+
+
+def _decode_redis_value(value: Any) -> str:
+    if isinstance(value, bytes):
+        return value.decode("utf-8", errors="replace")
+    return str(value)
+
+
+def _map_run_status_to_node_status(status: str) -> NodeStatus:
+    normalized = (status or "").strip().lower()
+    if normalized in {"running", "initializing"}:
+        return NodeStatus.RUNNING
+    if normalized in {"pause", "vlm_input", "vlm_input_debug"}:
+        return NodeStatus.PAUSED
+    if normalized in {"failed"}:
+        return NodeStatus.FAILED
+    if normalized in {"canceled", "canceling"}:
+        return NodeStatus.SKIPPED
+    if normalized in {"completed"}:
+        return NodeStatus.COMPLETED
+    return NodeStatus.PENDING
+
+
+@router.get("/{task_id}/inspect", response_model=dict)
+async def inspect_workflow(task_id: str):
+    redis_conn = await redis.get_task_connection()
+
+    workflow_key = f"workflow:{task_id}"
+    nodes_key = f"workflow:{task_id}:nodes"
+    events_key = f"workflow:events:{task_id}"
+
+    workflow_data_raw = await _await_if_needed(redis_conn.hgetall(workflow_key))
+    if not workflow_data_raw:
+        raise HTTPException(status_code=404, detail="Workflow task not found")
+
+    workflow_data = {
+        _decode_redis_value(k): _decode_redis_value(v)
+        for k, v in dict(workflow_data_raw).items()
+    }
+    run_status = _map_run_status_to_node_status(workflow_data.get("status", "pending"))
+
+    nodes_raw = await _await_if_needed(redis_conn.hgetall(nodes_key))
+    node_snapshots: dict[str, NodeSnapshot] = {}
+    for raw_node_id, raw_status_value in dict(nodes_raw).items():
+        node_id = _decode_redis_value(raw_node_id)
+        status_value = _decode_redis_value(raw_status_value)
+
+        node_status = NodeStatus.PENDING
+        if status_value in {"1", "completed"}:
+            node_status = NodeStatus.COMPLETED
+        elif status_value == "running":
+            node_status = NodeStatus.RUNNING
+        elif status_value in {"failed", "0_failed"}:
+            node_status = NodeStatus.FAILED
+        elif status_value in {"pause", "vlm_input", "vlm_input_debug"}:
+            node_status = NodeStatus.PAUSED
+
+        node_snapshots[node_id] = create_node_snapshot(
+            node_id=node_id,
+            node_type="code",
+            name=node_id,
+            status=node_status,
+            seq_context=None,
+            result=None,
+            error=None,
+        )
+
+    latest_seq = 0
+    latest_event = await _await_if_needed(redis_conn.xrevrange(events_key, count=1))
+    if latest_event:
+        fields = latest_event[0][1]
+        seq_raw = fields.get("_canonical_seq") or fields.get("seq")
+        if seq_raw is not None:
+            try:
+                latest_seq = int(_decode_redis_value(seq_raw))
+            except ValueError:
+                latest_seq = 0
+
+    snapshot = create_workflow_snapshot(
+        run_id=task_id,
+        status=run_status,
+        nodes=node_snapshots,
+        latest_seq=latest_seq,
+        created_at=workflow_data.get("start_time"),
+    )
+
+    return {
+        "code": 0,
+        "task_id": task_id,
+        "snapshot": {
+            "run_id": snapshot.run_id,
+            "status": snapshot.status.value,
+            "latest_seq": snapshot.latest_seq,
+            "created_at": snapshot.created_at,
+            "nodes": {
+                node_id: {
+                    "node_id": node.node_id,
+                    "type": node.type.value,
+                    "name": node.name,
+                    "status": node.status.value,
+                    "attempt": node.attempt,
+                    "start_time": node.start_time,
+                    "end_time": node.end_time,
+                    "duration": node.duration,
+                    "error": node.error,
+                    "result_excerpt": node.result_excerpt,
+                    "seq_context": node.seq_context,
+                }
+                for node_id, node in snapshot.nodes.items()
+            },
+        },
+        "msg": "OK",
+    }
 
 
 # 测试python代码

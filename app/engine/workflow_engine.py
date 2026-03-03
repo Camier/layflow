@@ -233,6 +233,8 @@ class WorkflowEngine:
         for parent in node.parents:
             if not self.execution_status[parent.node_id]:
                 logger.debug(f"Node {node.node_id} waiting for parent {parent.node_id}")
+                # Mark node as waiting due to incomplete parent
+                self.execution_status[node.node_id] = False
                 return
 
         # 检查condition的子节点是否不满足条件跳过

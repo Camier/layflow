@@ -1,6 +1,6 @@
-# No-docker variant of backend/requirements.txt.
+# No-docker variant of requirements.txt (flattened repo layout).
 #
-# Keeps the same pins as the full backend, but drops the Docker SDK dependency.
+# Keeps the same pins as the full app runtime, but drops the Docker SDK dependency.
 
 fastapi[all]==0.129.0
 python-multipart==0.0.22

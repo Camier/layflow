@@ -1,1 +1,3 @@
--r backend/requirements.nodocker.txt
+# Headless host-sandbox (no Docker SDK) requirements for flattened repo layout.
+# Legacy backend/ tree should use its own requirements file directly.
+-r requirements.nodocker.txt

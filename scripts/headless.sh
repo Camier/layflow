@@ -30,7 +30,8 @@ source "${repo_root}/scripts/lib/redis.sh"
 
 # Headless runtime defaults:
 # - Prefer running code nodes WITHOUT Docker (HostCodeSandbox) unless explicitly overridden.
-# - Ensure code node imports can resolve `workflows.utils.*` by putting `backend/` on PYTHONPATH.
+# - Ensure code node imports resolve from the current repo root; env helper
+#   keeps legacy `backend/app` fallback when needed.
 lf_enable_host_sandbox_defaults "${repo_root}"
 
 _ensure_local_redis() {

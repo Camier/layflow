@@ -1,1 +1,3 @@
--r backend/requirements.txt
+# Headless venv fallback requirements (flattened repo layout).
+# Legacy backend/ tree should use its own requirements file directly.
+-r requirements.txt

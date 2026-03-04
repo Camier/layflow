@@ -57,13 +57,22 @@ lf_enable_host_sandbox_defaults() {
     return 1
   fi
 
-  python_root="${repo_root}"
-  if [[ -d "${repo_root}/backend/app" ]]; then
+  # Prefer flattened repo layout (`<repo>/app`) and keep legacy fallback
+  # for historical backend layout (`<repo>/backend/app`).
+  if [[ -d "${repo_root}/app" ]]; then
+    python_root="${repo_root}"
+  elif [[ -d "${repo_root}/backend/app" ]]; then
     python_root="${repo_root}/backend"
+  else
+    python_root="${repo_root}"
   fi
 
   export LAYFLOW_BACKEND_DIR="${python_root}"
-  export PYTHONPATH="${python_root}:${PYTHONPATH:-}"
+  if [[ -n "${PYTHONPATH:-}" ]]; then
+    export PYTHONPATH="${python_root}:${PYTHONPATH}"
+  else
+    export PYTHONPATH="${python_root}"
+  fi
   export LAYRA_CODE_SANDBOX="${LAYRA_CODE_SANDBOX:-host}"
 
   if lf_is_host_sandbox_mode "${LAYRA_CODE_SANDBOX}"; then

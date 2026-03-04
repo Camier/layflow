@@ -102,7 +102,7 @@ Key scripts in [`scripts/`](../scripts/):
 ### Test entrypoints
 
 - Default project-level guidance: `pytest`
-- Current backend test gate: [`tests/test_workflow_templates_validate.py`](../tests/test_workflow_templates_validate.py)
+- Current workflow template gate: [`tests/test_workflow_templates_validate.py`](../tests/test_workflow_templates_validate.py)
 
 ### Headless validation
 
@@ -167,7 +167,7 @@ Captured from scan on 2026-02-19:
 - Backend package markers (`__init__.py`) under `app`: `18`
 - API endpoint modules: `10`
 - Operator scripts in `scripts/` (`.sh` + `.py`): `16`
-- Canonical workflow templates (`app/workflow_assets/templates/*.json`): `3`
+- Runtime-gated canonical templates (`tests/test_workflow_templates_validate.py`): `3`
 - CI workflows detected: `0`
 
 ## 10) Current Canonical Outline Workflow

@@ -7,8 +7,10 @@ Purpose:
 
 ## Current Coverage
 
+Representative (non-exhaustive) test gates:
+
 - `tests/test_workflow_templates_validate.py`
-  - Validates canonical workflow templates can be parsed/validated.
+  - Validates the runtime-gated canonical template set (3 templates) can be parsed/validated.
 - `tests/test_chat_service_contract.py`
   - Characterizes `ChatService` validation and parameter-normalization behavior.
 - `tests/test_workflow_engine_contract.py`
@@ -20,6 +22,7 @@ Purpose:
 
 ```bash
 pytest tests
+pytest --collect-only -q tests
 ```
 
 ## Related

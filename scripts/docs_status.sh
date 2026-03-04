@@ -47,6 +47,7 @@ required_targets=(
   artifacts/workflow_template_archives/20260219/README.md
   workflow_output/README.md
   dist/README.md
+  reports/README.md
   scripts/README.md
   scripts/project_status.sh
   scripts/headless.sh
@@ -166,10 +167,15 @@ check_fixed "DOC_003" "python3 backend/tools/run_workflow_headless.py" "legacy b
 check_fixed "DOC_004" "workflow_output/sceletium_plan_structure.json" "stale workflow structure path; canonical is under app/workflow_assets/templates/."
 check_fixed "DOC_005" "Auto-started by test" "RAG proxy smoke behavior drift; proxy check is optional/skip-capable."
 check_fixed "DOC_006" "pytest with coverage" "release smoke wording drift; gate currently uses python -m pytest -q."
+check_fixed "DOC_007" 'Canonical workflow templates (`app/workflow_assets/templates/*.json`): `3`' "ambiguous template-count wording; prefer runtime-gated wording tied to test gate."
+check_regex "DOC_008" '\*\*Total:\s*[0-9]+\s+tests\s*-\s*All passing' "hardcoded total test count in docs drifts quickly."
+check_regex "DOC_009" '\*\*Test status:\s*[0-9]+/[0-9]+\s+passing' "hardcoded pass-rate status in docs drifts quickly."
 check_fixed "PATH_001" "backend/app/" "stale backend path reference; structure is now flattened to app/."
 check_fixed "PATH_002" "backend/tools/" "stale backend/tools path; canonical path is tools/."
 check_fixed "PATH_003" "backend/rag_proxy/" "stale rag_proxy path; canonical path is services/rag_proxy/."
 check_fixed "PATH_004" "backend/tests/" "stale tests path; canonical path is tests/."
+check_fixed "PATH_005" 'canonical paths (`backend/`, `scripts/`, `docs/`)' "stale canonical path list still references backend/."
+check_fixed "PATH_006" 'Workflow/runtime source: `backend/`, `scripts/`, `docs/`' "stale runtime source path list still references backend/."
 check_regex "SEC_001" 'Authorization:\s*Bearer\s+sk-[A-Za-z0-9._-]{20,}' "possible committed bearer token in active docs/scripts."
 
 echo "----"

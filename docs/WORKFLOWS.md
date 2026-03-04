@@ -28,7 +28,7 @@ headless.sh
       -> checkpoint_manager.py (Redis)
 ```
 
-## Canonical Templates (SSOT)
+## Runtime-Gated Canonical Templates
 
 Location: `app/workflow_assets/templates/`
 
@@ -36,7 +36,8 @@ Location: `app/workflow_assets/templates/`
 - `workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
 - `workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json`
 
-Template governance and inventory: `app/workflow_assets/templates/README.md`.
+These are the templates covered by `tests/test_workflow_templates_validate.py` (3-file gate).
+For full directory inventory and governance, see `app/workflow_assets/templates/README.md`.
 
 ## Outline Workflow Notes
 

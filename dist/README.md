@@ -8,10 +8,10 @@ Purpose:
 Rule:
 - Treat everything in `dist/` as generated output.
 - Do not edit dist files as source-of-truth.
-- Apply source changes under canonical paths (`backend/`, `scripts/`, `docs/`) and rebuild bundles.
+- Apply source changes under canonical paths (`app/`, `services/`, `tools/`, `scripts/`, `docs/`) and rebuild bundles.
 
 ## Duplication notes
-- The `layflow-headless/` subtree copies `backend/`, `scripts/`, and `docs/`; treat those files as secondaries of the 1:1 bundle.
+- The `layflow-headless/` subtree copies selected runtime sources (`app/`, `tools/`, `scripts/`, `docs/`) as bundle mirrors.
 - Rebuild the bundle with `scripts/build_headless_bundle.sh` rather than editing `dist/`, and delete stale bundles by rerunning the build script so duplicates don't linger.
 
 Current bundle:

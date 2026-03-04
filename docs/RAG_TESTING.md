@@ -1,6 +1,6 @@
 # RAG Pipeline Testing
 
-Last updated: 2026-02-25
+Last updated: 2026-03-04
 
 ## Overview
 
@@ -125,13 +125,15 @@ RAG pipeline smoke test PASSED
 
 ### Location
 
+Non-exhaustive examples:
+
 ```
 tests/
-├── test_chat_service_contract.py      # ChatService validation
-├── test_query_retrieval_contract.py   # RAG provider contracts
-├── test_workflow_engine_contract.py   # Workflow DAG execution
-├── test_workflow_templates_validate.py # Template validation
-└── test_policy_no_test_doubles.py     # Anti-mocking policy
+├── test_rag_pipeline_contract.py         # RAG pipeline contracts
+├── test_query_retrieval_contract.py      # Retrieval provider contracts
+├── test_retrieval_orchestrator_contract.py # Retrieval orchestration
+├── test_rag_proxy_contract.py            # Proxy endpoint contracts
+└── test_workflow_templates_validate.py   # 3-template validate-only gate
 ```
 
 ### Run Tests
@@ -141,19 +143,10 @@ PYTHONPATH=. pytest                    # All tests
 PYTHONPATH=. pytest -v                 # Verbose
 PYTHONPATH=. pytest -k "embedding"     # Filter by keyword
 PYTHONPATH=. pytest --cov=app          # With coverage report
+PYTHONPATH=. pytest -q tests/test_workflow_templates_validate.py
 ```
 
-### Test Coverage
-
-| Test File | Count | Purpose |
-|-----------|-------|---------|
-| `test_query_retrieval_contract.py` | 59 | Embedding providers, ColPali quantization, token pooling, citation validation |
-| `test_chat_service_contract.py` | 8 | ChatService contract validation |
-| `test_workflow_engine_contract.py` | 20 | DAG execution, template loading |
-| `test_workflow_templates_validate.py` | 2 | Template syntax validation |
-| `test_policy_no_test_doubles.py` | 1 | Enforce real services only |
-
-**Total: 87 tests - All passing ✅**
+Avoid hardcoding total test counts in docs; use `pytest --collect-only -q tests` for a current snapshot.
 
 ## Release Smoke
 
@@ -286,9 +279,3 @@ Typical response times on reference hardware:
 # Restart both
 ./scripts/run_model_server.sh & ./scripts/run_rag_proxy.sh
 ```
-
----
-
-**Last updated:** 2026-02-22  
-**Test status:** 87/87 passing ✅  
-**Smoke test status:** 4/4 passing ✅

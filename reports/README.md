@@ -8,4 +8,4 @@ This directory contains historical analysis notes and patch logs.
 
 ## Canonical references
 - Repository structure: `README.md`, `docs/REPO_ORGANIZATION.md`
-- Workflow/runtime source: `backend/`, `scripts/`, `docs/`
+- Workflow/runtime source: `app/`, `services/`, `tools/`, `scripts/`, `docs/`

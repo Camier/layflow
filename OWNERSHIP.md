@@ -28,12 +28,14 @@ Purpose:
 ## Output / Artifact Policy
 
 - `workflow_output/`
-  - Intentionally tracked keep-list:
+  - Active keep-list for new tracked files:
     - `workflow_output/README.md`
     - `workflow_output/WORKFLOWS.md`
     - `workflow_output/sceletium_thesis_data.json`
     - `workflow_output/sceletium_thesis_full.md`
     - `workflow_output/sceletium_thesis_outline.md`
+  - Historical tracked outputs outside this keep-list are grandfathered and retained
+    for provenance; do not treat them as canonical source inputs.
   - Treat run dumps as generated artifacts; do not use as source templates.
 - `artifacts/`
   - Historical/debug/archive data; non-canonical.

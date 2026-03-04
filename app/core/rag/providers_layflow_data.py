@@ -60,10 +60,10 @@ class LayflowDataDirMetadataProvider(MetadataProvider):
         max_blocks_per_page: int = 40,
     ):
         # Resolve a stable default independent of current working directory:
-        #   <repo>/backend/app/core/rag/providers_layflow_data.py
-        # -> backend_dir = parents[3]
-        backend_dir = Path(__file__).resolve().parents[3]
-        default_data_dir = backend_dir / "data"
+        #   <repo>/app/core/rag/providers_layflow_data.py
+        # -> repo_root = parents[3]
+        repo_root = Path(__file__).resolve().parents[3]
+        default_data_dir = repo_root / "data"
 
         # If EXTERNAL_DATA_ROOT is unset, we fall back to EXTERNAL_ASSETS_ROOT (historic name),
         # then to the backend-local data directory.
@@ -75,10 +75,9 @@ class LayflowDataDirMetadataProvider(MetadataProvider):
 
         if root_str:
             root_path = Path(root_str)
-            # If the user provides a relative path but executes from backend/, help them:
-            # try interpreting the path relative to backend_dir as a fallback.
+            # If the user provides a relative path, interpret it from repo root as fallback.
             if not root_path.is_absolute() and not root_path.exists():
-                candidate = backend_dir / root_path
+                candidate = repo_root / root_path
                 if candidate.exists():
                     root_path = candidate
         else:

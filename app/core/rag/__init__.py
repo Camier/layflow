@@ -5,20 +5,24 @@ concrete RAG implementations (Milvus, MinIO, filesystem, etc.).
 
 Usage:
     from app.core.rag import (
+        VectorSearchHit,
         VectorSearchProvider,
         get_vector_search_provider,
         VectorSearchProviderType,
     )
 
     provider = get_vector_search_provider()
-    results = await provider.search(query_embedding, top_k=10)
+    results = await provider.search(base_id="kb", data=query_embedding, top_k=10)
 """
 
 from app.core.rag.providers import (
     AssetProvider,
     EmbeddingProvider,
     EvidenceBlocksProvider,
+    EvidenceBlockHit,
+    HitAssetInfo,
     MetadataProvider,
+    VectorSearchHit,
     VectorSearchProvider,
 )
 from app.core.rag.provider_types import (
@@ -42,7 +46,10 @@ __all__ = [
     "AssetProvider",
     "EmbeddingProvider",
     "EvidenceBlocksProvider",
+    "EvidenceBlockHit",
+    "HitAssetInfo",
     "MetadataProvider",
+    "VectorSearchHit",
     "VectorSearchProvider",
     # Provider type enums
     "AssetProviderType",

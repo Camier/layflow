@@ -1,5 +1,9 @@
 """Clean abstraction interfaces for RAG providers.
 
+Compatibility note:
+- Runtime/provider implementations should prefer `app.core.rag.providers`.
+- This module is kept to avoid breaking older imports while contracts converge.
+
 This module defines the contract layer between the RAG pipeline and its providers.
 It follows the Dependency Inversion Principle: high-level modules (ChatService)
 should not depend on low-level modules (MilvusVectorSearchProvider); both should

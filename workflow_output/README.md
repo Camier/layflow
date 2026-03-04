@@ -6,9 +6,9 @@ Purpose:
 - Store transient run outputs from headless workflow executions.
 - Keep only small, intentional reference outputs in git.
 
-## Tracked Keep-List
+## Tracked Keep-List (Active Policy)
 
-These files are intentionally versioned:
+These files are intentionally versioned for new additions:
 - `workflow_output/README.md`
 - `workflow_output/WORKFLOWS.md`
 - `workflow_output/sceletium_thesis_data.json`
@@ -16,6 +16,17 @@ These files are intentionally versioned:
 - `workflow_output/sceletium_thesis_outline.md`
 
 Everything else in this directory should be treated as generated run state.
+
+## Grandfathered Tracked Historical Outputs
+
+This repository currently includes older tracked run artifacts outside the active keep-list
+(for example task-id folders and historical `thesis_run_*` outputs). They are preserved for
+provenance and should not be deleted implicitly.
+
+Policy for these historical tracked files:
+- Keep them as historical records unless an explicit cleanup request is made.
+- Do not treat them as canonical templates or source inputs.
+- Do not add new tracked run artifacts outside the active keep-list.
 
 ## Generated Artifacts
 

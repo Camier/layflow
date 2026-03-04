@@ -123,7 +123,7 @@ class EvidenceBlockHit(TypedDict, total=False):
     - Stable anchors: (file_id, page_number, block_id)
 
     The shape is designed to be directly consumable by:
-    - app.rag.evidence_ledger.ledger_from_milvus_hits(...)
+    - app.retrieval.evidence_ledger.ledger_from_milvus_hits(...)
     """
 
     score: float

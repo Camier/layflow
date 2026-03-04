@@ -7,7 +7,7 @@ service.
 
 Usage in Code Node:
     def main(inputs):
-        from app.engines.rag_adapter import rag_retrieve_native
+        from app.engine.rag_adapter import rag_retrieve_native
 
         result = rag_retrieve_native(
             queries=["machine learning fairness", "algorithmic bias"],
@@ -40,14 +40,12 @@ from typing import Any, cast
 from app.core.config import settings
 from app.core.logging import logger
 from app.core.embeddings import normalize_multivector, downsample_multivector
-from app.core.rag.provider_registry import (
+from app.core.rag import (
+    EvidenceBlockHit,
+    VectorSearchHit,
     get_embedding_provider,
     get_evidence_blocks_provider,
     get_vector_search_provider,
-)
-from app.core.rag.interfaces import (
-    VectorSearchHit,
-    EvidenceBlockHit,
 )
 from app.retrieval.evidence_ledger import (
     format_ledger_for_prompt,
@@ -472,7 +470,7 @@ def rag_retrieve_native(
 
     Example usage in a workflow code node:
         def main(inputs):
-            from app.engines.rag_adapter import rag_retrieve_native
+            from app.engine.rag_adapter import rag_retrieve_native
 
             topic = inputs.get("thesis_topic", "")
 
@@ -568,7 +566,7 @@ def rag_retrieve_for_subsection(
 
     Example:
         def main(inputs):
-            from app.engines.rag_adapter import rag_retrieve_for_subsection
+            from app.engine.rag_adapter import rag_retrieve_for_subsection
 
             subsection = inputs.get("subsection", {})
             result = rag_retrieve_for_subsection(subsection, top_k=10)

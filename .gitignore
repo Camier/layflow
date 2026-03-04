@@ -25,7 +25,9 @@ model_weights/
 # Generated distribution mirror (rebuild on demand)
 /dist/layflow-headless/
 
-# Generated workflow run outputs (keep only docs + canonical sample bundle)
+# Generated workflow run outputs.
+# Active keep-list for new tracking is intentionally narrow (5 files below).
+# Historical tracked outputs outside this list are grandfathered for provenance.
 workflow_output/**
 !workflow_output/README.md
 !workflow_output/WORKFLOWS.md

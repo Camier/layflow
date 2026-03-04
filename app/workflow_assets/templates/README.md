@@ -5,13 +5,23 @@ Last updated: 2026-02-28
 Purpose:
 - Define canonical on-disk workflow JSON templates.
 
-## Canonical Files
+## Runtime-Gated Canonical Templates
 
 - `workflow_v5_CONFIGURED_FIXED_SANITIZED.json`
 - `workflow_THESIS_BLUEPRINT_PLUS_EVAL_AUTOREPAIR_MERGED_v1_SANITIZED.json`
 - `workflow_THESIS_OUTLINE_ACADEMIC_GENERIC_v2_COHERENCE_HUMAN_SMART.json`
+
+These are the three templates validated by `tests/test_workflow_templates_validate.py`.
+
+## Maintained Templates (Non-Gated)
+
 - `workflow_THESIS_OUTLINE_ADDICTIONS_v1.json`
 - `thesis_outline_generation_v1.json`
+- `thesis_outline_generation_v2_enhanced.json`
+- `thesis_sceletium_micro_outline.json`
+- `thesis_sceletium_topics.json`
+- `thesis_sceletium_topics_addictions.json`
+
 ## Supporting Files
 
 - `test_minimal.json` (validation fixture)
@@ -34,7 +44,8 @@ Purpose:
 
 ## Model Config Variables (No Hardcoded Provider Names)
 
-For `workflow_THESIS_OUTLINE_ADDICTIONS_v1.json`, VLM `modelConfig` is templated.
+For maintained non-gated template `workflow_THESIS_OUTLINE_ADDICTIONS_v1.json`,
+VLM `modelConfig` is templated.
 Use `global_variables` instead of hardcoded values:
 
 - `LLM1` (LiteLLM/OpenAI-compatible endpoint, e.g. `http://127.0.0.1:4000/v1`)

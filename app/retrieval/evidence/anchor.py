@@ -45,7 +45,7 @@ class AnchorId:
 
 def make_anchor_id(*, file_id: str, page_number: int, block_id: str) -> str:
     """Create a stable anchor id for citation use."""
-    return f"{file_id}::p{page_number}::{block_id}"
+    return f"{file_id}::p{int(page_number)}::{block_id}"
 
 
 def make_evidence_id() -> str:

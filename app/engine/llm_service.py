@@ -252,7 +252,7 @@ class WorkflowLLMService:
             message_type = tool
         else:
             message_type = "ai_chunk"
-        redis_conn = await redis.get_task_connection()
+        redis_conn: Any = await redis.get_task_connection()
         event_data = {
             "type": message_type,
             "node_id": node_id,

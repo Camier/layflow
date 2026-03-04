@@ -8,15 +8,18 @@ from __future__ import annotations
 
 import time
 from pathlib import Path
-from typing import Any, Dict, List, Optional, cast
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, cast
 
 from app.core.config import settings
 from app.core.logging import logger
 from app.core.rag.provider_registry import get_evidence_blocks_provider
 
+if TYPE_CHECKING:
+    from app.core.rag.providers import EvidenceBlockHit
+
 
 def build_evidence_ledger(
-    hits: List[Dict[str, Any]],
+    hits: List["EvidenceBlockHit"],
     query: str,
     top_k_blocks: int = 24,
 ) -> Any:

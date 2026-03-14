@@ -25,7 +25,7 @@ pytest==8.3.4
 pytest-asyncio==0.25.2
 pytest-cov==6.0.0
 prometheus-client==0.21.1
-simpleeval==1.0.1
+simpleeval==1.0.5
 httpx==0.28.1
 circuitbreaker==2.0.0
 python-json-logger==2.0.7
